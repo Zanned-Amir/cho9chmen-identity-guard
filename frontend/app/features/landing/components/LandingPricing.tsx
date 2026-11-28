@@ -84,6 +84,34 @@ export function LandingPricing() {
             ))}
           </article>
         </div>
+
+        {/* Volume pricing for companies */}
+        <div className="mt-6 rounded-3xl border border-border-subtle bg-background-subtle p-6 lg:p-8">
+          <div className="flex flex-col gap-1 lg:flex-row lg:items-baseline lg:justify-between">
+            <h3 className="text-h4 text-primary">Tarif entreprise selon la taille de l'équipe</h3>
+            <p className="text-body-sm text-foreground-secondary">Toute l'équipe paie le prix de sa tranche.</p>
+          </div>
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {PRICING.tiers.map((tier, index) => (
+              <div
+                key={tier.seats}
+                className={`flex flex-col rounded-2xl bg-white p-4 ${index === 0 ? "ring-1 ring-success/40" : ""}`}
+              >
+                <span className="text-label text-foreground-secondary">{tier.seats}</span>
+                <span className={`mt-2 text-h4 ${index === 0 ? "text-success" : "text-primary"}`}>{tier.price}</span>
+                <span className="text-caption text-foreground-muted">{tier.note}</span>
+              </div>
+            ))}
+          </div>
+          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+            {PRICING.discounts.map((item) => (
+              <li key={item} className="flex items-center gap-2 text-body-sm text-foreground">
+                <Check className="size-4 shrink-0 text-success" aria-hidden />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

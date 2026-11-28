@@ -122,7 +122,7 @@ export const AUDIENCES = {
 
 export const PRICING = {
   title: "Gratuit pour les personnes. Les organisations financent la protection.",
-  subtitle: "Tarifs indicatifs, en dinars tunisiens.",
+  subtitle: "Tarifs indicatifs, en dinars tunisiens, hors TVA. Plus l'équipe est grande, moins le poste coûte.",
   plans: [
     {
       key: "personal",
@@ -135,11 +135,18 @@ export const PRICING = {
     },
     {
       key: "business",
-      name: "Business",
-      price: "4 DT",
+      name: "Entreprise",
+      price: "dès 2 DT",
       period: "/ employé / mois",
-      features: ["Console entreprise", "Pages de connexion de l'entreprise protégées", "Politique bloquer / avertir", "Alertes à l'équipe sécurité", "Compteurs anonymes"],
-      cta: "Commencer",
+      features: [
+        "Gratuit jusqu'à 10 employés",
+        "Pages de connexion de l'entreprise protégées",
+        "Politique bloquer / avertir",
+        "Alertes à l'équipe sécurité (e-mail, Slack, Teams)",
+        "Inscription automatique via Chrome Enterprise",
+        "Compteurs anonymes, jamais de suivi nominatif",
+      ],
+      cta: "Essai gratuit 30 jours",
       href: "/org/auth/login",
     },
     {
@@ -147,10 +154,24 @@ export const PRICING = {
       name: "Banques & marques",
       price: "Sur devis",
       period: "",
-      features: ["Domaines officiels vérifiés", "Badge « Protégé par Cho9chmen »", "Intégration dans votre application", "Rapport d'imitation anonyme"],
+      features: ["Domaines officiels vérifiés", "Copies bloquées chez tous les utilisateurs", "Badge « Protégé par Cho9chmen »", "Rapport d'imitation anonyme"],
       cta: "Nous contacter",
       href: "mailto:contact@cho9chmen.tech",
     },
+  ],
+  /** Volume brackets: the whole company pays the price of its bracket. */
+  tiers: [
+    { seats: "1 – 10 employés", price: "Gratuit", note: "Pour les TPE" },
+    { seats: "11 – 50", price: "4 DT", note: "par employé / mois" },
+    { seats: "51 – 100", price: "3,5 DT", note: "par employé / mois" },
+    { seats: "101 – 500", price: "3 DT", note: "par employé / mois" },
+    { seats: "501 – 1 000", price: "2,5 DT", note: "par employé / mois" },
+    { seats: "1 000 +", price: "2 DT", note: "ou sur devis" },
+  ],
+  discounts: [
+    "Paiement annuel : 2 mois offerts (−17 %)",
+    "Votre propre clé IA : −10 %",
+    "Écoles, associations et secteur public : −30 %",
   ],
 } as const;
 
