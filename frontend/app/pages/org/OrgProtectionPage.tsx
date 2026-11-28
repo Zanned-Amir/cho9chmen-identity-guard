@@ -1,10 +1,12 @@
 import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
+import { useSearchParams } from "react-router";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { BadgeCheck, CircleDashed } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 import { SectionCard } from "@/components/common/SectionCard";
-import { Button, Input, Select, Spinner, Textarea, Toggle } from "@/components/ui";
+import { Button, Input, Select, Spinner, Tabs, Textarea, Toggle } from "@/components/ui";
 import { AdminPageHeader } from "@/features/backoffice/components/AdminPageHeader";
 import { FormField } from "@/features/backoffice/components/FormField";
 import { SettingRow } from "@/features/backoffice/components/SettingRow";
@@ -14,6 +16,7 @@ import { OrgAiKeyCard } from "@/features/shield/components/OrgAiKeyCard";
 import { OrgAlertsCard } from "@/features/shield/components/OrgAlertsCard";
 import { useOrganizationGuardSettings, useUpdateOrganizationGuardSettings } from "@/features/shield/hooks";
 import { toastApiError } from "@/lib/api-error";
+import { cn } from "@/lib/utils";
 
 const DOMAIN = /^(?!-)[a-z0-9-]+(\.[a-z0-9-]+)+$/;
 const splitList = (value: string) =>
@@ -42,11 +45,56 @@ const toValues = (s: OrganizationGuardSettings): Values => ({
   default_language: s.default_language,
 });
 
-/** The company's own sign-in pages and how strictly employees are protected. */
+const TABS = [
+  { key: "domains", label: "Pages de connexion" },
+  { key: "behaviour", label: "Comportement" },
+  { key: "alerts", label: "Alertes" },
+  { key: "ai", label: "Clé IA" },
+] as const;
+
+/** Approved domains block copies for everyone; pending ones protect only this company's staff. */
+function DomainStatusList({ settings }: { settings: OrganizationGuardSettings }) {
+  if (settings.login_domains.length === 0) return null;
+  const pending = settings.login_domains.filter((d) => !settings.approved_login_domains.includes(d));
+  return (
+    <div className="flex flex-col gap-3 rounded-xl border border-border-subtle bg-background-subtle px-4 py-3">
+      <div className="flex flex-wrap gap-1.5">
+        {settings.login_domains.map((domain) => {
+          const approved = settings.approved_login_domains.includes(domain);
+          return (
+            <span
+              key={domain}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-mono text-caption",
+                approved ? "bg-green-50 text-green-700" : "bg-amber-50 text-amber-800",
+              )}
+            >
+              {approved ? <BadgeCheck className="size-3.5" /> : <CircleDashed className="size-3.5" />}
+              {domain}
+            </span>
+          );
+        })}
+      </div>
+      <p className="text-body-sm text-foreground-secondary">
+        {pending.length === 0
+          ? "Tous vos domaines sont vérifiés : leurs copies sont bloquées pour tous les utilisateurs de Cho9chmen."
+          : `${pending.length} domaine${pending.length > 1 ? "s" : ""} en cours de vérification par l'équipe Cho9chmen. Ils protègent déjà vos employés inscrits ; après vérification, leurs copies seront aussi bloquées pour tous les autres utilisateurs.`}
+      </p>
+    </div>
+  );
+}
+
+/** The company's own sign-in pages, how strictly employees are protected, alerts and AI key. */
 export default function OrgProtectionPage() {
   const organizationId = useOrgStore((state) => state.organizationId);
   const { data: settings, isLoading } = useOrganizationGuardSettings(organizationId);
   const update = useUpdateOrganizationGuardSettings(organizationId);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const tabIndex = Math.max(
+    0,
+    TABS.findIndex((t) => t.key === searchParams.get("tab")),
+  );
+  const tab = TABS[tabIndex].key;
 
   const {
     register,
@@ -80,80 +128,99 @@ export default function OrgProtectionPage() {
     <>
       <AdminPageHeader
         title="Protection"
-        subtitle="Vos pages de connexion officielles. Toute imitation est bloquée sur les postes de vos employés."
+        subtitle="Vos pages de connexion officielles, le comportement du bouclier, les alertes de votre équipe sécurité et votre clé IA."
       />
-      {isLoading || !settings ? (
+      {isLoading || !settings || organizationId == null ? (
         <div className="flex justify-center py-16">
           <Spinner />
         </div>
       ) : (
-        <form onSubmit={handleSubmit(onSubmit)} className="flex max-w-3xl flex-col gap-6 px-4 py-5 md:px-8 md:py-8">
-          <SectionCard
-            title="Pages de connexion de l'entreprise"
-            description="Webmail, VPN, ERP, SSO… Le bouclier reste silencieux sur ces domaines et bloque leurs copies."
-          >
-            <FormField
-              label="Domaines officiels"
-              helperText="Un domaine par ligne. Les sous-domaines sont inclus."
-              error={errors.login_domains?.message}
-            >
-              <Textarea rows={4} {...register("login_domains")} placeholder={"mail.ma-societe.tn\nvpn.ma-societe.tn"} />
-            </FormField>
-            <FormField label="Mots-clés de l'entreprise" helperText="Mots qui trahissent une fausse adresse (4 lettres minimum).">
-              <Input {...register("keywords")} placeholder="masociete, msarl" />
-            </FormField>
-          </SectionCard>
-
-          <SectionCard title="Comportement du bouclier">
-            <FormField label="Mode">
-              <Controller
-                control={control}
-                name="mode"
-                render={({ field }) => (
-                  <Select value={field.value} onChange={field.onChange}>
-                    <option value="block">Bloquer la saisie sur les fausses pages</option>
-                    <option value="warn">Avertir seulement</option>
-                  </Select>
-                )}
-              />
-            </FormField>
-            <SettingRow
-              title="Autoriser « Continuer quand même »"
-              description="Si désactivé, un employé ne peut pas saisir ses identifiants sur une page bloquée."
-            >
-              <Controller
-                control={control}
-                name="allow_override"
-                render={({ field }) => <Toggle pressed={field.value} onPressedChange={field.onChange} aria-label="Continuer quand même" />}
-              />
-            </SettingRow>
-            <FormField label="Langue par défaut des explications">
-              <Controller
-                control={control}
-                name="default_language"
-                render={({ field }) => (
-                  <Select value={field.value} onChange={field.onChange}>
-                    <option value="fr">Français</option>
-                    <option value="en">English</option>
-                    <option value="ar">العربية</option>
-                    <option value="aeb">Tounsi (Darja)</option>
-                  </Select>
-                )}
-              />
-            </FormField>
-          </SectionCard>
-
-          <div className="flex justify-end">
-            <Button type="submit" disabled={!isDirty || isSubmitting}>
-              Enregistrer
-            </Button>
+        <div className="flex max-w-3xl flex-col gap-6 px-4 py-5 md:px-8 md:py-8">
+          <div className="overflow-x-auto border-b border-border-subtle">
+            <Tabs
+              items={TABS.map((t) => t.label)}
+              activeIndex={tabIndex}
+              onChange={(index) => setSearchParams({ tab: TABS[index].key }, { replace: true })}
+            />
           </div>
-        </form>
-      )}
-      {settings && organizationId != null && (
-        <div className="flex max-w-3xl flex-col gap-6 px-4 pb-8 md:px-8">
-          <OrgAlertsCard organizationId={organizationId} settings={settings} />
-          <OrgAiKeyCard organizationId={organizationId} settings={settings} />
+
+          {/* Both form tabs stay mounted so unsaved edits survive a tab switch. */}
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            className={cn("flex flex-col gap-6", tab !== "domains" && tab !== "behaviour" && "hidden")}
+          >
+            <div className={cn(tab !== "domains" && "hidden")}>
+              <SectionCard
+                title="Pages de connexion de l'entreprise"
+                description="Webmail, VPN, ERP, SSO… Le bouclier reste silencieux sur ces domaines pour vos employés et bloque leurs copies."
+              >
+                <FormField
+                  label="Domaines officiels"
+                  helperText="Un domaine par ligne. Les sous-domaines sont inclus."
+                  error={errors.login_domains?.message}
+                >
+                  <Textarea rows={4} {...register("login_domains")} placeholder={"mail.ma-societe.tn\nvpn.ma-societe.tn"} />
+                </FormField>
+                <DomainStatusList settings={settings} />
+                <FormField label="Mots-clés de l'entreprise" helperText="Mots qui trahissent une fausse adresse (4 lettres minimum).">
+                  <Input {...register("keywords")} placeholder="masociete, msarl" />
+                </FormField>
+              </SectionCard>
+            </div>
+
+            <div className={cn(tab !== "behaviour" && "hidden")}>
+              <SectionCard title="Comportement du bouclier" description="S'applique aux postes inscrits avec votre code.">
+                <FormField label="Mode">
+                  <Controller
+                    control={control}
+                    name="mode"
+                    render={({ field }) => (
+                      <Select value={field.value} onChange={field.onChange}>
+                        <option value="block">Bloquer la saisie sur les fausses pages</option>
+                        <option value="warn">Avertir seulement</option>
+                      </Select>
+                    )}
+                  />
+                </FormField>
+                <SettingRow
+                  title="Autoriser « Continuer quand même »"
+                  description="Si désactivé, un employé ne peut pas saisir ses identifiants sur une page bloquée. Chaque passage est compté, jamais nominatif."
+                >
+                  <Controller
+                    control={control}
+                    name="allow_override"
+                    render={({ field }) => (
+                      <Toggle pressed={field.value} onPressedChange={field.onChange} aria-label="Continuer quand même" />
+                    )}
+                  />
+                </SettingRow>
+                <FormField label="Langue par défaut des explications">
+                  <Controller
+                    control={control}
+                    name="default_language"
+                    render={({ field }) => (
+                      <Select value={field.value} onChange={field.onChange}>
+                        <option value="fr">Français</option>
+                        <option value="en">English</option>
+                        <option value="ar">العربية</option>
+                        <option value="aeb">Tounsi (Darja)</option>
+                      </Select>
+                    )}
+                  />
+                </FormField>
+              </SectionCard>
+            </div>
+
+            <div className="flex items-center justify-end gap-3">
+              {isDirty && <span className="text-body-sm text-foreground-secondary">Modifications non enregistrées</span>}
+              <Button type="submit" disabled={!isDirty || isSubmitting}>
+                Enregistrer
+              </Button>
+            </div>
+          </form>
+
+          {tab === "alerts" && <OrgAlertsCard organizationId={organizationId} settings={settings} />}
+          {tab === "ai" && <OrgAiKeyCard organizationId={organizationId} settings={settings} />}
         </div>
       )}
     </>

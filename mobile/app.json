@@ -8,7 +8,7 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "android": {
-      "package": "tn.cho9chmen.guard",
+      "package": "tn.cho9chmen.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
@@ -37,6 +37,14 @@
       "expo-router",
       "expo-font",
       [
+        "expo-notifications",
+        {
+          "icon": "./assets/android-icon-monochrome.png",
+          "color": "#0D2853",
+          "defaultChannel": "default"
+        }
+      ],
+      [
         "expo-share-intent",
         {
           "androidIntentFilters": [
@@ -58,8 +66,19 @@
       "typedRoutes": false
     },
     "ios": {
-      "bundleIdentifier": "tn.cho9chmen.guard",
+      "bundleIdentifier": "tn.cho9chmen.app",
       "supportsTablet": false
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "ec05fd38-0aea-42d5-9219-aaaf052d5bb1"
+      }
+    },
+    "owner": "amiroso34"
   }
 }

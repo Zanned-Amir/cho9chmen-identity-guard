@@ -1,11 +1,18 @@
 import Feather from '@expo/vector-icons/Feather';
 import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, Switch, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { enrollGuard } from '@/features/guard/api';
 import { isRtl, resolveLanguage, t } from '@/shared/i18n';
 import type { LanguageSetting } from '@/shared/types';
 import { TabBar } from '@/features/home/TabBar';
+import {
+  ensureNotificationPermission,
+  registerCompanyNotices,
+  scheduleWeeklySummary,
+  unregisterCompanyNotices,
+} from '@/features/notifications/notifications';
+import { useNotificationsStore } from '@/features/notifications/store';
 import { readEnrollmentCode, saveEnrollmentCode, useSettingsStore } from './store';
 
 const LANGUAGES: { value: LanguageSetting; label?: string }[] = [
@@ -25,6 +32,29 @@ export function SettingsScreen() {
   const [code, setCode] = useState('');
   const [enrolled, setEnrolled] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const notifications = useNotificationsStore();
+
+  const companyNoticeMessage = (result: Awaited<ReturnType<typeof registerCompanyNotices>>) =>
+    result === 'registered'
+      ? t(language, 'notif_company_registered')
+      : result === 'permission_denied'
+        ? t(language, 'notif_permission_denied')
+        : t(language, 'notif_company_unavailable');
+
+  const toggleProtectionAlerts = async (on: boolean) => {
+    if (on && !(await ensureNotificationPermission())) {
+      setMessage(t(language, 'notif_permission_denied'));
+      return;
+    }
+    notifications.setNotificationSettings({ protectionAlerts: on });
+    await scheduleWeeklySummary();
+  };
+
+  const toggleCompanyNotices = async (on: boolean) => {
+    notifications.setNotificationSettings({ companyNotices: on });
+    if (on) setMessage(companyNoticeMessage(await registerCompanyNotices()));
+    else await unregisterCompanyNotices();
+  };
 
   useEffect(() => {
     void readEnrollmentCode().then(setEnrolled);
@@ -43,12 +73,17 @@ export function SettingsScreen() {
       settings.setSettings({ organizationName: answer.organization_name, companyDomains: answer.login_domains });
       setEnrolled(normalised);
       setMessage(null);
+      if (useNotificationsStore.getState().companyNotices) {
+        const result = await registerCompanyNotices();
+        if (result !== 'registered') setMessage(companyNoticeMessage(result));
+      }
     } catch {
       setMessage(t(language, 'settings_enroll_error'));
     }
   };
 
   const leave = async () => {
+    await unregisterCompanyNotices();
     await saveEnrollmentCode(null);
     settings.setSettings({ organizationName: null, companyDomains: [] });
     setEnrolled(null);
@@ -102,6 +137,28 @@ export function SettingsScreen() {
         </View>
 
         <View className="rounded-2xl border border-border-subtle p-4">
+          <RowTitle icon="bell" label={t(language, 'settings_notifications')} align={align} />
+          <ToggleRow
+            label={t(language, 'notif_protection_label')}
+            help={t(language, 'notif_protection_help')}
+            value={notifications.protectionAlerts}
+            onChange={toggleProtectionAlerts}
+            align={align}
+          />
+          {enrolled ? (
+            <View className="mt-4 border-t border-border-subtle pt-4">
+              <ToggleRow
+                label={t(language, 'notif_company_label')}
+                help={t(language, 'notif_company_help')}
+                value={notifications.companyNotices}
+                onChange={toggleCompanyNotices}
+                align={align}
+              />
+            </View>
+          ) : null}
+        </View>
+
+        <View className="rounded-2xl border border-border-subtle p-4">
           <RowTitle icon="server" label={t(language, 'settings_api')} align={align} />
           <TextInput value={apiBase} onChangeText={setApiBase} autoCapitalize="none" autoCorrect={false} keyboardType="url" className={field} />
           <Text className={`mt-1.5 text-xs text-secondary ${align}`}>{t(language, 'settings_api_help')}</Text>
@@ -131,6 +188,36 @@ function RowTitle({ icon, label, align }: { icon: keyof typeof Feather.glyphMap;
         <Feather name={icon} size={18} color="#0D2853" />
       </View>
       <Text className={`flex-1 font-heading text-base text-foreground ${align}`}>{label}</Text>
+    </View>
+  );
+}
+
+function ToggleRow({
+  label,
+  help,
+  value,
+  onChange,
+  align,
+}: {
+  label: string;
+  help: string;
+  value: boolean;
+  onChange: (on: boolean) => void;
+  align: string;
+}) {
+  return (
+    <View className="flex-row items-start gap-3">
+      <View className="flex-1">
+        <Text className={`text-sm font-semibold text-foreground ${align}`}>{label}</Text>
+        <Text className={`mt-1 text-xs leading-5 text-secondary ${align}`}>{help}</Text>
+      </View>
+      <Switch
+        accessibilityLabel={label}
+        value={value}
+        onValueChange={onChange}
+        trackColor={{ false: '#E0DED9', true: '#0D2853' }}
+        thumbColor="#FFFFFF"
+      />
     </View>
   );
 }

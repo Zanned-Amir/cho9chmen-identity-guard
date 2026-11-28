@@ -299,6 +299,25 @@ export class ShieldService {
       evidence: [] as string[],
     };
 
+    // A company's own login pages are trusted for its enrolled staff even before our team approves them.
+    if (org?.login_domains.some((d) => domain === d || domain.endsWith(`.${d}`))) {
+      return {
+        ...base,
+        action: 'allow',
+        verdict: SCAN_VERDICT.SAFE,
+        risk_score: 0,
+        impersonated_brand: null,
+        official_brand: org.organization_name,
+        official_domains: org.login_domains,
+        reasons: [
+          { code: 'company_login_domain', label: `Login page of ${org.organization_name}` },
+        ],
+        headline: null,
+        explanation: null,
+        source: 'allowlist',
+      };
+    }
+
     const official = findOfficialBrand(domain);
     if (official) {
       return {

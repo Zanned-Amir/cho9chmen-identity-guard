@@ -195,6 +195,23 @@ chrome.runtime.onMessage.addListener((message: GuardMessage, sender, sendRespons
   return true; // async response
 });
 
+/** IT can push the enrollment code through Chrome Enterprise policy (managed storage). */
+async function applyManagedEnrollment() {
+  try {
+    const { enrollmentCode } = await chrome.storage.managed.get('enrollmentCode');
+    if (typeof enrollmentCode !== 'string' || !enrollmentCode.trim()) return;
+    const settings = await getSettings();
+    if (settings.enrollmentCode !== enrollmentCode.trim().toUpperCase()) await enrollGuard(enrollmentCode);
+  } catch {
+    // No policy on this browser, or the API is unreachable: retried at next startup.
+  }
+}
+
 chrome.runtime.onInstalled.addListener(() => {
   void getSettings().then(getOfficialDomains);
+  void applyManagedEnrollment();
+});
+chrome.runtime.onStartup.addListener(() => void applyManagedEnrollment());
+chrome.storage.onChanged.addListener((_changes, area) => {
+  if (area === 'managed') void applyManagedEnrollment();
 });

@@ -195,7 +195,7 @@ export default function LoginBaPage() {
           <input
             id="email"
             type="email"
-            placeholder="admin@cho9chmen.tn"
+            placeholder="admin@cho9chmen.tech"
             {...register("email")}
             className="h-[52px] w-full rounded-full bg-background-subtle px-4 text-body text-foreground placeholder:text-foreground-secondary outline-none focus:ring-2 focus:ring-primary/50"
           />

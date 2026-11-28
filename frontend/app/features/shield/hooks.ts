@@ -16,6 +16,7 @@ const FEEDBACK = ["shield", "feedback"] as const;
 const POLICY = ["shield", "policy"] as const;
 const STATS = ["shield", "stats"] as const;
 const ORG = ["shield", "org"] as const;
+const COMPANIES = ["shield", "companies"] as const;
 
 // ─── Platform backoffice ────────────────────────────────────────────────────
 
@@ -81,6 +82,23 @@ export function useGuardStats(days: number) {
   });
 }
 
+export function useOrganizationGuardSummaries(params: BrandListParams) {
+  return useQuery({
+    queryKey: [...COMPANIES, params],
+    queryFn: () => shieldAdminApi.listOrganizations(params),
+    placeholderData: (previous) => previous,
+  });
+}
+
+export function useApproveOrganizationDomains() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, domains }: { id: number; domains: string[] }) =>
+      shieldAdminApi.approveOrganizationDomains(id, domains),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: COMPANIES }),
+  });
+}
+
 // ─── Enterprise console ─────────────────────────────────────────────────────
 
 export function useOrganizationGuardSettings(orgId: number | null) {
@@ -143,8 +161,29 @@ export const useConnectOrganizationAlertWebhook = (orgId: number | null) =>
 export const useDisconnectOrganizationAlertWebhook = (orgId: number | null) =>
   useAlertWebhookMutation<void>(orgId, (id) => shieldOrgApi.disconnectAlertWebhook(id));
 
+export function useOrganizationPushDevices(orgId: number | null) {
+  return useQuery({
+    queryKey: ["shield", "org-push", orgId],
+    queryFn: () => shieldOrgApi.countPushDevices(orgId as number),
+    enabled: orgId != null,
+  });
+}
+
+export function useSendTestCompanyPush(orgId: number | null) {
+  return useMutation({ mutationFn: () => shieldOrgApi.sendTestPush(orgId as number) });
+}
+
 export function useSendTestCompanyAlert(orgId: number | null) {
   return useMutation({ mutationFn: () => shieldOrgApi.sendTestAlert(orgId as number) });
+}
+
+export function useCompanyImitations(orgId: number | null) {
+  return useQuery({
+    queryKey: [...ORG, orgId, "imitations"],
+    queryFn: () => shieldOrgApi.listImitations(orgId as number),
+    enabled: orgId != null,
+    refetchInterval: 30_000,
+  });
 }
 
 export function useOrganizationGuardStats(orgId: number | null, days: number) {

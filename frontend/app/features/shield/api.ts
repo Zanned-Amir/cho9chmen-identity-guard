@@ -81,6 +81,8 @@ export interface OrganizationGuardSettings {
   ai_model: GuardAiModel | null;
   ai_key_status: "connected" | "rejected" | null;
   ai_key_checked_at: string | null;
+  /** Login domains our team has checked; only these join the shared registry. */
+  approved_login_domains: string[];
   /** Security team mailbox for "a page is imitating your company" alerts. */
   alert_email: string | null;
   /** Slack / Teams webhook: only a hint is ever returned. */
@@ -109,6 +111,33 @@ export interface FeedbackListParams {
   limit?: number;
   search?: string;
   choice?: GuardFeedback["choice"] | "";
+}
+
+/** A fake domain imitating the company (address + counts, never who opened it). */
+export interface CompanyImitation {
+  fake_domain: string;
+  imitated_domain: string;
+  detections: number;
+  first_seen_at: string;
+  last_seen_at: string;
+  alerted: boolean;
+}
+
+/** Backoffice view of a company using the guard (no employee data). */
+export interface OrganizationGuardSummary {
+  id: number;
+  organization_id: number;
+  organization: { id: number; name: string; slug: string } | null;
+  login_domains: string[];
+  approved_login_domains: string[];
+  keywords: string[];
+  mode: "block" | "warn";
+  allow_override: boolean;
+  default_language: string;
+  ai_key_status: "connected" | "rejected" | null;
+  alert_email: string | null;
+  alert_webhook_hint: string | null;
+  updated_at: string;
 }
 
 export interface BrandListParams {
@@ -146,6 +175,17 @@ export const shieldAdminApi = {
     ),
   reviewFeedback: (id: number) => unwrap<{ id: number }>(api.delete(`/security/shield/admin/feedback/${id}`)),
 
+  listOrganizations: ({ page = 1, limit = 25, search }: BrandListParams = {}) =>
+    unwrap<Page<OrganizationGuardSummary>>(
+      api.get("/security/shield/admin/organizations", {
+        params: { page, limit, ...(search ? { search } : {}) },
+      }),
+    ),
+  approveOrganizationDomains: (id: number, approved_login_domains: string[]) =>
+    unwrap<OrganizationGuardSummary>(
+      api.put(`/security/shield/admin/organizations/${id}/approved-domains`, { approved_login_domains }),
+    ),
+
   getStats: (days: number) =>
     unwrap<GuardStats>(api.get("/security/shield/admin/stats", { params: { days } })),
 };
@@ -179,6 +219,18 @@ export const shieldOrgApi = {
   disconnectAlertWebhook: (orgId: number) =>
     unwrap<{ alert_webhook_hint: string | null }>(
       api.delete("/security/shield/organization/alert-webhook", { headers: { "x-organization-id": orgId } }),
+    ),
+  countPushDevices: (orgId: number) =>
+    unwrap<{ devices: number }>(
+      api.get("/security/shield/organization/push", { headers: { "x-organization-id": orgId } }),
+    ),
+  sendTestPush: (orgId: number) =>
+    unwrap<{ sent: number; devices: number }>(
+      api.post("/security/shield/organization/push/test", null, { headers: { "x-organization-id": orgId } }),
+    ),
+  listImitations: (orgId: number) =>
+    unwrap<CompanyImitation[]>(
+      api.get("/security/shield/organization/imitations", { headers: { "x-organization-id": orgId } }),
     ),
   sendTestAlert: (orgId: number) =>
     unwrap<{ email: boolean; webhook: boolean }>(

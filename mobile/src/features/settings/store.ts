@@ -16,8 +16,8 @@ interface SettingsState {
   setSettings: (patch: Partial<Omit<SettingsState, 'setSettings'>>) => void;
 }
 
-/** Android emulator's address for the host computer; on a phone, set the computer's LAN IP in Settings. */
-const DEFAULT_API = 'http://10.0.2.2:3000/api';
+/** The live Cho9chmen service; for a local backend, set the computer's LAN IP in Settings. */
+const DEFAULT_API = 'https://api.cho9chmen.tech/api';
 
 export const useSettingsStore = create<SettingsState>()(
   persist(

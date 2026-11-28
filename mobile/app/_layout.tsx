@@ -8,6 +8,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { SharedLinkHandler } from '@/features/browser/SharedLinkHandler';
+import { NotificationsBootstrap } from '@/features/notifications/NotificationsBootstrap';
 
 // Share needs a development build; Expo Go has no native share module.
 const isExpoGo = Constants.executionEnvironment === 'storeClient';
@@ -26,6 +27,7 @@ export default function RootLayout() {
         <SafeAreaProvider>
           <StatusBar style="dark" />
           <SharedLinkHandler />
+          <NotificationsBootstrap />
           <Stack screenOptions={{ headerShown: false }}>
             <Stack.Screen name="index" />
             <Stack.Screen name="settings" options={{ animation: 'none' }} />

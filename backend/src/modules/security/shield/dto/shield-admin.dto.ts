@@ -139,6 +139,14 @@ export class RecordGuardOverrideDto {
   verdict_action: 'warn' | 'block';
 }
 
+/** Backoffice review: which of a company's login domains are really its own. */
+export class ApproveOrganizationLoginDomainsDto {
+  @IsArray()
+  @ArrayMaxSize(30)
+  @Matches(DOMAIN, { each: true })
+  approved_login_domains: string[];
+}
+
 export class EnrollGuardDto {
   @IsString()
   @IsNotEmpty()

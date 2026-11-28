@@ -33,6 +33,7 @@ export default [
         ),
         route("shield/policy", "./pages/backoffice/shield/PolicyPage.tsx"),
         route("shield/feedback", "./pages/backoffice/shield/FeedbackPage.tsx"),
+        route("shield/companies", "./pages/backoffice/shield/CompaniesPage.tsx"),
 
         // Team & roles.
         route(
@@ -83,28 +84,6 @@ export default [
           "./pages/backoffice/settings/SecuritySettingsPage.tsx",
         ),
 
-        // Developer.
-        route("developer", "./pages/backoffice/developer/DeveloperPage.tsx"),
-        route(
-          "developer/api-keys",
-          "./pages/backoffice/developer/ApiKeysPage.tsx",
-        ),
-        route(
-          "developer/api-keys/new",
-          "./pages/backoffice/developer/ApiKeyCreatePage.tsx",
-        ),
-        route(
-          "developer/api-keys/:key_id",
-          "./pages/backoffice/developer/ApiKeyDetailsPage.tsx",
-        ),
-        route(
-          "developer/api-keys/:key_id/edit",
-          "./pages/backoffice/developer/ApiKeyEditPage.tsx",
-        ),
-        route(
-          "developer/service-status",
-          "./pages/backoffice/developer/ServiceStatusPage.tsx",
-        ),
       ]),
     ]),
 

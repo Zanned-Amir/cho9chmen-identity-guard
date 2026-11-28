@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "enrollmentCode": {
+      "title": "Cho9chmen enrollment code",
+      "description": "Company enrollment code from the Cho9chmen console (/org/enrollment). Enrolls the browser automatically.",
+      "type": "string"
+    }
+  }
+}

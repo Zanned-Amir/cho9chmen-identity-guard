@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import WebView, { type WebViewMessageEvent, type WebViewNavigation, type WebViewProps } from 'react-native-webview';
 import { checkGuardPage, fetchOfficialDomains, sendGuardFeedback, sendGuardOverride } from '@/features/guard/api';
 import { INJECTED_GUARD } from '@/features/guard/injected-guard.generated';
+import { recordProtectionVerdict } from '@/features/notifications/notifications';
 import { readEnrollmentCode, useSettingsStore } from '@/features/settings/store';
 import { hostnameOf, matchesDomain } from '@/shared/domain';
 import { resolveLanguage, t } from '@/shared/i18n';
@@ -86,6 +87,7 @@ export function ProtectedBrowser({ initialUrl }: { initialUrl: string }) {
         const v = await checkGuardPage({ apiBase, url: displayUrl, page, language, enrollmentCode: await readEnrollmentCode() });
         if (v.source !== 'rules_fallback') verdicts.current.set(domain, v);
         applyVerdict(v);
+        void recordProtectionVerdict(v);
       } catch {
         // Service unreachable: never silent on a credential page.
         applyVerdict({

@@ -25,7 +25,9 @@ import type { Organization } from 'src/modules/identity/organization/entities/or
 import { AnalyzePageDto } from './dto/analyze-page.dto';
 import { CheckPageDto } from './dto/check-page.dto';
 import { CreateGuardFeedbackDto } from './dto/guard-feedback.dto';
+import { RegisterGuardPushDeviceDto, UnregisterGuardPushDeviceDto } from './dto/guard-push.dto';
 import {
+  ApproveOrganizationLoginDomainsDto,
   ConnectOrganizationAiKeyDto,
   ConnectOrganizationAlertWebhookDto,
   CreateProtectedBrandDto,
@@ -38,6 +40,7 @@ import {
 import { GuardAlertService } from './guard-alert.service';
 import { GuardConfigService } from './guard-config.service';
 import { GuardFeedbackService } from './guard-feedback.service';
+import { GuardPushService } from './guard-push.service';
 import { GuardStatsService } from './guard-stats.service';
 import { ShieldService } from './shield.service';
 
@@ -55,8 +58,25 @@ export class ShieldController {
     private readonly shield: ShieldService,
     private readonly config: GuardConfigService,
     private readonly feedback: GuardFeedbackService,
-    private readonly stats: GuardStatsService
+    private readonly stats: GuardStatsService,
+    private readonly pushNotices: GuardPushService
   ) {}
+
+  /** Mobile app of an enrolled employee: receives company notices. Token + company + language only. */
+  @Public()
+  @HttpCode(200)
+  @Post('push-device')
+  registerGuardPushDevice(@Body() dto: RegisterGuardPushDeviceDto, @IpAddress() ip: string) {
+    return this.pushNotices.registerGuardPushDevice(dto, ip);
+  }
+
+  /** Leaving the company or turning notices off. */
+  @Public()
+  @HttpCode(200)
+  @Post('push-device/remove')
+  unregisterGuardPushDevice(@Body() dto: UnregisterGuardPushDeviceDto, @IpAddress() ip: string) {
+    return this.pushNotices.unregisterGuardPushDevice(dto.token, ip);
+  }
 
   /** "Continue anyway" tap: counted per company per day. No domain, no user. */
   @Public()
@@ -142,6 +162,22 @@ export class AdminShieldController {
   }
 
   @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.read] }])
+  @Get('organizations')
+  listOrganizationGuardSettings(@Paginate() query: PaginateQuery) {
+    return this.config.listOrganizationGuardSettings(query);
+  }
+
+  /** Only approved company login domains join the shared registry. */
+  @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.update] }])
+  @Put('organizations/:id/approved-domains')
+  approveOrganizationLoginDomains(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: ApproveOrganizationLoginDomainsDto
+  ) {
+    return this.config.approveOrganizationLoginDomains(id, dto.approved_login_domains);
+  }
+
+  @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.read] }])
   @Get('brands')
   listProtectedBrands(@Paginate() query: PaginateQuery) {
     return this.config.listProtectedBrands(query);
@@ -199,7 +235,8 @@ export class OrganizationShieldController {
   constructor(
     private readonly config: GuardConfigService,
     private readonly stats: GuardStatsService,
-    private readonly alerts: GuardAlertService
+    private readonly alerts: GuardAlertService,
+    private readonly pushNotices: GuardPushService
   ) {}
 
   @OrganizationPermissions('organization_security:read')
@@ -210,11 +247,28 @@ export class OrganizationShieldController {
 
   @OrganizationPermissions('organization_security:update')
   @Patch('settings')
-  updateOrganizationGuardSettings(
+  async updateOrganizationGuardSettings(
     @CurrentOrganization() org: Organization,
     @Body() dto: UpdateOrganizationGuardSettingsDto
   ) {
-    return this.config.updateOrganizationGuardSettings(org, dto);
+    const before = (await this.config.getOrganizationGuardSettings(org)).mode;
+    const saved = await this.config.updateOrganizationGuardSettings(org, dto);
+    await this.pushNotices.notifyCompanyModeChange(org, before, saved.mode);
+    return saved;
+  }
+
+  /** Enrolled phones that receive company notices (a count, never the devices). */
+  @OrganizationPermissions('organization_security:read')
+  @Get('push')
+  countOrganizationPushDevices(@CurrentOrganization() org: Organization) {
+    return this.pushNotices.countOrganizationPushDevices(org);
+  }
+
+  @OrganizationPermissions('organization_security:update')
+  @HttpCode(200)
+  @Post('push/test')
+  sendTestCompanyPush(@CurrentOrganization() org: Organization) {
+    return this.pushNotices.sendTestCompanyPush(org);
   }
 
   /** Bring your own Anthropic key: checked, stored encrypted, never returned. */
@@ -247,6 +301,12 @@ export class OrganizationShieldController {
   @Delete('alert-webhook')
   disconnectOrganizationAlertWebhook(@CurrentOrganization() org: Organization) {
     return this.alerts.disconnectOrganizationAlertWebhook(org);
+  }
+
+  @OrganizationPermissions('organization_security:read')
+  @Get('imitations')
+  listRecentCompanyImitations(@CurrentOrganization() org: Organization) {
+    return this.alerts.listRecentCompanyImitations(org.id);
   }
 
   @OrganizationPermissions('organization_security:update')

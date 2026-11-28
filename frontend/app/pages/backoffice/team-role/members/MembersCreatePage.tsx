@@ -134,7 +134,7 @@ export default function MembersCreatePage() {
           >
             <Input
               type="email"
-              placeholder="prenom.nom@cho9chmen.tn"
+              placeholder="prenom.nom@cho9chmen.tech"
               {...register("email")}
             />
             {existingAccount && !existingAccount.is_deleted && (

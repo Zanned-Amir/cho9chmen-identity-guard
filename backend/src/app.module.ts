@@ -85,6 +85,7 @@ import { SecurityModule } from './modules/security/security.module';
 // Security
 import { GuardDailyStat } from './modules/security/shield/entities/guard-daily-stat.entity';
 import { GuardFeedback } from './modules/security/shield/entities/guard-feedback.entity';
+import { GuardPushDevice } from './modules/security/shield/entities/guard-push-device.entity';
 import { GuardPolicy } from './modules/security/shield/entities/guard-policy.entity';
 import { OrganizationGuardSettings } from './modules/security/shield/entities/organization-guard-settings.entity';
 import { ProtectedBrand } from './modules/security/shield/entities/protected-brand.entity';
@@ -180,6 +181,7 @@ import { ProtectedBrand } from './modules/security/shield/entities/protected-bra
             OrganizationGuardSettings,
             GuardDailyStat,
             GuardFeedback,
+            GuardPushDevice,
           ],
           // Explicit, like DATABASE_SSL. 'auto' is the old rule (on
           // outside production). A fresh production-mode box has no

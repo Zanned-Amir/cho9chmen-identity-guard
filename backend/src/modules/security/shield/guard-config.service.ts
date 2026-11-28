@@ -32,6 +32,11 @@ const slugify = (value: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
+/** Approved domains the company still lists (removing a domain also withdraws its approval). */
+const approvedDomainsOf = (
+  o: Pick<OrganizationGuardSettings, 'login_domains' | 'approved_login_domains'>
+) => (o.approved_login_domains ?? []).filter((d) => o.login_domains.includes(d));
+
 const newEnrollmentCode = () => randomBytes(5).toString('hex').toUpperCase();
 
 /**
@@ -160,21 +165,24 @@ export class GuardConfigService implements OnModuleInit {
     ]);
     setProtectedBrands([
       ...active.map((b) => ({ name: b.name, keywords: b.keywords, domains: b.official_domains })),
+      // Unapproved company domains never reach the shared registry: anyone could claim any domain.
       ...orgs
-        .filter((o) => o.login_domains.length > 0)
-        .map((o) => ({
+        .map((o) => ({ o, domains: approvedDomainsOf(o) }))
+        .filter(({ domains }) => domains.length > 0)
+        .map(({ o, domains }) => ({
           name: o.organization?.name ?? `Organization ${o.organization_id}`,
           keywords: o.keywords,
-          domains: o.login_domains,
+          domains,
         })),
     ]);
     this.orgByCode.clear();
     this.orgByBrandName.clear();
     for (const o of orgs) {
-      if (o.login_domains.length > 0) {
+      const approved = approvedDomainsOf(o);
+      if (approved.length > 0) {
         this.orgByBrandName.set(o.organization?.name ?? `Organization ${o.organization_id}`, {
           organization_id: o.organization_id,
-          login_domains: o.login_domains,
+          login_domains: approved,
         });
       }
       this.orgByCode.set(o.enrollment_code, {
@@ -182,6 +190,49 @@ export class GuardConfigService implements OnModuleInit {
         organization_name: o.organization?.name ?? '',
       });
     }
+  }
+
+  // ---------------------------------------------------------------- company domain review
+
+  /** Backoffice: companies using the guard and the login domains waiting for review. */
+  listOrganizationGuardSettings(query: PaginateQuery) {
+    return paginate(query, this.orgSettings, {
+      relations: ['organization'],
+      select: [
+        'id',
+        'organization_id',
+        'login_domains',
+        'approved_login_domains',
+        'keywords',
+        'mode',
+        'allow_override',
+        'default_language',
+        'ai_key_status',
+        'alert_webhook_hint',
+        'alert_email',
+        'updated_at',
+        'organization.id',
+        'organization.name',
+        'organization.slug',
+      ],
+      sortableColumns: ['id', 'updated_at'],
+      defaultSortBy: [['updated_at', 'DESC']],
+      searchableColumns: ['organization.name'],
+      maxLimit: 100,
+    });
+  }
+
+  async approveOrganizationLoginDomains(id: number, domains: string[]) {
+    const settings = await this.orgSettings.findOne({
+      where: { id },
+      relations: { organization: true },
+    });
+    if (!settings) throw new NotFoundException('Company settings not found');
+    const wanted = new Set(domains.map((d) => d.toLowerCase().trim()));
+    settings.approved_login_domains = settings.login_domains.filter((d) => wanted.has(d));
+    const saved = await this.orgSettings.save(settings);
+    await this.refreshProtectedBrands();
+    return saved;
   }
 
   // ---------------------------------------------------------------- policy
@@ -226,8 +277,10 @@ export class GuardConfigService implements OnModuleInit {
   ) {
     const settings = await this.getOrganizationGuardSettings(org);
     Object.assign(settings, dto);
-    if (dto.login_domains)
+    if (dto.login_domains) {
       settings.login_domains = dto.login_domains.map((d) => d.toLowerCase().trim());
+      settings.approved_login_domains = approvedDomainsOf(settings);
+    }
     if (dto.keywords)
       settings.keywords = dto.keywords.map((k) => k.toLowerCase().trim()).filter(Boolean);
     const saved = await this.orgSettings.save(settings);

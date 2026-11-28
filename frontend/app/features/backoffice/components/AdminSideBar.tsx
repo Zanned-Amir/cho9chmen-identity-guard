@@ -11,9 +11,9 @@ import {
   BadgeCheck,
   SlidersHorizontal,
   MessageSquareWarning,
+  Building2,
   UserCog,
   Settings,
-  Terminal,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
@@ -33,7 +33,7 @@ const navItemVariants = cva(
   },
 );
 
-type NavKey = "dashboard" | "brands" | "policy" | "feedback" | "team" | "developer" | "settings";
+type NavKey = "dashboard" | "brands" | "policy" | "companies" | "feedback" | "team" | "settings";
 
 type SvgIconComponent = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -59,9 +59,9 @@ const navItems: NavItem[] = [
   { key: "dashboard", label: "Tableau de bord", to: "/backoffice/overview/dashboard", icon: LayoutGrid },
   { key: "brands", label: "Marques protégées", to: "/backoffice/shield/brands", icon: BadgeCheck },
   { key: "policy", label: "Politique du bouclier", to: "/backoffice/shield/policy", icon: SlidersHorizontal },
+  { key: "companies", label: "Entreprises", to: "/backoffice/shield/companies", icon: Building2 },
   { key: "feedback", label: "Signalements d'erreur", to: "/backoffice/shield/feedback", icon: MessageSquareWarning },
   { key: "team", label: "Équipe & rôles", to: "/backoffice/team/members", icon: UserCog },
-  { key: "developer", label: "Développeur", to: "/backoffice/developer", icon: Terminal },
   { key: "settings", label: "Paramètres", to: "/backoffice/settings/profile", icon: Settings },
 ];
 
@@ -71,8 +71,8 @@ export const NAV_ITEM_PERMISSION: Partial<Record<NavKey, { action: string; resou
   brands: { action: "read", resource: "security" },
   policy: { action: "read", resource: "security" },
   feedback: { action: "read", resource: "security" },
+  companies: { action: "read", resource: "security" },
   team: { action: "read", resource: ["roles", "users"] },
-  developer: { action: "read", resource: ["maintenance_config", "api_key"] },
 };
 
 function isItemActive(key: NavKey, pathname: string) {
@@ -83,12 +83,12 @@ function isItemActive(key: NavKey, pathname: string) {
       return pathname.startsWith("/backoffice/shield/brands");
     case "policy":
       return pathname.startsWith("/backoffice/shield/policy");
+    case "companies":
+      return pathname.startsWith("/backoffice/shield/companies");
     case "feedback":
       return pathname.startsWith("/backoffice/shield/feedback");
     case "team":
       return pathname.startsWith("/backoffice/team");
-    case "developer":
-      return pathname.startsWith("/backoffice/developer");
     case "settings":
       return pathname.startsWith("/backoffice/settings");
     default:

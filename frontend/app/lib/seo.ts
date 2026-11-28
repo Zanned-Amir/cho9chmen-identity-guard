@@ -8,7 +8,7 @@ const TRAILING_BRAND = /\s*[—–|·:-]\s*tout\s+est\s+casa\s*$/i;
  * emits absolute URLs — a relative canonical or og:image is ignored by
  * every crawler, which is worse than a slightly wrong host. */
 export const SITE_URL = (
-  import.meta.env.VITE_SITE_URL ?? "https://dev.cho9chmen.tn"
+  import.meta.env.VITE_SITE_URL ?? "https://cho9chmen.tech"
 ).replace(/\/$/, "");
 
 export interface SeoInput {

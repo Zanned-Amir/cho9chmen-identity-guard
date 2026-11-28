@@ -22,6 +22,13 @@ export class OrganizationGuardSettings extends NumericTimestampedEntity {
   @Column({ type: 'jsonb', default: () => "'[]'" })
   login_domains: string[];
 
+  /**
+   * Login domains our team has checked belong to the company. Only these (and the company's
+   * keywords) join the shared registry; unapproved ones apply to the company's own staff only.
+   */
+  @Column({ type: 'jsonb', default: () => "'[]'" })
+  approved_login_domains: string[];
+
   /** Words that identify the company in a lookalike domain (lowercase). */
   @Column({ type: 'jsonb', default: () => "'[]'" })
   keywords: string[];

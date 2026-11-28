@@ -75,3 +75,10 @@ export const sendGuardOverride = (apiBase: string, enrollmentCode: string | null
     { verdict_action: 'block' },
     enrollmentCode ? { 'x-guard-enrollment': enrollmentCode } : {},
   );
+
+/** Company notices on this phone: push token + company code + language, nothing else. */
+export const registerCompanyPushDevice = (apiBase: string, code: string, token: string, language: GuardLanguage) =>
+  postGuardJson<{ registered: boolean }>(`${apiBase}/security/shield/push-device`, { code, token, language });
+
+export const unregisterCompanyPushDevice = (apiBase: string, token: string) =>
+  postGuardJson<{ registered: boolean }>(`${apiBase}/security/shield/push-device/remove`, { token });

@@ -98,6 +98,7 @@ flowchart TD
 | `POST /api/security/shield/enroll` | Employee joins a company with a code | `{ code }` | – |
 | `POST /api/security/shield/override` | User taps « Continuer quand même » on a block screen | `{ verdict_action: "block" }` + enrollment header; adds 1 to the company's daily `overrides` counter (no domain, no user) | – |
 | `POST /api/security/shield/feedback` | User taps « C'est une erreur » (block screen, warning banner) or « Signaler cette page comme fausse » (popup) | `domain` (bare hostname, never a URL), `choice` (`legitimate` \| `should_block`), `verdict_action` | – |
+| `POST /api/security/shield/push-device` (and `/push-device/remove`) | Mobile app joins (or leaves) a company, or the user turns company notices on/off | `{ code, token, language }` (an Expo push token, nothing about the person) | – |
 
 Header `x-guard-enrollment: <code>` applies a company's policy. Header `x-guard-eval-mode: rules|ai|full` is for `eval/` only and is ignored unless `GUARD_EVAL_MODE_ENABLED=true`.
 
@@ -127,6 +128,7 @@ Rate limits: 300 checks/min per IP; 30 AI analyses/min per IP; feedback is rate-
 | Send URL, title, visible-text excerpt, form target, screenshot, **only** for unknown domains with a credential field | Send anything for official or ordinary pages without credential fields |
 | Cache verdicts in memory per domain | Store visited URLs or any browsing history |
 | Daily **counts** per company (checks, warnings, blocks, imitated brands); « got this wrong » counters per domain, sent only when the user taps the button | Per-user logs, URL lists or incident queues in the consoles |
+| A company's **push tokens** (token + company + language) for notices about its own settings; a count in the console | Push notices about scams going around, or anything about pages a user visited |
 | Keep the Anthropic key on the backend | Put any API key in the extension, web app or mobile app |
 
 ---
@@ -194,9 +196,10 @@ React 19 · React Router 8 · Tailwind 4 · React Query · CASL. Same convention
 | `/backoffice/shield/feedback` | Our team | **Error reports**: per-domain counters of « site légitime » / « page fausse », filter, mark as reviewed, jump to the brand registry |
 | `/backoffice/team/…`, `/backoffice/developer` | Our team | Team, roles, sessions, API keys (from the starter) |
 | `/org/auth/login`, `/org/select` | Company IT admin | Sign in, pick the company |
-| `/org/overview` | Company IT admin | Weekly protection summary (**counts only**) |
-| `/org/protection` | Company IT admin | Company login domains (webmail, VPN, ERP), warn/block mode, language, **security team alerts** (email + Slack/Teams webhook, *Envoyer une alerte de test*), and **their own AI key** (paste → *Connecter*) |
-| `/org/enrollment` | Company IT admin | Enrollment code that connects employees' extensions |
+| `/org/overview` | Company IT admin | Setup checklist, **fake domains imitating the company** (in memory since the last API start: address + count only), protection counts |
+| `/backoffice/shield/companies` | Our team | **Companies**: each company's declared login domains; approve them after checking ownership. Only approved domains (and the company's keywords) join the shared registry; unapproved ones protect only that company's enrolled staff |
+| `/org/protection` | Company IT admin | Company login domains (webmail, VPN, ERP), warn/block mode, language, **security team alerts** (email + Slack/Teams webhook, *Envoyer une alerte de test*), and **their own AI key** (paste → *Connecter*), **mobile notices** (count of enrolled phones, test push; employees are told when block/warn changes) |
+| `/org/enrollment` | Company IT admin | Enrollment code, copyable invitation message, steps for Chrome and Android, and the **Chrome Enterprise policy** (`{"enrollmentCode":{"Value":"…"}}`): the extension reads it from managed storage (`managed_schema.json`) and enrolls itself |
 | `/org/members` | Company IT admin | Who can manage the console |
 
 ---

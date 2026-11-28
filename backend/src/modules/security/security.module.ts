@@ -1,18 +1,21 @@
 import { BullModule } from '@nestjs/bullmq';
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { PushModule } from 'src/modules/integrations/push/push.module';
 import { EMAIL_QUEUE } from '../integrations/email/types/email.types';
 import { AiAnalyzerService } from './analysis/ai-analyzer.service';
 import { HeuristicsService } from './analysis/heuristics.service';
 import { GuardDailyStat } from './shield/entities/guard-daily-stat.entity';
 import { GuardFeedback } from './shield/entities/guard-feedback.entity';
 import { GuardPolicy } from './shield/entities/guard-policy.entity';
+import { GuardPushDevice } from './shield/entities/guard-push-device.entity';
 import { OrganizationGuardSettings } from './shield/entities/organization-guard-settings.entity';
 import { ProtectedBrand } from './shield/entities/protected-brand.entity';
 import { GuardAlertService } from './shield/guard-alert.service';
 import { GuardConfigService } from './shield/guard-config.service';
 import { GuardFeedbackService } from './shield/guard-feedback.service';
 import { GuardKeyVaultService } from './shield/guard-key-vault.service';
+import { GuardPushService } from './shield/guard-push.service';
 import { GuardStatsService } from './shield/guard-stats.service';
 import { PageAnalyzerService } from './shield/page-analyzer.service';
 import {
@@ -38,8 +41,10 @@ import { ShieldService } from './shield/shield.service';
       OrganizationGuardSettings,
       GuardDailyStat,
       GuardFeedback,
+      GuardPushDevice,
     ]),
     BullModule.registerQueue({ name: EMAIL_QUEUE }),
+    PushModule,
   ],
   controllers: [ShieldController, AdminShieldController, OrganizationShieldController],
   providers: [
@@ -49,6 +54,7 @@ import { ShieldService } from './shield/shield.service';
     GuardStatsService,
     GuardKeyVaultService,
     GuardFeedbackService,
+    GuardPushService,
     GuardAlertService,
     PageAnalyzerService,
     ShieldService,

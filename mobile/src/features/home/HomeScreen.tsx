@@ -1,9 +1,12 @@
 import Feather from '@expo/vector-icons/Feather';
+import { useQuery } from '@tanstack/react-query';
 import * as Clipboard from 'expo-clipboard';
 import { router } from 'expo-router';
 import { type ComponentRef, useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { weekKey } from '@/features/notifications/notifications';
+import { useNotificationsStore } from '@/features/notifications/store';
 import { useSettingsHydrated, useSettingsStore } from '@/features/settings/store';
 import { TabBar } from './TabBar';
 import { normaliseUrl } from '@/shared/domain';
@@ -14,7 +17,25 @@ type FeatherName = keyof typeof Feather.glyphMap;
 /** Layout inspired by the Bookili home (greeting, status card, round quick actions, cards, chips), in Cho9chmen's brand. */
 export function HomeScreen() {
   const hydrated = useSettingsHydrated();
-  const { language: languageSetting, organizationName, onboardingDone } = useSettingsStore();
+  const { language: languageSetting, organizationName, onboardingDone, apiBase } = useSettingsStore();
+  const week = useNotificationsStore((s) => s.weeks[weekKey()]);
+  // Reachability only: when the service is down, unknown credential pages get a warning, never silence.
+  const { data: online } = useQuery({
+    queryKey: ['service-health', apiBase],
+    queryFn: async () => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5_000);
+      try {
+        return (await fetch(`${apiBase}/health`, { signal: controller.signal })).ok;
+      } catch {
+        return false;
+      } finally {
+        clearTimeout(timer);
+      }
+    },
+    refetchInterval: 60_000,
+  });
+  const offline = online === false;
   const language = resolveLanguage(languageSetting);
   const align = isRtl(language) ? 'text-right' : 'text-left';
   const [link, setLink] = useState('');
@@ -82,13 +103,19 @@ export function HomeScreen() {
           <View className="mx-4 mt-6 overflow-hidden rounded-3xl bg-primary px-5 pb-5 pt-6">
             <View className="absolute -right-10 -top-12 h-40 w-40 rounded-full bg-white/5" />
             <View className="flex-row items-center gap-2 self-center rounded-full bg-white/10 px-3 py-1">
-              <View className="h-2 w-2 rounded-full bg-success" />
+              <View className={`h-2 w-2 rounded-full ${offline ? 'bg-warning' : 'bg-success'}`} />
               <Text className="text-xs font-semibold text-white">
                 {organizationName ? t(language, 'popup_status_company', { company: organizationName }) : t(language, 'popup_status_active')}
               </Text>
             </View>
             <Text className="mt-3 text-center font-heading-bold text-2xl text-white">{t(language, 'home_title')}</Text>
             <Text className="mt-1.5 text-center text-sm leading-5 text-navy-100">{t(language, 'status_body')}</Text>
+            {offline ? (
+              <View className="mt-3 flex-row items-center gap-2 rounded-xl bg-amber-50 px-3 py-2">
+                <Feather name="wifi-off" size={14} color="#B97A12" />
+                <Text className="flex-1 text-xs text-amber-700">{t(language, 'status_offline')}</Text>
+              </View>
+            ) : null}
             <TextInput
               ref={input}
               value={link}
@@ -107,6 +134,23 @@ export function HomeScreen() {
             </Pressable>
           </View>
           {error ? <Text className="mx-4 mt-2 text-center text-sm text-red-700">{error}</Text> : null}
+
+          {/* This week, counted on the phone only (blocks and warnings, no addresses) */}
+          {week && week.blocks + week.warnings > 0 ? (
+            <View className="mx-4 mt-6">
+              <Text className={`font-heading-bold text-base text-foreground ${align}`}>{t(language, 'week_title')}</Text>
+              <View className="mt-3 flex-row gap-3">
+                <View className="flex-1 rounded-2xl bg-red-50 p-4">
+                  <Text className="font-heading-bold text-2xl text-red-700">{week.blocks}</Text>
+                  <Text className="mt-0.5 text-xs font-semibold text-red-700">{t(language, 'week_blocked')}</Text>
+                </View>
+                <View className="flex-1 rounded-2xl bg-amber-50 p-4">
+                  <Text className="font-heading-bold text-2xl text-amber-700">{week.warnings}</Text>
+                  <Text className="mt-0.5 text-xs font-semibold text-amber-700">{t(language, 'week_warned')}</Text>
+                </View>
+              </View>
+            </View>
+          ) : null}
 
           {/* Quick actions: round tinted icons */}
           <Text className={`mt-8 px-4 font-heading-bold text-base text-foreground ${align}`}>{t(language, 'quick_title')}</Text>

@@ -72,6 +72,7 @@ export const PIPELINE = {
       body: "La page appartient-elle vraiment à la marque ? Le registre connaît les vrais domaines des banques, e-wallets, opérateurs et services publics.",
       outcome: "Vrai site : rien ne s'affiche",
       tone: "safe",
+      timing: "Sur l'appareil",
     },
     {
       key: "rules",
@@ -79,6 +80,8 @@ export const PIPELINE = {
       body: "Adresse sosie, extension inhabituelle, formulaire qui envoie ailleurs, marque tunisienne citée hors de son domaine.",
       outcome: "Copie évidente : saisie bloquée",
       tone: "block",
+      // Median from eval/results.md (held-out test, rules mode).
+      timing: "4 ms (médiane)",
     },
     {
       key: "ai",
@@ -86,6 +89,8 @@ export const PIPELINE = {
       body: "Elle lit la page (texte et capture d'écran), identifie la marque imitée et rend ses preuves. Jamais ce que vous tapez.",
       outcome: "Imitation : bloquée · Doute : avertissement",
       tone: "ai",
+      // Median from eval/results.md (held-out test, full pipeline incl. Claude Haiku 5.5).
+      timing: "1,8 s (médiane)",
     },
   ],
 } as const;
@@ -124,7 +129,7 @@ export const PRICING = {
       name: "Personnel",
       price: "0 DT",
       period: "",
-      features: ["Pare-feu d'identifiants", "Garde-codes et cartes", "Explications en 3 langues", "Aucune collecte de données"],
+      features: ["Pare-feu d'identifiants", "Garde-codes, cartes et CIN", "Explications en tounsi, français, anglais, arabe", "Aucune collecte de données"],
       cta: "Installer",
       href: "#download",
     },
@@ -133,7 +138,7 @@ export const PRICING = {
       name: "Business",
       price: "4 DT",
       period: "/ employé / mois",
-      features: ["Console entreprise", "Pages de connexion protégées", "Politique bloquer / avertir", "Rapport hebdomadaire"],
+      features: ["Console entreprise", "Pages de connexion de l'entreprise protégées", "Politique bloquer / avertir", "Alertes à l'équipe sécurité", "Compteurs anonymes"],
       cta: "Commencer",
       href: "/org/auth/login",
     },
@@ -144,7 +149,7 @@ export const PRICING = {
       period: "",
       features: ["Domaines officiels vérifiés", "Badge « Protégé par Cho9chmen »", "Intégration dans votre application", "Rapport d'imitation anonyme"],
       cta: "Nous contacter",
-      href: "mailto:contact@cho9chmen.tn",
+      href: "mailto:contact@cho9chmen.tech",
     },
   ],
 } as const;

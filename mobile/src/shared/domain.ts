@@ -14,7 +14,8 @@ export const matchesDomain = (domain: string, domains: string[]) =>
 /** Accepts "betbank.example/login" or a full URL; returns an http(s) URL or null. */
 export function normaliseUrl(input: string): string | null {
   const trimmed = input.trim();
-  const found = trimmed.match(/https?:\/\/[^\s<>"']+/i)?.[0] ?? trimmed;
+  // A link at the end of a sentence ("…/login." or "(…/login)") must not keep the punctuation.
+  const found = (trimmed.match(/https?:\/\/[^\s<>"']+/i)?.[0] ?? trimmed).replace(/[.,;:!?)\]»]+$/, '');
   const withScheme = /^https?:\/\//i.test(found) ? found : `https://${found}`;
   return hostnameOf(withScheme) ? withScheme : null;
 }

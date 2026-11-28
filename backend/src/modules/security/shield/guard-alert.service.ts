@@ -24,7 +24,11 @@ const WEBHOOK_TIMEOUT_MS = 5_000;
 
 interface PendingAlert {
   count: number;
+  /** Detections since the API started (for the console's "recent imitations"). */
+  total: number;
+  imitatedDomain: string;
   firstSeenAt: Date;
+  lastSeenAt: Date;
   lastSentAt: number | null;
 }
 
@@ -72,10 +76,19 @@ export class GuardAlertService {
           const oldest = this.pending.keys().next().value;
           if (oldest) this.pending.delete(oldest);
         }
-        entry = { count: 0, firstSeenAt: new Date(now), lastSentAt: null };
+        entry = {
+          count: 0,
+          total: 0,
+          imitatedDomain,
+          firstSeenAt: new Date(now),
+          lastSeenAt: new Date(now),
+          lastSentAt: null,
+        };
         this.pending.set(key, entry);
       }
       entry.count += 1;
+      entry.total += 1;
+      entry.lastSeenAt = new Date(now);
       if (entry.lastSentAt !== null && now - entry.lastSentAt < ALERT_INTERVAL_MS) return;
 
       const count = entry.count;
@@ -93,6 +106,23 @@ export class GuardAlertService {
       // Alerts must never break protection.
       this.logger.warn(`Company alert failed: ${(error as Error).message}`);
     }
+  }
+
+  /** Fake domains imitating this company since the API started: addresses and counts only. */
+  listRecentCompanyImitations(organizationId: number) {
+    const prefix = `${organizationId}|`;
+    return [...this.pending.entries()]
+      .filter(([key]) => key.startsWith(prefix))
+      .map(([key, entry]) => ({
+        fake_domain: key.slice(prefix.length),
+        imitated_domain: entry.imitatedDomain,
+        detections: entry.total,
+        first_seen_at: entry.firstSeenAt.toISOString(),
+        last_seen_at: entry.lastSeenAt.toISOString(),
+        alerted: entry.lastSentAt !== null,
+      }))
+      .sort((a, b) => b.last_seen_at.localeCompare(a.last_seen_at))
+      .slice(0, 20);
   }
 
   /** "Send a test alert" button in the enterprise console. */

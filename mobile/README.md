@@ -8,6 +8,19 @@
 2. The page opens with the **real domain always visible** at the top (green "Official site", grey "Unknown site", red "Page blocked").
 3. Tapping a password / card / code / ID field → typing pauses while Cho9chmen checks → fake page: native **block screen** with the reasons, "Go to the real site", "Continue anyway". Official sites: no pause.
 4. Typing a one-time code, a card number or a CIN number into a page shows « Ma tab3ath 7atta code! ».
+5. The home screen shows this week's blocked pages and warnings (counted on the phone), and an amber notice when the service can't be reached.
+
+## Notifications
+
+- **Protection alerts (on the phone only):** if the user leaves the app while a page is being checked and it turns out fake, a local notification says so (« Rod belek! Fausse page bloquée »). A Sunday 18:00 summary gives the week's counts. Nothing is sent anywhere; the phone keeps counts only (no addresses).
+- **Company notices (push):** after joining a company (Settings → Company code), the phone registers its Expo push token with the API (`POST /security/shield/push-device`: token + company code + language only). The company console (`/org/protection` → Notifications mobiles) shows a count and sends a test; employees are told automatically when the company switches between block and warn.
+- Both can be turned off in Settings → Notifications. Leaving the company removes the token from the server.
+
+Push needs a **development build** (not Expo Go), the package `tn.cho9chmen.app`, and once per team:
+
+1. `npx eas-cli init` (adds `extra.eas.projectId` to the app config);
+2. `mobile/google-services.json` from the Firebase project (kept out of git, picked up by `app.config.js`);
+3. expo.dev → project → Credentials → Android → upload the Firebase **service-account key** (FCM V1). That key never goes in the repo.
 
 ## What it can't do (honest limits)
 
@@ -27,7 +40,21 @@ npm start                 # builds the shared guard, then Expo. Press "a" for th
 
 - **Expo Go** (phone): home, protected browser, block screen, code guard all work. "Open with" and "Share" don't (they need native code).
 - **Development build** (everything incl. Open with / Share): `npm run android` (Android Studio + USB debugging), or `npx eas-cli build --profile development --platform android`.
-- **Settings → Service address**: on an emulator keep `http://10.0.2.2:3000/api`; on a phone use your computer's IP, e.g. `http://192.168.1.20:3000/api` (phone and computer on the same private network).
+- **Settings → Service address**: defaults to the live service `https://api.cho9chmen.tech/api`. For a local backend: `http://10.0.2.2:3000/api` on an emulator, or your computer's IP on a phone, e.g. `http://192.168.1.20:3000/api` (same private network).
+
+## Install on a phone (APK, live service)
+
+Expo Go can't do "Open with", "Share" or push, so testers install a real build. One-time setup (an Expo account):
+
+```bash
+cd mobile
+npx eas-cli login
+npx eas-cli init                      # links the project, adds extra.eas.projectId to app.json (commit it)
+npx eas-cli env:create --scope project --environment preview --name GOOGLE_SERVICES_JSON --type file --value ./google-services.json --visibility secret
+npx eas-cli build --profile preview --platform android
+```
+
+The build ends with a download link and a QR code: open it on the phone and install the APK (allow "install unknown apps" for the browser). The app talks to `https://api.cho9chmen.tech/api` out of the box. For company push, also upload the Firebase service-account key once on expo.dev (see Notifications above).
 
 ## Demo on a phone (video)
 
