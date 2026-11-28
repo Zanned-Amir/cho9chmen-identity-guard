@@ -38,7 +38,7 @@ interface AdminTopbarProps {
   userName?: string;
   userAvatar?: string;
   onNotifications?: () => void;
-  onSettings?: () => void;
+
   onUserMenu?: () => void;
   className?: string;
   /** Opens the navigation drawer. Present only below `lg`, where the
@@ -54,7 +54,6 @@ export function AdminTopbar({
   userName,
   userAvatar,
   onNotifications,
-  onSettings,
   onUserMenu,
   className,
   onOpenMenu,
