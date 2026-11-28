@@ -22,6 +22,7 @@ import { GuardPolicy } from './entities/guard-policy.entity';
 import { OrganizationGuardSettings } from './entities/organization-guard-settings.entity';
 import { ProtectedBrand } from './entities/protected-brand.entity';
 import { GuardKeyVaultService } from './guard-key-vault.service';
+import { GuardNotifierService } from './guard-notifier.service';
 import { PageAnalyzerService } from './page-analyzer.service';
 
 const slugify = (value: string) =>
@@ -63,7 +64,8 @@ export class GuardConfigService implements OnModuleInit {
     @InjectRepository(OrganizationGuardSettings)
     private readonly orgSettings: Repository<OrganizationGuardSettings>,
     private readonly vault: GuardKeyVaultService,
-    private readonly pageAnalyzer: PageAnalyzerService
+    private readonly pageAnalyzer: PageAnalyzerService,
+    private readonly notifier: GuardNotifierService
   ) {}
 
   async onModuleInit() {
@@ -277,6 +279,7 @@ export class GuardConfigService implements OnModuleInit {
   ) {
     const settings = await this.getOrganizationGuardSettings(org);
     Object.assign(settings, dto);
+    const previousDomains = new Set(settings.login_domains);
     if (dto.login_domains) {
       settings.login_domains = dto.login_domains.map((d) => d.toLowerCase().trim());
       settings.approved_login_domains = approvedDomainsOf(settings);
@@ -299,6 +302,10 @@ export class GuardConfigService implements OnModuleInit {
     if (conflict) throw new BadRequestException(`${conflict} cannot be both blocked and trusted`);
     const saved = await this.orgSettings.save(settings);
     await this.refreshProtectedBrands();
+    const added = saved.login_domains.filter(
+      (d) => !previousDomains.has(d) && !saved.approved_login_domains.includes(d)
+    );
+    void this.notifier.notifyDomainsToReview(org.name, added);
     return saved;
   }
 

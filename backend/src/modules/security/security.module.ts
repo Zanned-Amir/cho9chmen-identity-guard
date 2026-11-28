@@ -2,11 +2,13 @@ import { BullModule } from '@nestjs/bullmq';
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { PushModule } from 'src/modules/integrations/push/push.module';
+import { OrganizationMember } from '../identity/organization/entities/organization-member.entity';
 import { EMAIL_QUEUE } from '../integrations/email/types/email.types';
+import { NotificationModule } from '../platform/notification/notification.module';
 import { AiAnalyzerService } from './analysis/ai-analyzer.service';
 import { HeuristicsService } from './analysis/heuristics.service';
-import { GuardDailyStat } from './shield/entities/guard-daily-stat.entity';
 import { ConfirmedFakeDomain } from './shield/entities/confirmed-fake-domain.entity';
+import { GuardDailyStat } from './shield/entities/guard-daily-stat.entity';
 import { GuardFeedback } from './shield/entities/guard-feedback.entity';
 import { GuardPolicy } from './shield/entities/guard-policy.entity';
 import { GuardPushDevice } from './shield/entities/guard-push-device.entity';
@@ -16,6 +18,7 @@ import { GuardAlertService } from './shield/guard-alert.service';
 import { GuardConfigService } from './shield/guard-config.service';
 import { GuardFeedbackService } from './shield/guard-feedback.service';
 import { GuardKeyVaultService } from './shield/guard-key-vault.service';
+import { GuardNotifierService } from './shield/guard-notifier.service';
 import { GuardPushService } from './shield/guard-push.service';
 import { GuardStatsService } from './shield/guard-stats.service';
 import { PageAnalyzerService } from './shield/page-analyzer.service';
@@ -44,7 +47,9 @@ import { ShieldService } from './shield/shield.service';
       GuardFeedback,
       GuardPushDevice,
       ConfirmedFakeDomain,
+      OrganizationMember,
     ]),
+    NotificationModule,
     BullModule.registerQueue({ name: EMAIL_QUEUE }),
     PushModule,
   ],
@@ -58,6 +63,7 @@ import { ShieldService } from './shield/shield.service';
     GuardFeedbackService,
     GuardPushService,
     GuardAlertService,
+    GuardNotifierService,
     PageAnalyzerService,
     ShieldService,
   ],

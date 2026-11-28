@@ -43,6 +43,11 @@ export const NOTIFICATION_TEMPLATES_TYPES = {
   HELPDESK_TICKET_ASSIGNED: 'helpdesk.ticket_assigned',
   HELPDESK_SLA_BREACHED: 'helpdesk.sla_breached',
 
+  // Identity Guard
+  GUARD_COMPANY_IMITATION: 'guard.company_imitation',
+  GUARD_DOMAINS_TO_REVIEW: 'guard.domains_to_review',
+  GUARD_FAKE_REPORTED: 'guard.fake_reported',
+
   // Add your own domain events here, then a NotificationPayloadMap entry
   // below and (optionally) a NOTIFICATION_TYPE_SCOPES routing entry.
 } as const;
@@ -66,6 +71,27 @@ export type NotificationChannel =
 export const NOTIFICATION_QUEUE = 'notification_queue';
 
 export type NotificationPayloadMap = {
+  /** To the company's console admins: a page copying its login was stopped (no employee data). */
+  [NOTIFICATION_TEMPLATES_TYPES.GUARD_COMPANY_IMITATION]: {
+    organization_id: number;
+    fake_domain: string;
+    imitated_domain: string;
+    detections: number;
+    is_test: boolean;
+  };
+
+  /** To our team: a company declared login domains that need an ownership check. */
+  [NOTIFICATION_TEMPLATES_TYPES.GUARD_DOMAINS_TO_REVIEW]: {
+    organization_name: string;
+    domains: string[];
+  };
+
+  /** To our team: users report a page as fake (counts only). */
+  [NOTIFICATION_TEMPLATES_TYPES.GUARD_FAKE_REPORTED]: {
+    domain: string;
+    reports: number;
+  };
+
   [NOTIFICATION_TEMPLATES_TYPES.AUTH_LOGIN_DETECTED]: {
     ip_address: string;
     device?: string;

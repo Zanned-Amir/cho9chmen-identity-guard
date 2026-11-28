@@ -15,6 +15,7 @@ import { Repository } from 'typeorm';
 import { ALERT_WEBHOOK_URL } from './dto/shield-admin.dto';
 import { OrganizationGuardSettings } from './entities/organization-guard-settings.entity';
 import { GuardKeyVaultService } from './guard-key-vault.service';
+import { GuardNotifierService } from './guard-notifier.service';
 
 /** At most one alert per fake domain per company per hour; later detections are summed into the next one. */
 const ALERT_INTERVAL_MS = 60 * 60_000;
@@ -57,6 +58,7 @@ export class GuardAlertService {
     private readonly orgSettings: Repository<OrganizationGuardSettings>,
     @InjectQueue(EMAIL_QUEUE) private readonly emailQueue: Queue<EmailMetadata>,
     private readonly vault: GuardKeyVaultService,
+    private readonly notifier: GuardNotifierService,
     private readonly config: ConfigService
   ) {}
 
@@ -178,6 +180,14 @@ export class GuardAlertService {
   }
 
   private async deliverCompanyAlert(organizationId: number, alert: AlertPayload) {
+    // The console bell gets every alert, whether or not email/webhook are set up.
+    void this.notifier.notifyCompanyImitation({
+      organization_id: organizationId,
+      fake_domain: alert.fakeDomain,
+      imitated_domain: alert.imitatedDomain,
+      detections: alert.count,
+      is_test: alert.isTest,
+    });
     const settings = await this.findAlertSettings(organizationId);
     const result = { email: false, webhook: false };
     if (!settings) return result;

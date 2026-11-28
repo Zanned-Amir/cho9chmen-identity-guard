@@ -12,6 +12,7 @@ import { setConfirmedFakeDomains } from './confirmed-fakes.store';
 import type { ConfirmGuardFeedbackDto, CreateGuardFeedbackDto } from './dto/guard-feedback.dto';
 import { ConfirmedFakeDomain } from './entities/confirmed-fake-domain.entity';
 import { GuardFeedback } from './entities/guard-feedback.entity';
+import { GuardNotifierService } from './guard-notifier.service';
 
 const RATE_LIMIT = 20;
 const RATE_WINDOW_MS = 60_000;
@@ -24,7 +25,8 @@ export class GuardFeedbackService implements OnModuleInit {
   constructor(
     @InjectRepository(GuardFeedback) private readonly feedback: Repository<GuardFeedback>,
     @InjectRepository(ConfirmedFakeDomain)
-    private readonly confirmedFakes: Repository<ConfirmedFakeDomain>
+    private readonly confirmedFakes: Repository<ConfirmedFakeDomain>,
+    private readonly notifier: GuardNotifierService
   ) {}
 
   async onModuleInit() {
@@ -41,6 +43,13 @@ export class GuardFeedbackService implements OnModuleInit {
        DO UPDATE SET count = shield_feedback.count + 1, last_reported_at = now(), updated_at = now()`,
       [domain, dto.choice, dto.verdict_action]
     );
+    if (dto.choice === 'should_block') {
+      const reports = await this.feedback.find({ where: { domain, choice: 'should_block' } });
+      void this.notifier.notifyFakeReported(
+        domain,
+        reports.reduce((sum, r) => sum + r.count, 0)
+      );
+    }
     return { received: true };
   }
 

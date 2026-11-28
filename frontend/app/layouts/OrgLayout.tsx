@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
-import { Building2, KeyRound, LayoutGrid, LogOut, ShieldCheck, Users } from "lucide-react";
+import { Bell, Building2, KeyRound, LayoutGrid, LogOut, ShieldCheck, Users } from "lucide-react";
 import { IdentityWallpaper } from "@/components/common/IdentityWallpaper";
 import { Logo } from "@/components/ui";
 import { useLogout } from "@/features/auth/hooks";
@@ -14,6 +14,7 @@ import {
 } from "@/lib/auth.server";
 import { privateMeta } from "@/lib/seo";
 import { cn } from "@/lib/utils";
+import { AdminTopbar } from "@/features/backoffice/components/AdminTopBar";
 import type { Route } from "./+types/OrgLayout";
 
 export function meta() {
@@ -32,6 +33,7 @@ const NAV = [
   { to: "/org/protection", label: "Protection", icon: ShieldCheck },
   { to: "/org/enrollment", label: "Inscription des postes", icon: KeyRound },
   { to: "/org/members", label: "Membres", icon: Users },
+  { to: "/org/notifications", label: "Notifications", icon: Bell },
 ];
 
 /** Enterprise console: the company's IT admin configures how the guard protects its employees. */
@@ -138,6 +140,19 @@ export default function OrgLayout({ loaderData }: Route.ComponentProps) {
           </nav>
         </header>
 
+        <AdminTopbar
+          area="org"
+          className="hidden lg:flex"
+          extraMenuItems={[
+            {
+              label: "Changer d'entreprise",
+              onClick: () => {
+                clearOrganization();
+                navigate("/org/select");
+              },
+            },
+          ]}
+        />
         <main className="min-h-0 flex-1 overflow-y-auto">
           <Outlet />
         </main>

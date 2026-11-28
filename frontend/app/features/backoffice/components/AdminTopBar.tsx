@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, LogOut, Menu } from "lucide-react";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
@@ -8,7 +8,7 @@ import { CountBadge } from "@/components/ui/count-badge";
 import { Icon } from "@/components/ui/icon";
 import { IconButton } from "@/components/ui/icon-button";
 import * as Popover from "@radix-ui/react-popover";
-import { ArrowDownIcon, InfoIcon, BellIcon } from "@/assets/svg";
+import { SearchIcon, ArrowDownIcon, BellIcon } from "@/assets/svg";
 import { useAuthStore } from "@/features/auth/store";
 import { useAdminPageChrome } from "./AdminPageChrome";
 import { useLogout, useLogoutAll } from "@/features/auth/hooks";
@@ -31,6 +31,8 @@ import {
   type NotificationItemProps,
 } from "./NotificationPopover";
 import { ProfileMenu, type ProfileMenuItem } from "./ProfileMenu";
+import { AdminSearchDialog } from "@/features/backoffice/admin-search/components/AdminSearchDialog";
+import type { AdminSearchArea } from "@/features/backoffice/admin-search/constants";
 
 interface AdminTopbarProps {
   userName?: string;
@@ -42,6 +44,10 @@ interface AdminTopbarProps {
   /** Opens the navigation drawer. Present only below `lg`, where the
    * sidebar is not on screen; the hamburger renders when this is given. */
   onOpenMenu?: () => void;
+  /** Which console: decides the search index, the notifications page and the profile links. */
+  area?: AdminSearchArea;
+  /** Extra profile-menu entries (e.g. "Changer d'entreprise" in the company console). */
+  extraMenuItems?: ProfileMenuItem[];
 }
 
 export function AdminTopbar({
@@ -52,7 +58,24 @@ export function AdminTopbar({
   onUserMenu,
   className,
   onOpenMenu,
+  area = "backoffice",
+  extraMenuItems = [],
 }: AdminTopbarProps) {
+  const base = area === "org" ? "/org" : "/backoffice";
+  const loginPath = area === "org" ? "/org/auth/login" : "/backoffice/auth/login";
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  // Ctrl/⌘ + K from anywhere in the console, even from inside a field.
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key.toLowerCase() === "k" && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault();
+        setSearchOpen((open) => !open);
+      }
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
   const navigate = useNavigate();
   const chrome = useAdminPageChrome();
   // Controlled so a row that navigates can close the popover on its way
@@ -67,7 +90,9 @@ export function AdminTopbar({
   // only shows for a role that can actually open it (config:read) —
   // otherwise it was landing every role, marketing included, on a 403.
   const profileMenuItems: ProfileMenuItem[] = [
-    { label: "Mon profil", to: "/backoffice/settings/profile" },
+    ...(area === "backoffice" ? [{ label: "Mon profil", to: "/backoffice/settings/profile" }] : []),
+    { label: "Toutes les notifications", to: `${base}/notifications` },
+    ...extraMenuItems,
   ];
 
 
@@ -113,7 +138,7 @@ export function AdminTopbar({
       label: "Se déconnecter",
       onClick: () => {
         logout.mutate(undefined, {
-          onSettled: () => navigate("/backoffice/auth/login"),
+          onSettled: () => navigate(loginPath),
         });
       },
       tone: "danger",
@@ -126,7 +151,7 @@ export function AdminTopbar({
       label: "Déconnexion de tous les appareils",
       onClick: () => {
         logoutAll.mutate(undefined, {
-          onSettled: () => navigate("/backoffice/auth/login"),
+          onSettled: () => navigate(loginPath),
         });
       },
       tone: "danger",
@@ -175,7 +200,40 @@ export function AdminTopbar({
         </p>
       )}
 
+      <div className="hidden min-w-0 flex-1 md:block md:w-full md:max-w-md md:flex-none md:shrink-0">
+        <button
+          type="button"
+          onClick={() => setSearchOpen(true)}
+          className="flex h-10 w-full items-center gap-2.5 rounded-full border border-border bg-background-subtle px-3.5 transition-colors hover:bg-background"
+        >
+          <Icon size="sm">
+            <SearchIcon className="size-full text-foreground-muted" />
+          </Icon>
+          <span className="truncate text-body-sm font-heading text-foreground-muted">
+            {area === "org" ? "Rechercher dans la console…" : "Rechercher dans l'admin…"}
+          </span>
+          <kbd className="ml-auto hidden shrink-0 rounded border border-border bg-white px-1.5 py-0.5 text-caption text-foreground-muted lg:block">
+            Ctrl K
+          </kbd>
+        </button>
+      </div>
+
+      <AdminSearchDialog open={searchOpen} onOpenChange={setSearchOpen} area={area} />
+
       <div className="ml-auto flex shrink-0 items-center gap-1.5 md:gap-3">
+        <IconButton
+          type="button"
+          variant="ghost"
+          size="default"
+          onClick={() => setSearchOpen(true)}
+          aria-label="Rechercher"
+          className="md:hidden"
+        >
+          <Icon size="sm">
+            <SearchIcon className="size-full text-foreground" />
+          </Icon>
+        </IconButton>
+
 
         <Popover.Root open={notificationsOpen} onOpenChange={setNotificationsOpen}>
           <Popover.Trigger asChild>
@@ -220,6 +278,10 @@ export function AdminTopbar({
                     : undefined
                 }
                 notifications={notificationItems}
+                onViewAll={() => {
+                  setNotificationsOpen(false);
+                  navigate(`${base}/notifications`);
+                }}
                 onLoadMore={hasNextPage ? () => fetchNextPage() : undefined}
                 isLoadingMore={isFetchingNextPage}
               />
@@ -227,15 +289,7 @@ export function AdminTopbar({
           </Popover.Portal>
         </Popover.Root>
 
-        <IconButton
-          type="button"
-          variant="ghost"
-          size="default"
-          onClick={onSettings}
-          aria-label="Informations"
-        >
-          <InfoIcon className="size-5 text-foreground" />
-        </IconButton>
+
 
         <div className="h-7 w-px bg-border" />
 

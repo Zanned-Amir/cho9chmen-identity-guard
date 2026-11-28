@@ -159,6 +159,25 @@ export function formatNotification(notification: Notification): NotificationText
         detail: line(str("sku"), "Retiré de la vente"),
       };
 
+    // ── Identity Guard ──
+    case "guard.company_imitation":
+      return {
+        title: `${d.is_test ? "[Test] " : ""}Une page imite votre connexion`,
+        detail: line(str("fake_domain"), `imite ${str("imitated_domain")}`, `${num("detections") ?? 1} détection(s)`),
+      };
+    case "guard.domains_to_review": {
+      const domains = Array.isArray(d.domains) ? (d.domains as string[]) : [];
+      return {
+        title: `${str("organization_name") || "Une entreprise"} : domaines à vérifier`,
+        detail: domains.join(", ") || undefined,
+      };
+    }
+    case "guard.fake_reported":
+      return {
+        title: "Page signalée comme fausse",
+        detail: line(str("domain"), `${num("reports") ?? 1} signalement(s)`),
+      };
+
     // ── Reports ──
     case "analytics.daily_report":
       return {
@@ -238,6 +257,13 @@ export function resolveNotificationLink(
     case "analytics.daily_report":
       return "/backoffice/analytics/reports";
 
+    case "guard.company_imitation":
+      return "/org/overview";
+    case "guard.domains_to_review":
+      return "/backoffice/shield/companies";
+    case "guard.fake_reported":
+      return "/backoffice/shield/feedback";
+
     case "backoffice.new_activity":
       return "/backoffice/team/activity-report";
 
@@ -269,7 +295,11 @@ export function formatNotificationStatus(notification: Notification): Notificati
   switch (notification.type) {
     case "inventory.out_of_stock":
     case "payment.failed":
+    case "guard.company_imitation":
       return "urgent";
+    case "guard.domains_to_review":
+    case "guard.fake_reported":
+      return "warning";
     case "inventory.low_stock":
     case "order.cancelled":
     case "order_return.requested":

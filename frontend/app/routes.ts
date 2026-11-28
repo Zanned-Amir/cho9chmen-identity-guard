@@ -35,6 +35,7 @@ export default [
         route("shield/policy", "./pages/backoffice/shield/PolicyPage.tsx"),
         route("shield/feedback", "./pages/backoffice/shield/FeedbackPage.tsx"),
         route("shield/companies", "./pages/backoffice/shield/CompaniesPage.tsx"),
+        route("notifications", "./pages/backoffice/NotificationsPage.tsx"),
 
         // Team & roles.
         route(
@@ -116,6 +117,7 @@ export default [
         route("protection", "./pages/org/OrgProtectionPage.tsx"),
         route("enrollment", "./pages/org/OrgEnrollmentPage.tsx"),
         route("members", "./pages/org/OrgMembersPage.tsx"),
+        route("notifications", "./pages/org/OrgNotificationsPage.tsx"),
       ]),
     ]),
     layout("./layouts/OrgAuthLayout.tsx", [
