@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Vérification</title>
+    <!--
+      The Cloudflare widget for the staff mobile app, which has no browser
+      of its own to run it in. The app opens this page in a WebView and
+      reads the token back; Turnstile checks the domain it runs on, which
+      is why this is a real page on the site rather than markup built
+      inside the app.
+    -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        background: #fdfef8;
+        color: #0d2853;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      p {
+        margin: 0;
+        padding: 0 16px;
+        font-size: 14px;
+        text-align: center;
+      }
+    </style>
+    <script>
+      var siteKey = new URLSearchParams(location.search).get("k") || "";
+
+      function send(payload) {
+        if (window.ReactNativeWebView) {
+          window.ReactNativeWebView.postMessage(JSON.stringify(payload));
+        }
+      }
+
+      function say(text) {
+        document.getElementById("message").textContent = text;
+      }
+
+      // Named callback + onload in the script URL: the script is async, so
+      // this is the only point at which window.turnstile is guaranteed.
+      window.onloadTurnstileCallback = function () {
+        if (!siteKey) {
+          say("Clé de vérification absente.");
+          send({ type: "error", reason: "missing-site-key" });
+          return;
+        }
+
+        say("");
+        window.turnstile.render("#widget", {
+          sitekey: siteKey,
+          callback: function (token) {
+            send({ type: "token", token: token });
+          },
+          "error-callback": function () {
+            say("La vérification a échoué. Fermez et réessayez.");
+            send({ type: "error" });
+          },
+          "expired-callback": function () {
+            send({ type: "expired" });
+          },
+        });
+      };
+    </script>
+    <script
+      src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onloadTurnstileCallback"
+      async
+      defer
+    ></script>
+  </head>
+  <body>
+    <div id="widget"></div>
+    <p id="message">Chargement de la vérification…</p>
+  </body>
+</html>

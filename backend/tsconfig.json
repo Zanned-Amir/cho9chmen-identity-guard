@@ -1,0 +1,40 @@
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "resolvePackageJsonExports": true,
+    "types": ["node", "multer"], // lowercase: the package directory is @types/multer, and only a
+    // case-insensitive filesystem (macOS, Windows) let "Multer"
+    // resolve. On Linux the build fails with TS2688.
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "declaration": true,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "target": "ES2023",
+    "sourceMap": true,
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "baseUrl": "./",
+    "paths": {
+      "src/*": ["./src/*"]
+    },
+    "incremental": true,
+    // Keep the incremental cache inside outDir. nest-cli sets
+    // deleteOutDir, so with the cache outside dist the second
+    // `npm run build` wiped dist, saw an up-to-date cache, emitted
+    // zero .js files, and left start:prod failing on a missing
+    // dist/main. Deleting dist now invalidates the cache with it.
+    "tsBuildInfoFile": "./dist/.tsbuildinfo",
+    "skipLibCheck": true,
+    "strictNullChecks": true,
+    "forceConsistentCasingInFileNames": true,
+    "noImplicitAny": false,
+    "strictPropertyInitialization": false,
+    "useUnknownInCatchVariables": false,
+    "strictBindCallApply": false,
+    "noFallthroughCasesInSwitch": false
+  }
+}

@@ -1,0 +1,15 @@
+{{#> layout title=(t 'email.verification.title')}}
+  <div class='iconBadge'><img src='cid:icon-mail' alt='' /></div>
+  <span class='eyebrow'>{{t 'email.verification.eyebrow'}}</span>
+  <h1 class='heading'>{{t 'email.verification.title'}}</h1>
+  <p class='lead'>
+    {{t 'email.verification.greeting' username=username}}
+    {{t 'email.verification.message'}}
+  </p>
+  {{> button href=verificationLink label=(t 'email.verification.cta')}}
+  {{#if expiryTime}}
+    <p class='fineprint'>{{t 'email.verification.expiry'}}
+      {{expiresIn expiryTime}}</p>
+  {{/if}}
+  <p class='fineprint'>{{t 'email.verification.footer'}}</p>
+{{/layout}}

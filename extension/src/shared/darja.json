@@ -1,0 +1,182 @@
+{
+  "ext_name": {
+    "message": "Cho9chmen Identity Guard"
+  },
+  "ext_description": {
+    "message": "Ywa9fek 9bal ma tekteb el mot de passe, el code wala el carte fi page mzayfa."
+  },
+  "checking": {
+    "message": "Cho9chmen 9a3ed ychouf el page…"
+  },
+  "checking_hint": {
+    "message": "Chwaya w taw tnajjem tekteb."
+  },
+  "blocked_overline": {
+    "message": "Page msakra"
+  },
+  "go_real_site": {
+    "message": "Odkhol lel site el s7i7"
+  },
+  "leave_page": {
+    "message": "Okhrej mel page hedhi"
+  },
+  "continue_anyway": {
+    "message": "Kammel 3la mas2oulitek (ma nansa7ekch)"
+  },
+  "why_blocked": {
+    "message": "3lech Cho9chmen sakker el page"
+  },
+  "this_page": {
+    "message": "El page hedhi"
+  },
+  "real_site": {
+    "message": "El site el s7i7"
+  },
+  "protected_by": {
+    "message": "Cho9chmen y7ami fik · 7atta chay men elli tekteb ma yetb3ath"
+  },
+  "warn_overline": {
+    "message": "Rod belek"
+  },
+  "warn_continue": {
+    "message": "Fhemt"
+  },
+  "warn_title_default": {
+    "message": "Thabbet fel adresse 9bal ma tekteb"
+  },
+  "unverified_title": {
+    "message": "Ma najjamtech nt2akked"
+  },
+  "unverified_body": {
+    "message": "Cho9chmen ma najjamch yetsel. Ken {domain} mouch adresse ta3rafha, ma tekteb chay."
+  },
+  "code_otp_title": {
+    "message": "Ma tab3ath 7atta code!"
+  },
+  "code_otp_body": {
+    "message": "7atta banque, 7atta service, 7atta s7abek ma yest7a99ou el code mte3ek. Elli ytalbou bech yodkhol l compte mte3ek."
+  },
+  "code_card_title": {
+    "message": "Hedha numero carte bancaire"
+  },
+  "code_card_body": {
+    "message": "Ma tab3athhech fi discussion. 7ad ma yest7a99 el carte mte3ek bech yrajja3lek flousek wala yab3athlek cadeau."
+  },
+  "code_id_title": {
+    "message": "Hedha numero el CIN"
+  },
+  "code_id_body": {
+    "message": "B numero el CIN mte3ek, el escroc ynajjem y3ammel rou7ou enti. Ma ta3tih ken l service rasmi."
+  },
+  "code_dismiss": {
+    "message": "Fhemt"
+  },
+  "reason_official_domain": {
+    "message": "Adresse rasmia mta3 {brand}"
+  },
+  "reason_brand_lookalike": {
+    "message": "El adresse {domain} tchabbah l esm {brand}"
+  },
+  "reason_brand_off_domain": {
+    "message": "El page t9oul elli hiya {brand}, ama el adresse mouch mte3hom"
+  },
+  "reason_credential_form_on_lookalike": {
+    "message": "Totlob mot de passe, code wala carte"
+  },
+  "reason_claim_vs_location": {
+    "message": "Tchabbah l {brand} (logo, couleurs, ktiba), ama {domain} mouch adresset'hom"
+  },
+  "reason_form_posts_elsewhere": {
+    "message": "El formulaire yab3ath ma3loumetek l site ekher"
+  },
+  "reason_risky_tld": {
+    "message": "Akher el adresse ghrib"
+  },
+  "reason_punycode": {
+    "message": "Adresse mektouba b 7rouf tchabbah"
+  },
+  "reason_ip_url": {
+    "message": "Adresse b ar9am fi blasset esm site"
+  },
+  "reason_url_shortener": {
+    "message": "Lien mkhabbi wra raccourcisseur"
+  },
+  "reason_complex_domain": {
+    "message": "Adresse twila wala m3a99da barcha"
+  },
+  "reason_ai_instruction_in_page": {
+    "message": "El page fiha message mkhabbi mwajjah lel contrôles de sécurité"
+  },
+  "reason_unverified_credential_page": {
+    "message": "Site ma na3rfouhech w yotlob identifiants"
+  },
+  "popup_status_active": {
+    "message": "El 7maya ekhdema"
+  },
+  "popup_status_company": {
+    "message": "Mo7mi m3a {company}"
+  },
+  "popup_language": {
+    "message": "Lougha"
+  },
+  "popup_language_auto": {
+    "message": "Lougha mta3 el navigateur"
+  },
+  "popup_trusted": {
+    "message": "Sites t5athek"
+  },
+  "popup_trusted_none": {
+    "message": "Mazel 7atta wa7ed."
+  },
+  "popup_remove": {
+    "message": "Na7i"
+  },
+  "popup_enroll_title": {
+    "message": "Code mta3 el charika"
+  },
+  "popup_enroll_placeholder": {
+    "message": "Mathalan 4F7A2C91B0"
+  },
+  "popup_enroll_button": {
+    "message": "Odkhol"
+  },
+  "popup_enroll_error": {
+    "message": "Code ma na3rfouhech."
+  },
+  "popup_leave_company": {
+    "message": "Okhrej mel charika"
+  },
+  "popup_privacy": {
+    "message": "Cho9chmen 3omrou ma ya9ra elli tekteb w ma yesajjel 7atta historique."
+  },
+  "popup_api": {
+    "message": "Adresse el service (développement)"
+  },
+  "popup_save": {
+    "message": "Sajjel"
+  },
+  "feedback_mistake": {
+    "message": "Ghalta? El site hedha s7i7"
+  },
+  "feedback_thanks": {
+    "message": "Ya3tik essa7a, équipe Cho9chmen bech tthabbet fih."
+  },
+  "feedback_failed": {
+    "message": "Ma njemnech nab3thou el signalement tawa."
+  },
+  "popup_report_title": {
+    "message": "El page hedhi tbanlek mzayfa?"
+  },
+  "popup_report_button": {
+    "message": "Signali el page hedhi mzayfa"
+  },
+  "popup_report_done": {
+    "message": "Ya3tik essa7a, tba3ath : {domain}"
+  },
+  "popup_report_unavailable": {
+    "message": "El page hedhi ma tnajjemch tsignaliha."
+  },
+  "popup_report_hint": {
+    "message": "Ken el domaine yetba3ath, jamais l'adresse kemla wala chnowa tekteb."
+  }
+}

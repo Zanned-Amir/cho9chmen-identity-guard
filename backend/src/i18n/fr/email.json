@@ -1,0 +1,218 @@
+{
+  "subjects": {
+    "welcome": "Bienvenue à bord",
+    "verification": "Vérifiez votre adresse e-mail",
+    "verification_otp": "Votre code de vérification d'e-mail",
+    "password_reset": "Réinitialiser votre mot de passe",
+    "password_reset_otp": "Votre code de réinitialisation de mot de passe",
+    "password_changed": "Votre mot de passe a été modifié",
+    "new_device_login": "Nouvelle connexion détectée",
+    "change_email": "Confirmez votre changement d'e-mail",
+    "email_changed": "Votre adresse e-mail a été modifiée",
+    "m2fa_otp": "Votre code d'authentification à deux facteurs",
+    "user_created": "Votre compte a été créé",
+    "password_reset_by_admin": "Votre mot de passe a été réinitialisé",
+    "invite_backoffice": "Invitation à rejoindre le backoffice",
+    "invite_user": "Invitation à rejoindre notre plateforme",
+    "telegram_otp": "Votre code de vérification Telegram",
+    "organization_invitation": "Invitation à rejoindre une organisation",
+    "helpdesk_ticket_reply": "Nouvelle réponse à votre demande",
+    "helpdesk_ticket_resolved": "Votre demande a été résolue"
+  },
+  "welcome": {
+    "eyebrow": "Votre compte est prêt",
+    "title": "Bienvenue à bord",
+    "greeting": "Bonjour {username}!",
+    "message": "Merci de rejoindre notre communauté. Nous sommes ravis de vous aider à trouver le partenaire d'études parfait.",
+    "cta": "Commencer",
+    "footer": "Si vous avez des questions, contactez notre équipe support"
+  },
+  "verification": {
+    "eyebrow": "Confirmation requise",
+    "title": "Vérifiez votre adresse e-mail",
+    "greeting": "Bonjour {username}!",
+    "message": "Veuillez vérifier votre adresse e-mail en cliquant sur le lien ci-dessous:",
+    "cta": "Vérifier l'e-mail",
+    "expiry": "Ce lien expire",
+    "footer": "Si vous n'avez pas demandé cela, veuillez ignorer cet e-mail."
+  },
+  "password_reset": {
+    "eyebrow": "Sécurité du compte",
+    "title": "Réinitialiser votre mot de passe",
+    "greeting": "Bonjour {username}!",
+    "message": "Nous avons reçu une demande de réinitialisation de votre mot de passe. Cliquez sur le lien ci-dessous pour créer un nouveau mot de passe:",
+    "cta": "Réinitialiser le mot de passe",
+    "expiry": "Ce lien expire",
+    "footer": "Si vous n'avez pas demandé cela, veuillez ignorer cet e-mail et votre mot de passe restera inchangé."
+  },
+  "password_changed": {
+    "eyebrow": "Sécurité du compte",
+    "title": "Mot de passe modifié",
+    "greeting": "Bonjour {username}!",
+    "message": "Votre mot de passe a été modifié avec succès.",
+    "note": "Si vous n'avez pas effectué cette modification, veuillez réinitialiser votre mot de passe immédiatement.",
+    "cta": "Gérer le compte",
+    "footer": "Pour votre sécurité, ne partagez jamais votre mot de passe avec quiconque."
+  },
+  "new_device_login": {
+    "eyebrow": "Sécurité du compte",
+    "title": "Nouvelle connexion détectée",
+    "greeting": "Bonjour {username}!",
+    "message": "Nous avons détecté une connexion à votre compte administrateur depuis un appareil que nous ne reconnaissons pas.",
+    "details": "Appareil : {device} • Adresse IP : {ip} • Le {time}",
+    "warning": "Si c'était bien vous, aucune action n'est nécessaire. Si vous ne reconnaissez pas cette connexion, changez votre mot de passe immédiatement et déconnectez cet appareil.",
+    "cta": "Gérer mes sessions",
+    "footer": "Pour votre sécurité, ne partagez jamais vos identifiants avec quiconque."
+  },
+  "verification_otp": {
+    "eyebrow": "Confirmation requise",
+    "title": "Vérifiez votre adresse e-mail",
+    "greeting": "Bonjour",
+    "message": "Veuillez utiliser le code ci-dessous pour vérifier votre adresse e-mail:",
+    "important": "Important",
+    "warning": "Ne partagez pas ce code avec quiconque. Nous ne demanderons jamais ce code.",
+    "expiry": "Le code expire",
+    "questions": "Si vous n'avez pas demandé cette vérification, veuillez ignorer cet e-mail."
+  },
+  "password_reset_otp": {
+    "eyebrow": "Sécurité du compte",
+    "title": "Réinitialiser votre mot de passe",
+    "greeting": "Bonjour",
+    "message": "Nous avons reçu une demande de réinitialisation de votre mot de passe. Utilisez le code ci-dessous pour créer un nouveau mot de passe:",
+    "important": "Important",
+    "warning": "Ne partagez pas ce code avec quiconque. Nous ne demanderons jamais ce code.",
+    "expiry": "Le code expire",
+    "questions": "Si vous n'avez pas demandé cela, veuillez ignorer cet e-mail et votre mot de passe restera inchangé."
+  },
+  "change_email": {
+    "eyebrow": "Mise à jour e-mail",
+    "title": "Confirmez votre changement d'e-mail",
+    "greeting": "Bonjour",
+    "message": "Vous avez demandé à modifier votre adresse e-mail. Veuillez confirmer cette action en cliquant sur le lien ci-dessous.",
+    "new_email": "Nouvelle adresse e-mail",
+    "confirmation_required": "Cliquez sur le bouton ci-dessous pour confirmer votre nouvelle adresse e-mail:",
+    "confirm_button": "Confirmer le changement d'e-mail",
+    "warning": "Important",
+    "link_expiration": "Ce lien de confirmation expire",
+    "no_action_required": "Si vous n'avez pas demandé ce changement, veuillez ignorer cet e-mail et votre adresse e-mail restera inchangée."
+  },
+  "email_changed": {
+    "eyebrow": "E-mail modifié",
+    "title": "E-mail modifié avec succès",
+    "greeting": "Bonjour",
+    "success_message": "Succès! Votre adresse e-mail a été modifiée avec succès.",
+    "confirmation_complete": "Votre demande de changement d'e-mail a été complétée et vérifiée.",
+    "details": "Détails du changement",
+    "previous_email": "E-mail précédent",
+    "new_email": "Nouvelle adresse e-mail",
+    "date": "Modifié le",
+    "security_note": "Note de sécurité :",
+    "security_message": "Si vous n'avez pas effectué ce changement, veuillez contacter notre équipe d'assistance immédiatement.",
+    "view_account": "Afficher les paramètres du compte",
+    "questions_contact": "Si vous avez des questions, veuillez contacter notre",
+    "support": "équipe d'assistance"
+  },
+  "m2fa_otp": {
+    "eyebrow": "Vérification de sécurité",
+    "title": "Votre code d'authentification à deux facteurs",
+    "greeting": "Bonjour",
+    "message": "Vous avez demandé un code d'authentification à deux facteurs. Utilisez le code ci-dessous pour vérifier votre identité:",
+    "expires_on": "Expire",
+    "do_not_share": "Ne partagez pas ce code",
+    "warning_message": "Ce code est destiné à la sécurité de votre compte. Ne le partagez jamais avec quiconque, et nous ne le demanderons jamais.",
+    "alternative_method": "Si vous n'avez pas demandé ce code, vous pouvez ignorer cet e-mail en toute sécurité.",
+    "security_alert": "Alerte de sécurité",
+    "security_message": "Si cette tentative de connexion n'a pas été faite par vous, veuillez changer votre mot de passe immédiatement.",
+    "questions_contact": "Si vous avez des questions, veuillez contacter notre",
+    "support": "équipe d'assistance"
+  },
+  "telegram_otp": {
+    "eyebrow": "Vérification Telegram",
+    "title": "Votre code de vérification Telegram",
+    "greeting": "Bonjour",
+    "message": "Utilisez ce code a usage unique pour confirmer votre demande de verification Telegram.",
+    "expires_on": "Expire",
+    "ignore": "Si vous n'avez pas demande ce code, vous pouvez ignorer ce message en toute securite."
+  },
+  "user_created": {
+    "eyebrow": "Compte créé",
+    "title": "Votre compte a été créé",
+    "greeting": "Bonjour {username}!",
+    "message": "Votre compte utilisateur a été créé avec succès. Veuillez trouver ci-dessous vos identifiants de connexion.",
+    "email_label": "Adresse e-mail",
+    "password_label": "Mot de passe temporaire",
+    "important": "Important",
+    "security_warning": "Ceci est un mot de passe temporaire. Pour votre sécurité, nous vous recommandons fortement de changer votre mot de passe immédiatement après votre première connexion.",
+    "first_login_instruction": "Vous pouvez maintenant vous connecter à votre compte en utilisant les identifiants fournis ci-dessus.",
+    "login_button": "Se connecter à votre compte",
+    "need_help": "Si vous avez besoin d'aide ou avez des questions, notre équipe d'assistance est là pour vous aider."
+  },
+  "password_reset_by_admin": {
+    "eyebrow": "Sécurité du compte",
+    "title": "Votre mot de passe a été réinitialisé",
+    "greeting": "Bonjour {username}!",
+    "message": "Un administrateur a réinitialisé le mot de passe de votre compte. Voici votre mot de passe temporaire.",
+    "email_label": "Adresse e-mail",
+    "password_label": "Mot de passe temporaire",
+    "important": "Important",
+    "security_warning": "Ceci est un mot de passe temporaire. Pour votre sécurité, nous vous recommandons fortement de le modifier immédiatement après votre prochaine connexion.",
+    "not_you_warning": "Si vous n'êtes pas à l'origine de cette demande, contactez immédiatement un administrateur.",
+    "login_button": "Se connecter à votre compte",
+    "footer": "Pour votre sécurité, ne partagez jamais votre mot de passe avec quiconque."
+  },
+  "invite_backoffice": {
+    "eyebrow": "Invitation d'équipe",
+    "title": "Invitation à rejoindre le backoffice",
+    "greeting": "Bonjour {username}!",
+    "message": "Vous avez été invité à rejoindre le backoffice. Veuillez utiliser le lien ci-dessous pour accepter l'invitation et configurer votre compte.",
+    "invitation_link": "Accepter l'invitation",
+    "expiry": "Ce lien d'invitation expire",
+    "footer": "Si vous n'avez pas demandé cette invitation, veuillez ignorer cet e-mail."
+  },
+  "invite_user": {
+    "eyebrow": "Vous êtes invité",
+    "title": "Invitation à rejoindre notre plateforme",
+    "greeting": "Bonjour {username}!",
+    "message": "Vous avez été invité à rejoindre notre plateforme. Veuillez utiliser le lien ci-dessous pour accepter l'invitation et configurer votre compte.",
+    "invitation_link": "Accepter l'invitation",
+    "expiry": "Ce lien d'invitation expire",
+    "footer": "Si vous n'avez pas demandé cette invitation, veuillez ignorer cet e-mail."
+  },
+  "organization_invitation": {
+    "eyebrow": "Vous êtes invité",
+    "title": "Rejoindre {organizationName}",
+    "greeting": "Bonjour {username} !",
+    "message": "{inviterName} vous invite à rejoindre {organizationName}. Acceptez l'invitation pour commencer à collaborer. Si vous n'avez pas encore de compte, créez-en un avec cette adresse e-mail.",
+    "invitation_link": "Accepter l'invitation",
+    "expiry": "Cette invitation expire",
+    "footer": "Si vous n'attendiez pas cette invitation, vous pouvez ignorer cet e-mail."
+  },
+  "helpdesk_ticket_reply": {
+    "title": "Nouvelle réponse sur {ticketNumber}",
+    "greeting": "Bonjour {username},",
+    "message": "{agentName} a répondu à votre demande « {subject} » :",
+    "view_button": "Voir et répondre",
+    "footer": "Répondez depuis votre espace support ; les réponses à cet e-mail ne sont pas lues."
+  },
+  "helpdesk_ticket_resolved": {
+    "title": "{ticketNumber} est résolu",
+    "greeting": "Bonjour {username},",
+    "message": "Nous avons marqué votre demande « {subject} » comme résolue.",
+    "view_button": "Voir le ticket",
+    "footer": "Pas résolu ? Répondez sur le ticket dans les {days} jours et il sera rouvert."
+  },
+  "footer": {
+    "regards": "Cordialement,",
+    "team": "L'équipe {appName}"
+  },
+  "common": {
+    "unsubscribe": "Se désabonner des e-mails",
+    "copyright": "{appName}. Tous les droits réservés.",
+    "footer_tagline": "Envoyé par {appName}.",
+    "footer_unsubscribe": "Se désabonner",
+    "footer_preferences": "Préférences e-mail",
+    "otp_label": "Votre code de vérification"
+  },
+  "footer_text": "Ceci est un message automatisé, veuillez ne pas répondre à cet e-mail.",
+  "all_rights_reserved": "Tous les droits réservés."
+}

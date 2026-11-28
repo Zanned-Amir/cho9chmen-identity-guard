@@ -1,0 +1,11 @@
+{{#> layout title=(t 'email.helpdesk_ticket_resolved.title' ticketNumber=ticketNumber) minimal=true}}
+  <div class='iconBadge'><img src='cid:icon-check' alt='' /></div>
+  <span class='eyebrow'>{{ticketNumber}}</span>
+  <h1 class='heading'>{{t 'email.helpdesk_ticket_resolved.title' ticketNumber=ticketNumber}}</h1>
+  <p class='lead'>
+    {{t 'email.helpdesk_ticket_resolved.greeting' username=username}}
+    {{t 'email.helpdesk_ticket_resolved.message' subject=subject}}
+  </p>
+  {{> button href=ticketLink label=(t 'email.helpdesk_ticket_resolved.view_button')}}
+  <p class='fineprint'>{{t 'email.helpdesk_ticket_resolved.footer' days=reopenDays}}</p>
+{{/layout}}

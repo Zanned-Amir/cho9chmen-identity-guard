@@ -1,0 +1,7 @@
+{
+  "_comment": "Copy to pre-prod-allowlist.json and set PRE_PROD_ACCESS_ENABLED=true on the pre-production server only. Only these e-mails may log in, register, or return through OAuth there. Matching is case-insensitive.",
+  "emails": [
+    "tester@example.com",
+    "qa@example.com"
+  ]
+}

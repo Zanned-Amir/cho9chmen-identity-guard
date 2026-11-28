@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Cho9chmen</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="head">
+    <img src="icons/lockup-white.svg" alt="Cho9chmen Identity Guard" height="34">
+  </header>
+  <main class="main">
+    <p class="status" id="status"><span class="dot"></span><span id="status-text"></span></p>
+
+    <section class="section" id="report-section">
+      <p class="label" id="report-label"></p>
+      <button class="btn secondary wide" id="report-button" type="button"></button>
+      <p class="hint" id="report-note" role="status"></p>
+    </section>
+
+    <section class="section">
+      <label class="label" for="language" id="language-label"></label>
+      <select id="language" class="control">
+        <option value="auto" id="language-auto"></option>
+        <option value="aeb-Latn">Darja (Tounsi)</option>
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+      </select>
+    </section>
+
+    <section class="section">
+      <p class="label" id="enroll-label"></p>
+      <form id="enroll-form" class="row">
+        <input id="enroll-code" class="control" autocomplete="off" spellcheck="false" maxlength="20">
+        <button class="btn" id="enroll-button" type="submit"></button>
+      </form>
+      <p class="error" id="enroll-error" hidden></p>
+      <button class="link" id="leave-company" type="button" hidden></button>
+    </section>
+
+    <section class="section">
+      <p class="label" id="trusted-label"></p>
+      <ul class="trusted" id="trusted"></ul>
+    </section>
+
+    <details class="section dev">
+      <summary id="api-label"></summary>
+      <form id="api-form" class="row">
+        <input id="api-url" class="control" spellcheck="false">
+        <button class="btn secondary" id="api-save" type="submit"></button>
+      </form>
+    </details>
+
+    <p class="privacy" id="privacy"></p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

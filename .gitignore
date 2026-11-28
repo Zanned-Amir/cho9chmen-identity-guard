@@ -1,0 +1,44 @@
+# Dependencies and builds
+node_modules/
+dist/
+build/
+.react-router/
+.expo/
+
+# Secrets and local config
+.env
+.env.local
+.env.docker.prod
+*.local.json
+.claude/settings.local.json
+
+# Logs
+logs/
+*.log
+logs-dev.txt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Internal planning docs (not part of the submission repo); the brand kit is shared with the team
+docs/*
+!docs/brand/
+!docs/HOW-IT-WORKS.md
+!docs/WRITTEN-REPORT.md
+!docs/DEMO-VIDEO.md
+eval/node_modules/
+*.tgz
+
+# Files the Claude desktop app saves from the chat
+Claude outputs/
+
+# Extension test artefacts
+extension/test/.profile/
+extension/test/shots/
+
+# Demo Chrome profile (scripts/demo.sh)
+.demo-profile/
+
+# Firebase client config (API key): keep local, never in the repo
+mobile/google-services.json

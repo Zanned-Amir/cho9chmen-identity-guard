@@ -1,0 +1,107 @@
+# Production stack.
+#
+#   docker compose --env-file .env.docker.prod -f docker-compose.prod.yml up -d
+#
+# THE DIFFERENCE FROM THE DEV FILE IS THE DEFAULTS: there are none.
+#
+# Every secret uses ${VAR:?message}, which makes Compose refuse to start
+# and print that message when the variable is missing or empty. A
+# production file that quietly falls back to admin/admin is worse than
+# one that crashes — it boots, it looks fine, and the database sits there
+# with the credentials in this repository's history.
+#
+# Mail is NOT here. Production points EMAIL_HOST/PORT/USER/PASSWORD at a
+# real SMTP provider. For a staging box that must not send real mail,
+# layer the catcher on top:
+#
+#   docker compose --env-file .env.docker.prod \
+#     -f docker-compose.prod.yml \
+#     -f docker-compose.mailcatcher.yml up -d
+#
+# It lives in its own file rather than behind a `profiles:` key because
+# Compose interpolates every service in a file whether or not its profile
+# is active — so the catcher's required credentials would have blocked a
+# normal production start that never intended to run it.
+#
+# Ports bind to 127.0.0.1 by default. Postgres, Redis and MinIO have no
+# business being reachable from the internet; the app talks to them over
+# the compose network by service name. Override *_BIND only if something
+# outside this host genuinely needs in, and put a firewall in front.
+# Ports default to the cho9chmen.tech slots on the shared server (5432/5433,
+# 6379/6380 and 9000-9003 are used by other sites there).
+name: cho9chmen-prod
+
+services:
+  database:
+    image: postgres:${POSTGRES_VERSION:?set POSTGRES_VERSION, e.g. 17-alpine}
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB}
+    ports:
+      - "${POSTGRES_BIND:-127.0.0.1}:${POSTGRES_PORT:-5442}:5432"
+    volumes:
+      # The conventional path, unlike the dev file: this stack starts
+      # from an empty volume, so there is no existing layout to preserve.
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    logging: &logging
+      # Unbounded container logs are a slow-motion outage: they fill the
+      # disk over weeks and take the database down with them.
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  redis:
+    image: redis:${REDIS_VERSION:?set REDIS_VERSION, e.g. 8.6.1}
+    restart: always
+    command: >
+      redis-server
+      --requirepass ${REDIS_PASSWORD:?set REDIS_PASSWORD}
+      --maxmemory ${REDIS_MAXMEMORY:-256mb}
+      --maxmemory-policy ${REDIS_MAXMEMORY_POLICY:-noeviction}
+    ports:
+      - "${REDIS_BIND:-127.0.0.1}:${REDIS_PORT:-6390}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    logging: *logging
+
+  minio:
+    image: minio/minio:${MINIO_VERSION:?set MINIO_VERSION}
+    restart: always
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?set MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?set MINIO_ROOT_PASSWORD}
+      # Where the console is reachable from a browser. Without it the
+      # console assumes it owns the root of the host and its redirects
+      # and asset paths break when served under /console.
+      MINIO_BROWSER_REDIRECT_URL: ${MINIO_BROWSER_REDIRECT_URL:-}
+    ports:
+      - "${MINIO_BIND:-127.0.0.1}:${MINIO_API_PORT:-9010}:9000"
+      - "${MINIO_BIND:-127.0.0.1}:${MINIO_CONSOLE_PORT:-9011}:9001"
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    logging: *logging
+
+volumes:
+  db_data:
+  redis_data:
+  minio_data:

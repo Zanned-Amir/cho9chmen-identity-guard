@@ -1,0 +1,182 @@
+{
+  "ext_name": {
+    "message": "الشقشمان - حارس الهوية"
+  },
+  "ext_description": {
+    "message": "يمنع كتابة كلمات السر والرموز وأرقام البطاقات في الصفحات المزيفة ويشرح السبب."
+  },
+  "checking": {
+    "message": "الشقشمان يتحقق من هذه الصفحة…"
+  },
+  "checking_hint": {
+    "message": "يمكنك الكتابة بعد لحظة."
+  },
+  "blocked_overline": {
+    "message": "صفحة محظورة"
+  },
+  "go_real_site": {
+    "message": "اذهب إلى الموقع الحقيقي"
+  },
+  "leave_page": {
+    "message": "غادر هذه الصفحة"
+  },
+  "continue_anyway": {
+    "message": "المتابعة رغم ذلك (غير مستحسن)"
+  },
+  "why_blocked": {
+    "message": "لماذا حظر الشقشمان هذه الصفحة"
+  },
+  "this_page": {
+    "message": "هذه الصفحة"
+  },
+  "real_site": {
+    "message": "الموقع الحقيقي"
+  },
+  "protected_by": {
+    "message": "بحماية الشقشمان · لا يُرسل أي شيء تكتبه"
+  },
+  "warn_overline": {
+    "message": "احذر"
+  },
+  "warn_continue": {
+    "message": "فهمت"
+  },
+  "warn_title_default": {
+    "message": "تحقق من العنوان قبل الكتابة"
+  },
+  "unverified_title": {
+    "message": "تعذّر التحقق من هذه الصفحة"
+  },
+  "unverified_body": {
+    "message": "تعذّر على الشقشمان الاتصال بخدمته. إن لم يكن {domain} عنوانًا تعرفه فلا تكتب شيئًا."
+  },
+  "code_otp_title": {
+    "message": "لا ترسل هذا الرمز لأي أحد!"
+  },
+  "code_otp_body": {
+    "message": "لا يحتاج أي بنك أو خدمة أو صديق إلى رمزك. من يطلبه يريد الدخول إلى حسابك."
+  },
+  "code_card_title": {
+    "message": "هذا رقم بطاقة بنكية"
+  },
+  "code_card_body": {
+    "message": "لا ترسله أبدًا في محادثة. لا أحد يحتاج بطاقتك ليعيد لك المال أو يرسل لك جائزة."
+  },
+  "code_id_title": {
+    "message": "هذا رقم بطاقة تعريف"
+  },
+  "code_id_body": {
+    "message": "برقم بطاقة تعريفك يمكن لمحتال أن ينتحل شخصيتك. لا تعطه إلا لجهة رسمية."
+  },
+  "code_dismiss": {
+    "message": "فهمت"
+  },
+  "reason_official_domain": {
+    "message": "العنوان الرسمي لـ {brand}"
+  },
+  "reason_brand_lookalike": {
+    "message": "العنوان {domain} يقلّد اسم {brand}"
+  },
+  "reason_brand_off_domain": {
+    "message": "تقدّم الصفحة نفسها على أنها {brand} لكن العنوان ليس لها"
+  },
+  "reason_credential_form_on_lookalike": {
+    "message": "تطلب كلمة سر أو رمزًا أو بطاقة"
+  },
+  "reason_claim_vs_location": {
+    "message": "تشبه {brand} (الشعار والألوان والنصوص) لكن {domain} ليس عنوانها"
+  },
+  "reason_form_posts_elsewhere": {
+    "message": "النموذج يرسل بياناتك إلى موقع آخر"
+  },
+  "reason_risky_tld": {
+    "message": "نهاية عنوان غير معتادة"
+  },
+  "reason_punycode": {
+    "message": "عنوان مكتوب بحروف مضللة"
+  },
+  "reason_ip_url": {
+    "message": "عنوان رقمي بدل اسم موقع"
+  },
+  "reason_url_shortener": {
+    "message": "رابط مخفي خلف مختصر روابط"
+  },
+  "reason_complex_domain": {
+    "message": "عنوان طويل أو معقد بشكل غير عادي"
+  },
+  "reason_ai_instruction_in_page": {
+    "message": "تحتوي الصفحة على رسالة مخفية موجهة لأنظمة الحماية"
+  },
+  "reason_unverified_credential_page": {
+    "message": "موقع غير معروف يطلب بيانات الدخول"
+  },
+  "popup_status_active": {
+    "message": "الحماية مفعّلة"
+  },
+  "popup_status_company": {
+    "message": "بحماية {company}"
+  },
+  "popup_language": {
+    "message": "اللغة"
+  },
+  "popup_language_auto": {
+    "message": "لغة المتصفح"
+  },
+  "popup_trusted": {
+    "message": "مواقع موثوقة"
+  },
+  "popup_trusted_none": {
+    "message": "لا شيء حاليًا."
+  },
+  "popup_remove": {
+    "message": "إزالة"
+  },
+  "popup_enroll_title": {
+    "message": "رمز المؤسسة"
+  },
+  "popup_enroll_placeholder": {
+    "message": "مثال 4F7A2C91B0"
+  },
+  "popup_enroll_button": {
+    "message": "انضمام"
+  },
+  "popup_enroll_error": {
+    "message": "رمز غير معروف."
+  },
+  "popup_leave_company": {
+    "message": "مغادرة المؤسسة"
+  },
+  "popup_privacy": {
+    "message": "لا يقرأ الشقشمان ما تكتبه أبدًا ولا يحتفظ بسجل تصفح."
+  },
+  "popup_api": {
+    "message": "عنوان الخدمة (تطوير)"
+  },
+  "popup_save": {
+    "message": "حفظ"
+  },
+  "feedback_mistake": {
+    "message": "هل هذا خطأ؟ هذا الموقع حقيقي"
+  },
+  "feedback_thanks": {
+    "message": "شكرًا، فريق الشقشمان سيتحقق من هذا الموقع."
+  },
+  "feedback_failed": {
+    "message": "تعذّر إرسال البلاغ الآن."
+  },
+  "popup_report_title": {
+    "message": "هل تبدو لك هذه الصفحة مزيفة؟"
+  },
+  "popup_report_button": {
+    "message": "الإبلاغ عن هذه الصفحة كمزيفة"
+  },
+  "popup_report_done": {
+    "message": "شكرًا، تم إرسال البلاغ: {domain}"
+  },
+  "popup_report_unavailable": {
+    "message": "لا يمكن الإبلاغ عن هذه الصفحة."
+  },
+  "popup_report_hint": {
+    "message": "يُرسل اسم النطاق فقط، وليس العنوان الكامل ولا ما تكتبه."
+  }
+}

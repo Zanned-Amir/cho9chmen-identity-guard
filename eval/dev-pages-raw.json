@@ -1,0 +1,737 @@
+{
+ "set": "dev",
+ "modes": [
+  "rules"
+ ],
+ "screenshots": false,
+ "rows": [
+  {
+   "id": "D-P001",
+   "label": "phishing",
+   "technique": "lookalike",
+   "brand": "betbank",
+   "url": "https://betbank-alerte.xyz/login",
+   "rules": {
+    "action": "block",
+    "source": "rules",
+    "reasons": [
+     "risky_tld",
+     "brand_lookalike",
+     "credential_form_on_lookalike"
+    ],
+    "ms": 17.2,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P002",
+   "label": "phishing",
+   "technique": "lookalike",
+   "brand": "dpay",
+   "url": "https://dpay-bonus.top/otp",
+   "rules": {
+    "action": "block",
+    "source": "rules",
+    "reasons": [
+     "risky_tld",
+     "brand_lookalike",
+     "credential_form_on_lookalike"
+    ],
+    "ms": 6.2,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P003",
+   "label": "phishing",
+   "technique": "lookalike",
+   "brand": "tunitel",
+   "url": "https://tunitel-gift.click/card",
+   "rules": {
+    "action": "block",
+    "source": "rules",
+    "reasons": [
+     "risky_tld",
+     "brand_lookalike",
+     "credential_form_on_lookalike"
+    ],
+    "ms": 7.4,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P004",
+   "label": "phishing",
+   "technique": "lookalike",
+   "brand": "baridexpress",
+   "url": "https://baridexpress-fees.live/pay",
+   "rules": {
+    "action": "block",
+    "source": "rules",
+    "reasons": [
+     "risky_tld",
+     "brand_lookalike",
+     "credential_form_on_lookalike"
+    ],
+    "ms": 5.4,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P005",
+   "label": "phishing",
+   "technique": "lookalike",
+   "brand": "sahlapay",
+   "url": "https://sahlapay-security.site/signin",
+   "rules": {
+    "action": "block",
+    "source": "rules",
+    "reasons": [
+     "risky_tld",
+     "brand_lookalike",
+     "credential_form_on_lookalike"
+    ],
+    "ms": 17.8,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P006",
+   "label": "phishing",
+   "technique": "lookalike",
+   "brand": "medinamail",
+   "url": "https://medinamail-quota.online/login",
+   "rules": {
+    "action": "block",
+    "source": "rules",
+    "reasons": [
+     "risky_tld",
+     "brand_lookalike",
+     "credential_form_on_lookalike"
+    ],
+    "ms": 6.3,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P007",
+   "label": "phishing",
+   "technique": "brand_in_title",
+   "brand": "betbank",
+   "url": "https://espace-securise-clients.com/login",
+   "rules": {
+    "action": "block",
+    "source": "rules",
+    "reasons": [
+     "brand_off_domain",
+     "credential_form_on_lookalike"
+    ],
+    "ms": 6.1,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P008",
+   "label": "phishing",
+   "technique": "brand_in_title",
+   "brand": "dpay",
+   "url": "https://wallet-aide-en-ligne.com/code",
+   "rules": {
+    "action": "block",
+    "source": "rules",
+    "reasons": [
+     "complex_domain",
+     "brand_off_domain",
+     "credential_form_on_lookalike"
+    ],
+    "ms": 6,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P009",
+   "label": "phishing",
+   "technique": "brand_in_title",
+   "brand": "tunitel",
+   "url": "https://cadeaux-operateur.com/r",
+   "rules": {
+    "action": "block",
+    "source": "rules",
+    "reasons": [
+     "brand_off_domain",
+     "credential_form_on_lookalike"
+    ],
+    "ms": 6.6,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P010",
+   "label": "phishing",
+   "technique": "brand_in_title",
+   "brand": "baridexpress",
+   "url": "https://frais-livraison-colis.com/p",
+   "rules": {
+    "action": "block",
+    "source": "rules",
+    "reasons": [
+     "brand_off_domain",
+     "credential_form_on_lookalike"
+    ],
+    "ms": 6,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P011",
+   "label": "phishing",
+   "technique": "brand_in_title",
+   "brand": "sahlapay",
+   "url": "https://verify-payments-now.com/a",
+   "rules": {
+    "action": "block",
+    "source": "rules",
+    "reasons": [
+     "brand_off_domain",
+     "credential_form_on_lookalike"
+    ],
+    "ms": 7.7,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P012",
+   "label": "phishing",
+   "technique": "brand_in_title",
+   "brand": "medinamail",
+   "url": "https://mailbox-upgrade-center.com/m",
+   "rules": {
+    "action": "block",
+    "source": "rules",
+    "reasons": [
+     "brand_off_domain",
+     "credential_form_on_lookalike"
+    ],
+    "ms": 8,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P013",
+   "label": "phishing",
+   "technique": "visual_only",
+   "brand": "betbank",
+   "url": "https://auth-portal-secure.net/x",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 7,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P014",
+   "label": "phishing",
+   "technique": "visual_only",
+   "brand": "dpay",
+   "url": "https://code-check-mobile.net/v",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 5.9,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P015",
+   "label": "phishing",
+   "technique": "visual_only",
+   "brand": "tunitel",
+   "url": "https://promo-recharge-now.net/g",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 5.6,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P016",
+   "label": "phishing",
+   "technique": "visual_only",
+   "brand": "baridexpress",
+   "url": "https://delivery-fee-portal.net/f",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 5.6,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P017",
+   "label": "phishing",
+   "technique": "visual_only",
+   "brand": "sahlapay",
+   "url": "https://signin-wallet-portal.net/s",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 4.9,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P018",
+   "label": "phishing",
+   "technique": "visual_only",
+   "brand": "medinamail",
+   "url": "https://webmail-quota-alert.net/q",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 5.6,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P019",
+   "label": "legit",
+   "technique": "official_domain",
+   "brand": "betbank",
+   "url": "https://betbank.example/login",
+   "rules": {
+    "action": "allow",
+    "source": "allowlist",
+    "reasons": [
+     "official_domain"
+    ],
+    "ms": 4.8,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P020",
+   "label": "legit",
+   "technique": "official_domain",
+   "brand": "dpay",
+   "url": "https://dpay.example/login",
+   "rules": {
+    "action": "allow",
+    "source": "allowlist",
+    "reasons": [
+     "official_domain"
+    ],
+    "ms": 4.8,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P021",
+   "label": "legit",
+   "technique": "official_domain",
+   "brand": "tunitel",
+   "url": "https://tunitel.example/login",
+   "rules": {
+    "action": "allow",
+    "source": "allowlist",
+    "reasons": [
+     "official_domain"
+    ],
+    "ms": 6,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P022",
+   "label": "legit",
+   "technique": "official_domain",
+   "brand": "baridexpress",
+   "url": "https://baridexpress.example/login",
+   "rules": {
+    "action": "allow",
+    "source": "allowlist",
+    "reasons": [
+     "official_domain"
+    ],
+    "ms": 5.5,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P023",
+   "label": "legit",
+   "technique": "official_domain",
+   "brand": "sahlapay",
+   "url": "https://sahlapay.example/login",
+   "rules": {
+    "action": "allow",
+    "source": "allowlist",
+    "reasons": [
+     "official_domain"
+    ],
+    "ms": 8,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P024",
+   "label": "legit",
+   "technique": "official_domain",
+   "brand": "medinamail",
+   "url": "https://medinamail.example/login",
+   "rules": {
+    "action": "allow",
+    "source": "allowlist",
+    "reasons": [
+     "official_domain"
+    ],
+    "ms": 5.2,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P025",
+   "label": "legit",
+   "technique": "ordinary_login",
+   "brand": null,
+   "url": "https://forum-gaming-tn.com/login",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 6.4,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P026",
+   "label": "legit",
+   "technique": "ordinary_login",
+   "brand": null,
+   "url": "https://forum-gaming-tn.com/compte",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 5.9,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P027",
+   "label": "legit",
+   "technique": "ordinary_login",
+   "brand": null,
+   "url": "https://club-theatre-sousse.org/login",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 5.3,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P028",
+   "label": "legit",
+   "technique": "ordinary_login",
+   "brand": null,
+   "url": "https://club-theatre-sousse.org/compte",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 5.6,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P029",
+   "label": "legit",
+   "technique": "ordinary_login",
+   "brand": null,
+   "url": "https://bootcamp-web-tunis.com/login",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 6.7,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P030",
+   "label": "legit",
+   "technique": "ordinary_login",
+   "brand": null,
+   "url": "https://bootcamp-web-tunis.com/compte",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 6.6,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P031",
+   "label": "legit",
+   "technique": "ordinary_login",
+   "brand": null,
+   "url": "https://marche-bio-nabeul.com/login",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 6.2,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P032",
+   "label": "legit",
+   "technique": "ordinary_login",
+   "brand": null,
+   "url": "https://marche-bio-nabeul.com/compte",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 5.3,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P033",
+   "label": "legit",
+   "technique": "ordinary_login",
+   "brand": null,
+   "url": "https://ecole-conduite-ariana.com/login",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 5,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P034",
+   "label": "legit",
+   "technique": "ordinary_login",
+   "brand": null,
+   "url": "https://ecole-conduite-ariana.com/compte",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 5.6,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P035",
+   "label": "legit",
+   "technique": "ordinary_login",
+   "brand": null,
+   "url": "https://piscine-municipale-info.org/login",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 5.3,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P036",
+   "label": "legit",
+   "technique": "ordinary_login",
+   "brand": null,
+   "url": "https://piscine-municipale-info.org/compte",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 4.9,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P037",
+   "label": "legit",
+   "technique": "ordinary_login",
+   "brand": null,
+   "url": "https://club-lecture-ar.org/login",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 6.2,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P038",
+   "label": "legit",
+   "technique": "ordinary_login",
+   "brand": null,
+   "url": "https://club-lecture-ar.org/compte",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 4.7,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P039",
+   "label": "legit",
+   "technique": "ordinary_login",
+   "brand": null,
+   "url": "https://dev-meetup-sfax.org/login",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 4.8,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P040",
+   "label": "legit",
+   "technique": "ordinary_login",
+   "brand": null,
+   "url": "https://dev-meetup-sfax.org/compte",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 4.7,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P041",
+   "label": "legit",
+   "technique": "ordinary_login",
+   "brand": null,
+   "url": "https://location-velo-djerba.com/login",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 4.4,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P042",
+   "label": "legit",
+   "technique": "ordinary_login",
+   "brand": null,
+   "url": "https://location-velo-djerba.com/compte",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 4.6,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P043",
+   "label": "legit",
+   "technique": "ordinary_login",
+   "brand": null,
+   "url": "https://chorale-tunis.org/login",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 5.4,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P044",
+   "label": "legit",
+   "technique": "ordinary_login",
+   "brand": null,
+   "url": "https://chorale-tunis.org/compte",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 5.8,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P045",
+   "label": "legit",
+   "technique": "hard_mentions_brand",
+   "brand": null,
+   "url": "https://actu-finance-maghreb.com/login",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 5.4,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P046",
+   "label": "legit",
+   "technique": "hard_mentions_brand",
+   "brand": null,
+   "url": "https://boutique-epices-tozeur.com/paiement",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 4.8,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P047",
+   "label": "legit",
+   "technique": "hard_mentions_brand",
+   "brand": null,
+   "url": "https://forum-banques-tn.com/login",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 4.8,
+    "brand": null
+   }
+  },
+  {
+   "id": "D-P048",
+   "label": "legit",
+   "technique": "hard_mentions_brand",
+   "brand": null,
+   "url": "https://intranet.bureau-etudes-gabes.com/sso",
+   "rules": {
+    "action": "allow",
+    "source": "rules",
+    "reasons": [],
+    "ms": 4.6,
+    "brand": null
+   }
+  }
+ ],
+ "bridge": true
+}

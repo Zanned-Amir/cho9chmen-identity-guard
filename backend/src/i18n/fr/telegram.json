@@ -1,0 +1,19 @@
+{
+  "messages": {
+    "start_authenticated": "Bienvenue! Vous etes deja authentifie. Utilisez /help pour voir les commandes disponibles.",
+    "help": "Commandes disponibles:\n/revoke - Revoquer votre acces Telegram\n/help - Voir les commandes disponibles",
+    "unknown_command": "Commande non reconnue. Utilisez /help pour voir les commandes disponibles.",
+    "revoked": "Votre acces Telegram a ete revoque."
+  },
+  "auth": {
+    "chat_expired": "Votre lien Telegram a expire. Veuillez recommencer le processus de liaison.",
+    "request_email": "Bienvenue! Pour lier votre compte Telegram, veuillez fournir votre adresse e-mail associee a votre compte.",
+    "invalid_email": "Email invalide. Veuillez reessayer.",
+    "user_not_found": "Aucun compte trouve avec cet e-mail.",
+    "otp_sent": "Un OTP a ete envoye a votre adresse e-mail. Veuillez l'entrer.",
+    "invalid_otp": "OTP invalide. Veuillez reessayer.",
+    "link_success": "Votre compte Telegram a ete lie avec succes! ✅",
+    "link_not_found": "Votre autorisation Telegram n'est plus valide. Veuillez relier votre compte.",
+    "permission_denied": "Vous n'etes pas autorise a utiliser cette commande Telegram."
+  }
+}

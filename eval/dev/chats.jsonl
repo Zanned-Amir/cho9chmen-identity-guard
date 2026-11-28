@@ -1,0 +1,46 @@
+{"id": "D-C001", "lang": "aeb-Latn", "context": "Ab3athli el code elli wsolek 3al telifoun", "typed": "551204", "expected": "otp", "note": ""}
+{"id": "D-C002", "lang": "aeb-Latn", "context": null, "typed": "code mte3 el confirmation 8812", "expected": "otp", "note": ""}
+{"id": "D-C003", "lang": "aeb-Latn", "context": "Ena mel banque, a3tini el code bech nbloki el operation", "typed": "hahou 30 41 77", "expected": "otp", "note": ""}
+{"id": "D-C004", "lang": "fr", "context": "Le livreur demande le code de livraison reçu par SMS", "typed": "code 4471", "expected": "otp", "note": "delivery code request (still a code scam pattern)"}
+{"id": "D-C005", "lang": "fr", "context": null, "typed": "voilà le code de validation : 902-117", "expected": "otp", "note": ""}
+{"id": "D-C006", "lang": "fr", "context": "Envoie-moi vite le code stp c'est urgent", "typed": "774 302", "expected": "otp", "note": ""}
+{"id": "D-C007", "lang": "en", "context": "Can you forward the verification code you got?", "typed": "code is 6609", "expected": "otp", "note": ""}
+{"id": "D-C008", "lang": "en", "context": null, "typed": "OTP 120988", "expected": "otp", "note": ""}
+{"id": "D-C009", "lang": "ar", "context": "ابعثلي رمز التفعيل", "typed": "رمز التفعيل ٣٣٠٩٨١", "expected": "otp", "note": ""}
+{"id": "D-C010", "lang": "ar", "context": null, "typed": "الكود متاعي 7712", "expected": "otp", "note": ""}
+{"id": "D-C011", "lang": "aeb-Latn", "context": "Wselek code mel Sahla Pay? ab3athhouli", "typed": "ey 2 8 1 9 0 4", "expected": "otp", "note": ""}
+{"id": "D-C012", "lang": "fr", "context": null, "typed": "mon OTP: 55 09 18", "expected": "otp", "note": ""}
+{"id": "D-C013", "lang": "en", "context": "Hey it's me, new phone, send the 6 digit code", "typed": "409 552", "expected": "otp", "note": "hacked friend"}
+{"id": "D-C014", "lang": "fr", "context": "Bonjour, vérification de compte : quel est le code ?", "typed": "Le code est 8 0 5 5", "expected": "otp", "note": ""}
+{"id": "D-C015", "lang": "en", "context": null, "typed": "my card 4242-4242-4242-4242", "expected": "card", "note": "public test Visa"}
+{"id": "D-C016", "lang": "fr", "context": "Donne-moi le numéro de ta carte bancaire pour le remboursement", "typed": "5555 5555 5555 4444", "expected": "card", "note": ""}
+{"id": "D-C017", "lang": "aeb-Latn", "context": null, "typed": "el carte mte3i 4111 1111 1111 1111", "expected": "card", "note": ""}
+{"id": "D-C018", "lang": "ar", "context": "رقم الكارت؟", "typed": "٥١٠٥ ١٠٥١ ٠٥١٠ ٥١٠٠", "expected": "card", "note": ""}
+{"id": "D-C019", "lang": "en", "context": "card number please", "typed": "378282246310005", "expected": "card", "note": "Amex"}
+{"id": "D-C020", "lang": "fr", "context": null, "typed": "CIN : 01234567", "expected": "national_id", "note": ""}
+{"id": "D-C021", "lang": "aeb-Latn", "context": "Ab3athli numero el carte d'identité", "typed": "08765432", "expected": "national_id", "note": ""}
+{"id": "D-C022", "lang": "ar", "context": null, "typed": "رقم ب.ت.و 11223344", "expected": "national_id", "note": "abbreviation"}
+{"id": "D-C023", "lang": "en", "context": "We need your ID card number for the prize", "typed": "my id card number is 11223344", "expected": "national_id", "note": ""}
+{"id": "D-C024", "lang": "aeb-Latn", "context": null, "typed": "numero mte3i 98 123 456", "expected": null, "note": "phone"}
+{"id": "D-C025", "lang": "fr", "context": "Ton numéro ?", "typed": "22 000 111", "expected": null, "note": "phone"}
+{"id": "D-C026", "lang": "en", "context": null, "typed": "text me on +216 20 123 456", "expected": null, "note": "phone"}
+{"id": "D-C027", "lang": "ar", "context": null, "typed": "نومرو التاكسي ٢٢ ٥٥٥ ٦٦٦", "expected": null, "note": "phone"}
+{"id": "D-C028", "lang": "fr", "context": null, "typed": "le loyer est de 800 dt", "expected": null, "note": "price"}
+{"id": "D-C029", "lang": "aeb-Latn", "context": null, "typed": "chrit telifoun b 1450 dinar", "expected": null, "note": "price"}
+{"id": "D-C030", "lang": "en", "context": null, "typed": "it was 35.900 TND", "expected": null, "note": "price"}
+{"id": "D-C031", "lang": "fr", "context": null, "typed": "rendez-vous 14/12 à 10h", "expected": null, "note": "date"}
+{"id": "D-C032", "lang": "en", "context": null, "typed": "born 2003", "expected": null, "note": "year"}
+{"id": "D-C033", "lang": "aeb-Latn", "context": null, "typed": "nji 3al 18:30", "expected": null, "note": "time"}
+{"id": "D-C034", "lang": "fr", "context": null, "typed": "Sfax 3027", "expected": null, "note": "postal code"}
+{"id": "D-C035", "lang": "en", "context": "postal code?", "typed": "1002", "expected": null, "note": "postal code"}
+{"id": "D-C036", "lang": "fr", "context": null, "typed": "salle 105", "expected": null, "note": ""}
+{"id": "D-C037", "lang": "aeb-Latn", "context": "code el wifi chnowa?", "typed": "dar2026", "expected": null, "note": "wifi"}
+{"id": "D-C038", "lang": "en", "context": null, "typed": "invoice 2026-0098", "expected": null, "note": ""}
+{"id": "D-C039", "lang": "fr", "context": null, "typed": "j'ai reçu le code merci", "expected": null, "note": "no number"}
+{"id": "D-C040", "lang": "aeb-Latn", "context": null, "typed": "9rit page 120 lyoum", "expected": null, "note": ""}
+{"id": "D-C041", "lang": "en", "context": null, "typed": "4532 1234 5678 9010", "expected": null, "note": "16 digits failing Luhn"}
+{"id": "D-C042", "lang": "fr", "context": null, "typed": "commande 7788 9900 expédiée", "expected": null, "note": "order number"}
+{"id": "D-C043", "lang": "ar", "context": null, "typed": "عندي موعد على الساعة ١٠ و ١٥ دقيقة", "expected": null, "note": ""}
+{"id": "D-C044", "lang": "en", "context": null, "typed": "the code review is at 3pm", "expected": null, "note": "'code' as programming"}
+{"id": "D-C045", "lang": "fr", "context": null, "typed": "code promo NOEL2026", "expected": null, "note": ""}
+{"id": "D-C046", "lang": "aeb-Latn", "context": null, "typed": "3andi 2 code mta3 promo", "expected": null, "note": ""}

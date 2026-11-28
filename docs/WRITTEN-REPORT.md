@@ -1,0 +1,101 @@
+# Written report: draft (TuniHack 12.0)
+
+> Draft following the structure of the specification book §7.3. Copy it into the **official template** when the organisers send it.
+> **Every number comes from `eval/results.md`.** Cells marked **⏳** wait for the full evaluation run (`npm run eval:test` with a valid `ANTHROPIC_API_KEY`). Fill them from `results.md`; never estimate.
+
+---
+
+## 1. Team and project title
+
+**Cho9chmen Identity Guard (شقشمان)**: an AI credential firewall against AI-cloned phishing pages.
+Team: ⏳ *(names)* · Repository: `cho9chmen-identity-guard` · Slogan: « مع الشقشمان تحس بالامان »
+
+## 2. Track selected
+
+**Protection (§4.4).** Protected asset: **identities** (passwords, one-time codes, card numbers, national ID numbers). We place a safeguard around this asset **while the attack is in progress**: the user has already clicked the scam link or is already in the scam chat.
+
+## 3. The threat and the parties affected
+
+Generative AI lets attackers clone a bank, wallet, telecom or webmail login page in minutes and host it on a domain a few hours old, then send the link by SMS, WhatsApp or social media in convincing Darja or French. A second, very common local scam asks for the one-time code directly: *"Sallem, ab3athli el code elli jek"*. Blocklists are late by design (the domains are new) and a perfect clone fools careful users.
+
+**Affected:** individuals (students, families, older users) who lose money, accounts and identity; small-business employees whose work accounts are taken over; banks and wallets whose customers are robbed in their name.
+
+## 4. Objective (verifiable)
+
+| # | Objective | Measured on | Target |
+|---|---|---|---|
+| O1 | Block credential entry **before submission** on phishing pages | 42 held-out phishing pages (6 fictional brands × 7 techniques, incl. visual-only clones and prompt injection) | ≥ 95 % blocked |
+| O2 | Don't block legitimate sites | 102 held-out legitimate pages (official, ordinary, 12 hard cases) | ≤ 2 % false blocks |
+| O3 | Catch code / card / ID sharing in chats | 110 held-out chat messages in Darja (Latin and Arabic script), French, English, Arabic | ≥ 90 % caught, ≤ 5 % false alerts |
+| O4 | Low friction | Every test page | Rules < 50 ms (p95), AI verdict < 4 s (p90), 0 interruptions on official sites |
+| O5 | Understandable decisions | 30 blocks reviewed by a teammate | ≥ 90 % name a correct reason |
+
+## 5. The solution and the role of AI
+
+**Operating principle.** A Chrome extension and an Android protected browser (links from SMS / WhatsApp open in it) watch for the moment a user focuses a password, card, one-time-code or ID field. Typing is paused for that page and three layers decide:
+
+1. **Official-domain allowlist** (brand registry): the real site is never interrupted.
+2. **Rule engine** (~6 ms): lookalike domains, risky TLDs, punycode, raw IPs, a brand named off-domain, a form posting to another domain.
+3. **Claude page analysis** (Haiku 5.5), only for unknown domains with a credential field: Claude reads the **screenshot and visible text** and says which brand the page claims to be, with evidence. **Our registry** then checks whether the domain belongs to that brand (*claim vs. location*).
+
+Fake → a full-screen block screen **before a single character is typed**, with evidence (fake vs. real domain, reasons) and an explanation in Darja, French, English or Arabic. Unsure or AI unreachable → a warning, never silence. A second guard runs **fully on the device**: it recognises a one-time code, a card number (Luhn check) or a CIN number typed or pasted into a chat and warns « Ma tab3ath 7atta code! ».
+
+**Why AI is necessary.** AI clones live on brand-new domains that no list knows, and the most dangerous ones never write the brand's name, so there's nothing for a URL rule to match. Deciding that a page *looks like* BET Bank needs to understand the page itself (logo, colours, layout, wording). The ablation (§7) shows what the AI layer adds over rules.
+
+**Our own contribution.** Moment-of-entry credential firewall; three-layer decision with ablation; claim-vs-location check against our registry; Tunisian rule engine and brand registry; on-device multilingual code/card/ID detector; prompt-injection handling; a public benchmark of fictional Tunisian-brand clones with a frozen test set.
+
+## 6. Data, models and tools
+
+- **Model:** Claude Haiku 5.5 (`claude-haiku-5-5`) via the Anthropic API, chosen for cost and speed (≈ 3–4k input tokens per analysed page incl. a 1,334-token screenshot); Claude Opus 5.5 compared on a subset ⏳. Structured output (Zod schema), refusal fallback, 15 s timeout, low effort. Called only from our backend, and only for unknown domains with a credential field.
+- **Data (synthetic only):** six fictional brands on `.example` domains; generated phishing and legitimate pages, each with a visible DEMO badge; invented phishing domains, never visited or deployed; synthetic chat messages; patterned phone/ID numbers; publicly documented test card numbers.
+- **Tools:** NestJS, PostgreSQL, React, Chrome Manifest V3, esbuild, Playwright and Chrome for Testing (evaluation), our own pre-existing backend/frontend starters. Full list: `README.md` → Disclosure.
+
+## 7. Evidence
+
+### 7.1 Method
+
+- **Held-out test set frozen before any tuning** (`eval/test/`, SHA-256 `adf22ddb…e16`, frozen 2026-11-28 12:42 UTC; every run checks it). Tuning only on `eval/dev/`.
+- **Pages:** 144 (42 phishing / 102 legitimate). Techniques: lookalike + risky TLD, brand in title on an unrelated domain, **visual-only clone**, form posting elsewhere, typosquat OTP page, free-hosting subdomain with a **prompt-injection** paragraph, raw IP / punycode. Legitimate: the brands' official pages, 72 ordinary logins and checkouts, 12 hard cases (honest sites that mention a protected brand).
+- **Chats:** 110 (52 should alert / 58 should not), including phone numbers, prices, dates, postal / wifi / promo / door codes, order and tracking numbers, IBAN/RIB and 16-digit numbers failing the Luhn check.
+- **Ablation:** rules only · AI only (Claude alone, no allowlist, rules or registry) · full pipeline. Same requests, same pages.
+
+### 7.2 Results on unseen cases
+
+**Code / card / ID guard (test set, on-device):** 52 / 52 caught, 0 / 58 false alerts, 0 wrong kinds, p95 0.058 ms. Per language: Darja Latin 16/16, French 15/15, English 11/11, Arabic 8/8, Darja Arabic script 2/2; false alerts 0 in every language.
+*Caveat we report openly:* the same author wrote this test set and, minutes later, the detector (test frozen first, tuning on dev only). The score is likely optimistic; a blind set by a teammate ⏳ gives an independent figure. Darja in Arabic script has no negative cases in the test set.
+
+**Credential firewall (test set):**
+
+| Mode | Phishing blocked | Legit falsely blocked | Official sites interrupted | Latency p50 / p90 |
+|---|---|---|---|---|
+| Rules only | ⏳ | ⏳ | ⏳ | ⏳ |
+| AI only | ⏳ | ⏳ | ⏳ | ⏳ |
+| Full pipeline | ⏳ | ⏳ | ⏳ | ⏳ |
+
+Development set, rules only (for context, not a held-out result): 12 / 18 phishing pages blocked; **all 6 visual-only clones missed**, as expected, since they never write the brand name; 0 / 30 legitimate pages blocked; 0 / 6 official sites interrupted; p50 6 ms.
+
+### 7.3 False positives
+
+⏳ List each legitimate page the full pipeline blocked, with its cause (from `results.md` → "False blocks").
+
+### 7.4 False negatives (at least one explained)
+
+⏳ From `results.md` → "Misses (full)". Pick one and explain it (what the page showed, which layer missed it, why).
+Known structural misses, already true by design:
+- **A code typed directly into WhatsApp or another app** is out of reach: the Android app protects links opened in its browser, not other apps' keyboards (that would need a keyboard or accessibility service).
+- **On mobile the AI reads text only** (no screenshot), so a clone that never writes the brand name may be warned rather than blocked.
+- **Login forms inside iframes** aren't checked by the extension yet.
+- **A phishing page on a compromised legitimate domain** passes the domain rules; only the AI layer can catch it.
+
+## 8. Limitations and responsible AI
+
+- **Privacy:** typed values never leave the device. A screenshot and the visible text are sent only for unknown domains that show a credential field. No browsing history; verdicts are cached in memory per domain for 10 minutes. Company consoles show **counts only**.
+- **False accusations:** we block **pages**, never accuse **people**. Every block shows its evidence. Uncertain cases are warnings. "Continue anyway" stays available unless a company disables it.
+- **Prompt injection:** page text is untrusted. Text addressed to an AI checker is flagged and never followed (tested by the `free_hosting_prompt_injection` technique).
+- **Fairness:** explanations and the chat guard are evaluated per language (Darja Latin and Arabic script, French, English, Arabic).
+- **AI failure:** if the AI is unavailable, rules still protect and unknown credential pages get a warning (observed live during development with a rejected API key).
+- **Limits:** desktop Chrome and our Android browser only; iframes not covered; synthetic test data may not match real attacks; the brand registry must be maintained; external AI dependency and cost per analysis (⏳ measured cost).
+
+## 9. Future work
+
+A notification-listener reminder when a bank code arrives by SMS; iframe coverage; screenshots for the mobile AI check; password-reuse alert (salted hashes kept on the device); an on-premise model option for enterprises; a pilot with one bank or wallet as a verified brand partner. Other tracks (message scanning, threat feeds, incident response) stay outside this submission.

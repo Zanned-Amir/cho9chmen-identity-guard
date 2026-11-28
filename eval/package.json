@@ -1,0 +1,16 @@
+{
+  "name": "cho9chmen-eval",
+  "private": true,
+  "type": "module",
+  "description": "Evaluation harness for Cho9chmen Identity Guard (fictional brands, synthetic data only)",
+  "scripts": {
+    "freeze:verify": "node tools/freeze.mjs --verify",
+    "chats:dev": "node --experimental-strip-types --no-warnings tools/run_chats.mjs dev",
+    "eval:dev": "node --experimental-strip-types --no-warnings tools/run_eval.mjs dev",
+    "eval:dev:shots": "node --experimental-strip-types --no-warnings tools/run_eval.mjs dev --screenshots",
+    "eval:test": "node --experimental-strip-types --no-warnings tools/run_eval.mjs test --screenshots"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

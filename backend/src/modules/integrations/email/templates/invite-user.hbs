@@ -1,0 +1,15 @@
+{{#> layout title=(t 'email.invite_user.title') minimal=true}}
+  <div class='iconBadge'><img src='cid:icon-key' alt='' /></div>
+  <span class='eyebrow'>{{t 'email.invite_user.eyebrow'}}</span>
+  <h1 class='heading'>{{t 'email.invite_user.title'}}</h1>
+  <p class='lead'>
+    {{t 'email.invite_user.greeting' username=username}}
+    {{t 'email.invite_user.message'}}
+  </p>
+  {{> button-accent href=invitationLink label=(t 'email.invite_user.invitation_link')}}
+  {{#if expiryTime}}
+    <p class='fineprint'>{{t 'email.invite_user.expiry'}}
+      {{expiresIn expiryTime}}</p>
+  {{/if}}
+  <p class='fineprint'>{{t 'email.invite_user.footer'}}</p>
+{{/layout}}

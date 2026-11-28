@@ -1,0 +1,15 @@
+{{#> layout title=(t 'email.organization_invitation.title' organizationName=organizationName) minimal=true}}
+  <div class='iconBadge'><img src='cid:icon-key' alt='' /></div>
+  <span class='eyebrow'>{{t 'email.organization_invitation.eyebrow'}}</span>
+  <h1 class='heading'>{{t 'email.organization_invitation.title' organizationName=organizationName}}</h1>
+  <p class='lead'>
+    {{t 'email.organization_invitation.greeting' username=username}}
+    {{t 'email.organization_invitation.message' inviterName=inviterName organizationName=organizationName}}
+  </p>
+  {{> button-accent href=invitationLink label=(t 'email.organization_invitation.invitation_link')}}
+  {{#if expiryTime}}
+    <p class='fineprint'>{{t 'email.organization_invitation.expiry'}}
+      {{expiresIn expiryTime}}</p>
+  {{/if}}
+  <p class='fineprint'>{{t 'email.organization_invitation.footer'}}</p>
+{{/layout}}

@@ -1,0 +1,170 @@
+import { api } from "@/lib/axios";
+
+interface Envelope<T> {
+  data: T;
+}
+
+const unwrap = <T>(promise: Promise<{ data: Envelope<T> }>) =>
+  promise.then((response) => response.data.data);
+
+export interface Page<T> {
+  data: T[];
+  meta: { itemsPerPage: number; totalItems: number; currentPage: number; totalPages: number };
+}
+
+export interface ProtectedBrand {
+  id: number;
+  name: string;
+  slug: string;
+  keywords: string[];
+  official_domains: string[];
+  category: string | null;
+  logo_url: string | null;
+  verified: boolean;
+  is_demo: boolean;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ProtectedBrandPayload {
+  name: string;
+  keywords: string[];
+  official_domains: string[];
+  category?: string;
+  logo_url?: string;
+  verified?: boolean;
+  is_demo?: boolean;
+  is_active?: boolean;
+}
+
+export interface GuardPolicy {
+  id: number;
+  block_threshold: number;
+  warn_threshold: number;
+  ai_enabled: boolean;
+  ai_model: "claude-opus-5-5" | "claude-haiku-5-5";
+  allow_override: boolean;
+  updated_at: string;
+}
+
+export type GuardPolicyPayload = Partial<
+  Pick<GuardPolicy, "block_threshold" | "warn_threshold" | "ai_enabled" | "ai_model" | "allow_override">
+>;
+
+export interface GuardStats {
+  days: number;
+  totals: { checks: number; warnings: number; blocks: number; ai_calls: number; average_latency_ms: number };
+  per_day: { day: string; checks: number; warnings: number; blocks: number; ai_calls: number }[];
+  top_imitated_brands: { brand: string; count: number }[];
+}
+
+export interface OrganizationGuardSettings {
+  id: number;
+  organization_id: number;
+  login_domains: string[];
+  keywords: string[];
+  mode: "block" | "warn";
+  allow_override: boolean;
+  default_language: "fr" | "en" | "ar" | "aeb";
+  enrollment_code: string;
+  /** The company's own Anthropic key: only a hint is ever returned, never the key. */
+  ai_api_key_hint: string | null;
+  ai_model: GuardAiModel | null;
+  ai_key_status: "connected" | "rejected" | null;
+  ai_key_checked_at: string | null;
+  updated_at: string;
+}
+
+export type GuardAiModel = "claude-haiku-5-5" | "claude-opus-5-5";
+
+export type OrganizationGuardSettingsPayload = Partial<
+  Pick<OrganizationGuardSettings, "login_domains" | "keywords" | "mode" | "allow_override" | "default_language">
+>;
+
+/** "Cho9chmen got this wrong" reports, aggregated per domain (no URL, no user). */
+export interface GuardFeedback {
+  id: number;
+  domain: string;
+  choice: "legitimate" | "should_block";
+  verdict_action: "allow" | "warn" | "block";
+  count: number;
+  last_reported_at: string;
+}
+
+export interface FeedbackListParams {
+  page?: number;
+  limit?: number;
+  search?: string;
+  choice?: GuardFeedback["choice"] | "";
+}
+
+export interface BrandListParams {
+  page?: number;
+  limit?: number;
+  search?: string;
+}
+
+export const shieldAdminApi = {
+  listBrands: ({ page = 1, limit = 25, search }: BrandListParams = {}) =>
+    unwrap<Page<ProtectedBrand>>(
+      api.get("/security/shield/admin/brands", { params: { page, limit, ...(search ? { search } : {}) } }),
+    ),
+  getBrand: (id: number) => unwrap<ProtectedBrand>(api.get(`/security/shield/admin/brands/${id}`)),
+  createBrand: (payload: ProtectedBrandPayload) =>
+    unwrap<ProtectedBrand>(api.post("/security/shield/admin/brands", payload)),
+  updateBrand: (id: number, payload: Partial<ProtectedBrandPayload>) =>
+    unwrap<ProtectedBrand>(api.patch(`/security/shield/admin/brands/${id}`, payload)),
+  deleteBrand: (id: number) => unwrap<{ id: number }>(api.delete(`/security/shield/admin/brands/${id}`)),
+
+  getPolicy: () => unwrap<GuardPolicy>(api.get("/security/shield/admin/policy")),
+  updatePolicy: (payload: GuardPolicyPayload) =>
+    unwrap<GuardPolicy>(api.patch("/security/shield/admin/policy", payload)),
+
+  listFeedback: ({ page = 1, limit = 25, search, choice }: FeedbackListParams = {}) =>
+    unwrap<Page<GuardFeedback>>(
+      api.get("/security/shield/admin/feedback", {
+        params: {
+          page,
+          limit,
+          ...(search ? { search } : {}),
+          ...(choice ? { "filter.choice": `$eq:${choice}` } : {}),
+        },
+      }),
+    ),
+  reviewFeedback: (id: number) => unwrap<{ id: number }>(api.delete(`/security/shield/admin/feedback/${id}`)),
+
+  getStats: (days: number) =>
+    unwrap<GuardStats>(api.get("/security/shield/admin/stats", { params: { days } })),
+};
+
+/** Enterprise console: every call carries the selected organization (x-organization-id). */
+export const shieldOrgApi = {
+  getSettings: (orgId: number) =>
+    unwrap<OrganizationGuardSettings>(
+      api.get("/security/shield/organization/settings", { headers: { "x-organization-id": orgId } }),
+    ),
+  updateSettings: (orgId: number, payload: OrganizationGuardSettingsPayload) =>
+    unwrap<OrganizationGuardSettings>(
+      api.patch("/security/shield/organization/settings", payload, { headers: { "x-organization-id": orgId } }),
+    ),
+  regenerateEnrollmentCode: (orgId: number) =>
+    unwrap<OrganizationGuardSettings>(
+      api.post("/security/shield/organization/enrollment-code", null, { headers: { "x-organization-id": orgId } }),
+    ),
+  connectAiKey: (orgId: number, payload: { api_key: string; ai_model: GuardAiModel }) =>
+    unwrap<OrganizationGuardSettings>(
+      api.put("/security/shield/organization/ai-key", payload, { headers: { "x-organization-id": orgId } }),
+    ),
+  disconnectAiKey: (orgId: number) =>
+    unwrap<OrganizationGuardSettings>(
+      api.delete("/security/shield/organization/ai-key", { headers: { "x-organization-id": orgId } }),
+    ),
+  getStats: (orgId: number, days: number) =>
+    unwrap<GuardStats>(
+      api.get("/security/shield/organization/stats", {
+        params: { days },
+        headers: { "x-organization-id": orgId },
+      }),
+    ),
+};

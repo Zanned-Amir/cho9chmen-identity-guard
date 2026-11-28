@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+#
+# The only command the GitHub Actions deploy key may run. Installed in
+# /home/cho9chmen/.ssh/authorized_keys, never called by hand:
+#
+#   command="/home/cho9chmen/app/scripts/deploy/gh-deploy",no-port-forwarding,no-agent-forwarding,no-X11-forwarding,no-pty ssh-ed25519 AAAA... github-deploy-cho9chmen
+#
+# sshd runs this whatever the client asked for. A leaked key can only
+# redeploy what is already on main, as the unprivileged cho9chmen user.
+set -euo pipefail
+
+REQUEST="${SSH_ORIGINAL_COMMAND:-}"
+if [[ "$REQUEST" != "production" ]]; then
+  echo "gh-deploy: refused '${REQUEST}'. Allowed: production." >&2
+  exit 64
+fi
+
+# One deploy at a time: a second push while building waits instead of racing.
+exec 9>"$HOME/.gh-deploy.lock"
+flock -w 900 9 || { echo "gh-deploy: another deploy is still running after 15 minutes." >&2; exit 75; }
+
+cd "$HOME/app"
+echo "gh-deploy: from $(git rev-parse --short HEAD)"
+# Pulled here so a change to deploy.sh takes effect in this same deploy.
+git pull --ff-only origin main
+./scripts/deploy/deploy.sh

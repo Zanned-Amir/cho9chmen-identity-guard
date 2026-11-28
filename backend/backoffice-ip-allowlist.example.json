@@ -1,0 +1,9 @@
+{
+  "_comment": [
+    "Addresses allowed to use a backoffice (staff) session.",
+    "Copy to backoffice-ip-allowlist.json and set BACKOFFICE_IP_GUARD_ENABLED=true.",
+    "Entries may be a single address or a CIDR range, IPv4 or IPv6.",
+    "A bad entry stops the boot rather than being skipped silently."
+  ],
+  "allow": []
+}

@@ -1,0 +1,97 @@
+{
+  "60 % · Neutral surfaces": [
+    {
+      "name": "Background",
+      "token": "--color-background",
+      "hex": "#FFFFFF"
+    },
+    {
+      "name": "Background subtle",
+      "token": "--color-background-subtle",
+      "hex": "#F7F6F4"
+    },
+    {
+      "name": "Border",
+      "token": "--color-border",
+      "hex": "#E0DED9"
+    },
+    {
+      "name": "Border subtle",
+      "token": "--color-border-subtle",
+      "hex": "#EEEDEA"
+    }
+  ],
+  "30 % · Navy (brand, trust)": [
+    {
+      "name": "Primary navy",
+      "token": "--color-primary",
+      "hex": "#0D2853"
+    },
+    {
+      "name": "Navy hover",
+      "token": "--color-primary-hover",
+      "hex": "#0B2148"
+    },
+    {
+      "name": "Navy 100",
+      "token": "--color-navy-100",
+      "hex": "#BCCBE3"
+    },
+    {
+      "name": "Navy 50",
+      "token": "--color-navy-50",
+      "hex": "#EAEEF4"
+    }
+  ],
+  "10 % · Accent (Cho9chmen, main CTA)": [
+    {
+      "name": "Orange fill",
+      "token": "--color-accent",
+      "hex": "#F58219"
+    },
+    {
+      "name": "Orange text / hover",
+      "token": "--color-accent-text",
+      "hex": "#E06E0D"
+    }
+  ],
+  "Verdicts (take the 10 % slot, never next to orange)": [
+    {
+      "name": "Allow",
+      "token": "--color-success",
+      "hex": "#2EA84A"
+    },
+    {
+      "name": "Warning / checking",
+      "token": "--color-warning",
+      "hex": "#F1A92B"
+    },
+    {
+      "name": "Block",
+      "token": "--color-error",
+      "hex": "#E5484D"
+    },
+    {
+      "name": "Info",
+      "token": "--color-info",
+      "hex": "#2E5793"
+    }
+  ],
+  "Text": [
+    {
+      "name": "Foreground",
+      "token": "--color-foreground",
+      "hex": "#050E1F"
+    },
+    {
+      "name": "Secondary",
+      "token": "--color-foreground-secondary",
+      "hex": "#66635C"
+    },
+    {
+      "name": "Muted",
+      "token": "--color-foreground-muted",
+      "hex": "#A8A49B"
+    }
+  ]
+}

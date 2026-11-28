@@ -1,0 +1,28 @@
+{{#> layout title=(t 'email.user_created.title') minimal=true}}
+  <div class='iconBadge'><img src='cid:icon-key' alt='' /></div>
+  <span class='eyebrow'>{{t 'email.user_created.eyebrow'}}</span>
+  <h1 class='heading'>{{t 'email.user_created.title'}}</h1>
+  <p class='lead'>
+    {{t 'email.user_created.greeting' username=username}}
+    {{t 'email.user_created.message'}}
+  </p>
+  <table class='subCard' role='presentation'>
+    <tr>
+      <td class='label'>{{t 'email.user_created.email_label'}}</td>
+      <td class='value'>{{email}}</td>
+    </tr>
+    <tr>
+      <td class='label'>{{t 'email.user_created.password_label'}}</td>
+      <td class='value'>{{temporaryPassword}}</td>
+    </tr>
+  </table>
+  <div class='note'>
+    <strong>{{t 'email.user_created.important'}}:</strong>
+    {{t 'email.user_created.security_warning'}}
+  </div>
+  <p class='lead' style='text-align: left;'>{{t
+      'email.user_created.first_login_instruction'
+    }}</p>
+  {{> button href=loginLink label=(t 'email.user_created.login_button')}}
+  <p class='fineprint'>{{t 'email.user_created.need_help'}}</p>
+{{/layout}}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 24" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="flouciMark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4A24C"/>
+      <stop offset="1" stop-color="#ED6F51"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Symbol: gradient disc, open white ring, white dot and the small
+       orange leaf sitting inside the ring's opening. -->
+  <circle cx="12" cy="12" r="11" fill="url(#flouciMark)"/>
+  <path d="M17.6 7.4a6.4 6.4 0 1 0 1.0 8.4" fill="none" stroke="#fff"
+        stroke-width="2.3" stroke-linecap="round"/>
+  <circle cx="12.5" cy="8.6" r="2.7" fill="#fff"/>
+  <path d="M12.7 12.4c2.3 0 3.6 1.5 3.6 3.4-2.1 0-3.6-1.3-3.6-3.4Z" fill="#F0894B"/>
+
+  <!-- Wordmark -->
+  <text x="30" y="18" fill="#231F20" font-size="17" font-weight="700"
+        letter-spacing="-0.3"
+        font-family="Instrument Sans, Inter, Helvetica, Arial, sans-serif">flouci</text>
+</svg>

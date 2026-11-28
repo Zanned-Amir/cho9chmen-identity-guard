@@ -1,0 +1,96 @@
+[
+  {
+    "email": "super@example.com",
+    "password": "Super@123456",
+    "full_name": "Super Admin",
+    "is_verified": true,
+    "status": "active",
+    "roles": [
+      "super_admin"
+    ],
+    "is_test": true,
+    "teams": [
+      {
+        "slug": "administration",
+        "role": "LEAD"
+      }
+    ]
+  },
+  {
+    "email": "admin@example.com",
+    "password": "Admin@123456",
+    "full_name": "Admin User",
+    "is_verified": true,
+    "status": "active",
+    "roles": [
+      "admin"
+    ],
+    "is_test": true,
+    "teams": [
+      {
+        "slug": "administration",
+        "role": "MEMBER"
+      },
+      {
+        "slug": "support",
+        "role": "LEAD"
+      }
+    ]
+  },
+  {
+    "email": "user@example.com",
+    "password": "User@123456",
+    "full_name": "Regular User",
+    "is_verified": true,
+    "status": "active",
+    "roles": [
+      "user"
+    ],
+    "is_test": true
+  },
+  {
+    "email": "user2@example.com",
+    "password": "User2@123456",
+    "full_name": "Regular User 2",
+    "is_verified": true,
+    "status": "active",
+    "roles": [
+      "user"
+    ],
+    "is_test": true
+  },
+  {
+    "email": "agent@example.com",
+    "password": "Agent@123456",
+    "full_name": "Support Agent",
+    "is_verified": true,
+    "status": "active",
+    "roles": [
+      "support_agent"
+    ],
+    "teams": [
+      {
+        "slug": "support",
+        "role": "MEMBER"
+      }
+    ],
+    "is_test": true
+  },
+  {
+    "email": "agent2@example.com",
+    "password": "Agent@123456",
+    "full_name": "Finance Agent",
+    "is_verified": true,
+    "status": "active",
+    "roles": [
+      "support_agent"
+    ],
+    "teams": [
+      {
+        "slug": "finance-support",
+        "role": "MEMBER"
+      }
+    ],
+    "is_test": true
+  }
+]

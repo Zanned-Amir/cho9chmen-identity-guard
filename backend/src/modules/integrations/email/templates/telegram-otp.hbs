@@ -1,0 +1,14 @@
+{{#> layout title=(t 'email.telegram_otp.title') minimal=true}}
+  <div class='iconBadge'><img src='cid:icon-security' alt='' /></div>
+  <span class='eyebrow'>{{t 'email.telegram_otp.eyebrow'}}</span>
+  <h1 class='heading'>{{t 'email.telegram_otp.title'}}</h1>
+  <p class='lead'>
+    {{t 'email.telegram_otp.greeting'}},
+    {{username}}.
+    {{t 'email.telegram_otp.message'}}
+  </p>
+  {{> codeblock label=(t 'email.common.otp_label') code=otp}}
+  <p class='fineprint'>{{t 'email.telegram_otp.expires_on'}}
+    {{expiresIn expiryTime}}</p>
+  <p class='fineprint'>{{t 'email.telegram_otp.ignore'}}</p>
+{{/layout}}

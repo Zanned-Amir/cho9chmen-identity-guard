@@ -1,0 +1,20 @@
+{{#> layout title=(t 'email.new_device_login.title')}}
+  <div class='iconBadge'><img src='cid:icon-security' alt='' /></div>
+  <span class='eyebrow'>{{t 'email.new_device_login.eyebrow'}}</span>
+  <h1 class='heading'>{{t 'email.new_device_login.title'}}</h1>
+  <p class='lead'>
+    {{t 'email.new_device_login.greeting' username=username}}
+    {{t 'email.new_device_login.message'}}
+  </p>
+  <div class='note'>
+    {{t
+      'email.new_device_login.details'
+      device=deviceType
+      ip=ipAddress
+      time=(dayjs loginAt)
+    }}
+  </div>
+  <p class='lead'>{{t 'email.new_device_login.warning'}}</p>
+  {{> button-ghost href=sessionsLink label=(t 'email.new_device_login.cta')}}
+  <p class='fineprint'>{{t 'email.new_device_login.footer'}}</p>
+{{/layout}}

@@ -1,0 +1,45 @@
+# Mail catcher overlay — staging/pre-production only.
+#
+#   docker compose --env-file .env.docker.prod \
+#     -f docker-compose.prod.yml -f docker-compose.mailcatcher.yml up -d
+#
+# Mailpit swallows every message and shows it in a web UI; nothing it
+# receives is ever delivered. On a real production box that means
+# customers silently stop getting order confirmations, which is why this
+# is a separate file you have to ask for rather than a service in the
+# production stack.
+#
+# Its own file, not a `profiles:` key in the production stack, because
+# Compose interpolates every service in a file regardless of profile —
+# the required credentials below would have made a normal production
+# start fail over a service it was never going to run.
+name: cho9chmen-prod
+
+services:
+  smtp:
+    image: axllent/mailpit:${MAILPIT_VERSION:?set MAILPIT_VERSION}
+    restart: always
+    environment:
+      MP_MAX_MESSAGES: ${MAILPIT_MAX_MESSAGES:-2000}
+      # Without this the inbox lives in memory and every restart loses it.
+      MP_DATABASE: /data/mailpit.db
+      # Both required, unlike dev. An open mail catcher on a reachable
+      # host is a searchable archive of password-reset links, order
+      # details and customer addresses.
+      MP_UI_AUTH: ${MAILPIT_UI_AUTH:?set MAILPIT_UI_AUTH as "user:password"}
+      MP_SMTP_AUTH: ${MAILPIT_SMTP_AUTH:?set MAILPIT_SMTP_AUTH as "user:password"}
+      MP_SMTP_AUTH_ACCEPT_ANY: 0
+      MP_SMTP_AUTH_ALLOW_INSECURE: ${MAILPIT_SMTP_ALLOW_INSECURE:-0}
+    ports:
+      - "${MAILPIT_BIND:-127.0.0.1}:${MAILPIT_SMTP_PORT:-1035}:1025"
+      - "${MAILPIT_BIND:-127.0.0.1}:${MAILPIT_UI_PORT:-8035}:8025"
+    volumes:
+      - mailpit_data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+volumes:
+  mailpit_data:

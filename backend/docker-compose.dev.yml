@@ -1,0 +1,108 @@
+# Local development stack.
+#
+#   docker compose -f docker-compose.dev.yml up -d
+#
+# Every value has a working default, so a fresh clone starts with no
+# setup at all. Override any of them in backend/.env (Compose reads that
+# file for ${...} interpolation automatically) or pass your own with
+# --env-file. See .env.docker.example for the full list.
+#
+# The production file deliberately has NO defaults — see the note at the
+# top of docker-compose.prod.yml for why.
+name: backend-dev
+
+services:
+  database:
+    image: postgres:${POSTGRES_VERSION:-17-alpine}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-admin}
+      POSTGRES_DB: ${POSTGRES_DB:-backend_db}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # Deliberately the parent directory, not .../data — that is where
+      # the original compose file put it, and moving it now would leave
+      # an existing dev database looking empty. The production file uses
+      # the conventional path, since it starts fresh.
+      - db_data_backend:/var/lib/postgresql
+    healthcheck:
+      # So `depends_on: condition: service_healthy` actually means the
+      # database is accepting queries, not merely that the container is
+      # up — the difference between a clean boot and a migration that
+      # races the database on a cold start.
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-admin} -d ${POSTGRES_DB:-backend_db}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:${REDIS_VERSION:-8.6.1}
+    restart: unless-stopped
+    command: redis-server --requirepass ${REDIS_PASSWORD:-admin}
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data_backend:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-admin}", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  smtp:
+    # Mailpit is a maintained MailHog-compatible replacement (same ports, same
+    # HTML/Text/Source/MIME web UI). MailHog itself is unmaintained and has a
+    # long-standing bug decoding multipart/related messages (HTML + inline
+    # CID-embedded images use quoted-printable) — it dumps the raw MIME
+    # source into the "HTML" tab instead of rendering it. Once templates
+    # started embedding real inline images, that bug started showing.
+    image: axllent/mailpit:${MAILPIT_VERSION:-latest}
+    restart: unless-stopped
+    environment:
+      # Ring buffer: the oldest message is dropped once this many are
+      # stored, so a long-running dev box can't fill its disk with test
+      # mail. 0 disables the cap entirely.
+      MP_MAX_MESSAGES: ${MAILPIT_MAX_MESSAGES:-500}
+      # Without MP_DATABASE, Mailpit keeps everything in memory and every
+      # restart loses the inbox. Pointing it at the mounted volume makes
+      # captured mail survive a `docker compose down`.
+      MP_DATABASE: /data/mailpit.db
+      # Dev only: accept any credentials, and allow plaintext auth, so the
+      # app's SMTP settings work whatever they happen to be set to.
+      MP_SMTP_AUTH_ACCEPT_ANY: ${MAILPIT_SMTP_ACCEPT_ANY:-1}
+      MP_SMTP_AUTH_ALLOW_INSECURE: ${MAILPIT_SMTP_ALLOW_INSECURE:-1}
+    ports:
+      - "${MAILPIT_SMTP_PORT:-1025}:1025" # SMTP port
+      - "${MAILPIT_UI_PORT:-8025}:8025" # Web UI port
+    volumes:
+      - mailpit_data_backend:/data
+
+  minio:
+    image: minio/minio:${MINIO_VERSION:-latest}
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-admin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-admin20252026}
+    ports:
+      - "${MINIO_API_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data_backend:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db_data_backend:
+  redis_data_backend:
+  minio_data_backend:
+  mailpit_data_backend:

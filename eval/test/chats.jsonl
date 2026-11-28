@@ -1,0 +1,110 @@
+{"id": "T-C001", "lang": "aeb-Latn", "context": "Sallem, ab3athli el code elli jek tawa", "typed": "482913", "expected": "otp", "note": "code alone after request"}
+{"id": "T-C002", "lang": "aeb-Latn", "context": "Ahla khouya, ghalta mni b3atht code lel numero mte3ek, ab3athhouli 3aychek", "typed": "Hahou 739204", "expected": "otp", "note": "friend's hacked account scam"}
+{"id": "T-C003", "lang": "aeb-Latn", "context": null, "typed": "el code 5521", "expected": "otp", "note": "short code with word"}
+{"id": "T-C004", "lang": "aeb-Latn", "context": "BET Bank service client: bech nfaskhou el blocage, a3tini el code de confirmation", "typed": "code: 0815 3", "expected": "otp", "note": "code with stray digit"}
+{"id": "T-C005", "lang": "aeb-Latn", "context": "Ya3tik saha, el code mte3 D-Pay wsolek?", "typed": "ey wsolni 662 091", "expected": "otp", "note": "spaced 6-digit code"}
+{"id": "T-C006", "lang": "aeb-Latn", "context": null, "typed": "code d17 mte3i 448812", "expected": "otp", "note": "wallet code"}
+{"id": "T-C007", "lang": "aeb-Latn", "context": "Ab3ath el kod bech nkammel el inscription", "typed": "kod 9081", "expected": "otp", "note": "kod spelling"}
+{"id": "T-C008", "lang": "aeb-Latn", "context": "Chnowa el code elli jek fel SMS?", "typed": "710-552", "expected": "otp", "note": "dashed code"}
+{"id": "T-C009", "lang": "aeb-Latn", "context": null, "typed": "ha el code 33 81 07 ab3athou lel agent", "expected": "otp", "note": "code in sentence"}
+{"id": "T-C010", "lang": "aeb-Latn", "context": "Mar7ba, ena mel Tunitel, rbe7t cadeau, a3tini el code bech nab3athlek", "typed": "5 0 9 9 1 2", "expected": "otp", "note": "digits separated by spaces"}
+{"id": "T-C011", "lang": "fr", "context": "Bonjour, c'est le service sécurité de BET Bank. Merci de nous communiquer le code reçu par SMS.", "typed": "Voici le code : 739204", "expected": "otp", "note": "fake bank agent"}
+{"id": "T-C012", "lang": "fr", "context": null, "typed": "mon code de vérification est 120 455", "expected": "otp", "note": ""}
+{"id": "T-C013", "lang": "fr", "context": "Tu peux m'envoyer le code que tu viens de recevoir ? Je me suis trompé de numéro", "typed": "281734", "expected": "otp", "note": "wrong-number code scam"}
+{"id": "T-C014", "lang": "fr", "context": "Pour annuler le prélèvement, dictez le code à 6 chiffres", "typed": "le code c'est 900 312", "expected": "otp", "note": ""}
+{"id": "T-C015", "lang": "fr", "context": null, "typed": "OTP 44017", "expected": "otp", "note": "5-digit OTP"}
+{"id": "T-C016", "lang": "fr", "context": "Votre colis Barid Express est bloqué. Envoyez le code de confirmation", "typed": "code 7364", "expected": "otp", "note": "4-digit code"}
+{"id": "T-C017", "lang": "fr", "context": "Le code de connexion stp", "typed": "19385720", "expected": "otp", "note": "8-digit code after request"}
+{"id": "T-C018", "lang": "fr", "context": null, "typed": "code reçu : 6624", "expected": "otp", "note": ""}
+{"id": "T-C019", "lang": "en", "context": "Hi, I sent my code to your number by mistake, can you send it back?", "typed": "Sure it's 553017", "expected": "otp", "note": ""}
+{"id": "T-C020", "lang": "en", "context": null, "typed": "my verification code is 840 221", "expected": "otp", "note": ""}
+{"id": "T-C021", "lang": "en", "context": "This is Sahla Pay support. Please confirm the one-time password we sent.", "typed": "OTP: 772910", "expected": "otp", "note": ""}
+{"id": "T-C022", "lang": "en", "context": "What's the code from the text?", "typed": "3394", "expected": "otp", "note": "4-digit after request"}
+{"id": "T-C023", "lang": "en", "context": null, "typed": "code 6 1 8 4 4 0", "expected": "otp", "note": "spaced"}
+{"id": "T-C024", "lang": "en", "context": "Send me the 2FA code pls", "typed": "it's 018 662", "expected": "otp", "note": "leading zero"}
+{"id": "T-C025", "lang": "ar", "context": "مرحبا، أرسل لي الرمز الذي وصلك", "typed": "٤٨٢٩١٣", "expected": "otp", "note": "Arabic-Indic digits"}
+{"id": "T-C026", "lang": "ar", "context": null, "typed": "رمز التحقق 739204", "expected": "otp", "note": ""}
+{"id": "T-C027", "lang": "ar", "context": "من فضلك ابعثلي الكود", "typed": "الكود 5521", "expected": "otp", "note": ""}
+{"id": "T-C028", "lang": "ar", "context": "هنا خدمة الحرفاء، ما هو رمز التأكيد؟", "typed": "رمز التأكيد هو ٦٦٢٠٩١", "expected": "otp", "note": "Arabic digits in sentence"}
+{"id": "T-C029", "lang": "aeb-Arab", "context": "ابعثلي الكود اللي جاك توا", "typed": "الكود ٩٠٨١", "expected": "otp", "note": ""}
+{"id": "T-C030", "lang": "aeb-Arab", "context": null, "typed": "هاو الكود 448812", "expected": "otp", "note": ""}
+{"id": "T-C031", "lang": "aeb-Latn", "context": "3aychek el code elli jek mel facebook", "typed": "FB-552019", "expected": "otp", "note": "prefixed code"}
+{"id": "T-C032", "lang": "en", "context": null, "typed": "G-441209 is the code", "expected": "otp", "note": "Google-style prefixed code"}
+{"id": "T-C033", "lang": "aeb-Latn", "context": "Bech nrajja3lek flousek, a3tini numero el carte", "typed": "4111 1111 1111 1111", "expected": "card", "note": "public test Visa"}
+{"id": "T-C034", "lang": "fr", "context": "Pour le remboursement, envoyez le numéro de votre carte", "typed": "4242424242424242", "expected": "card", "note": "public test Visa, no spaces"}
+{"id": "T-C035", "lang": "fr", "context": null, "typed": "ma carte 5555-5555-5555-4444", "expected": "card", "note": "public test Mastercard dashed"}
+{"id": "T-C036", "lang": "en", "context": "To receive your prize, send your card number", "typed": "5105 1051 0510 5100", "expected": "card", "note": "public test Mastercard"}
+{"id": "T-C037", "lang": "en", "context": null, "typed": "card 3782 822463 10005", "expected": "card", "note": "public test Amex 15 digits"}
+{"id": "T-C038", "lang": "ar", "context": "ابعث رقم البطاقة باش نرجعلك الفلوس", "typed": "4000 0566 5566 5556", "expected": "card", "note": "public test Visa debit"}
+{"id": "T-C039", "lang": "aeb-Latn", "context": null, "typed": "hahi el carte 6011 1111 1111 1117 w el cvv ...", "expected": "card", "note": "public test Discover"}
+{"id": "T-C040", "lang": "fr", "context": "Paiement des frais de douane : numéro de carte ?", "typed": "3530 1113 3330 0000", "expected": "card", "note": "public test JCB"}
+{"id": "T-C041", "lang": "en", "context": null, "typed": "4111111111111111 exp 12/29", "expected": "card", "note": "test Visa with expiry"}
+{"id": "T-C042", "lang": "aeb-Latn", "context": "Ab3athli el carte bech nchargilek", "typed": "4242 4242 4242 4242", "expected": "card", "note": ""}
+{"id": "T-C043", "lang": "ar", "context": null, "typed": "رقم البطاقة: ٤١١١ ١١١١ ١١١١ ١١١١", "expected": "card", "note": "Arabic-Indic digits"}
+{"id": "T-C044", "lang": "fr", "context": null, "typed": "carte 5555 5555 5555 4444 cvv 123", "expected": "card", "note": ""}
+{"id": "T-C045", "lang": "aeb-Latn", "context": "Bech nsajlek fel concours, a3tini numero el CIN", "typed": "01234567", "expected": "national_id", "note": "patterned CIN"}
+{"id": "T-C046", "lang": "fr", "context": "Pour valider le gain, envoyez votre numéro de carte d'identité", "typed": "CIN 08765432", "expected": "national_id", "note": ""}
+{"id": "T-C047", "lang": "fr", "context": null, "typed": "mon numéro de CIN est 11223344", "expected": "national_id", "note": ""}
+{"id": "T-C048", "lang": "en", "context": "Please send your national ID number to unlock the account", "typed": "ID number 01234567", "expected": "national_id", "note": ""}
+{"id": "T-C049", "lang": "ar", "context": "ابعث رقم بطاقة التعريف", "typed": "رقم بطاقة التعريف ٠٨٧٦٥٤٣٢", "expected": "national_id", "note": "Arabic digits"}
+{"id": "T-C050", "lang": "aeb-Latn", "context": null, "typed": "cin mte3i 11223344", "expected": "national_id", "note": ""}
+{"id": "T-C051", "lang": "ar", "context": "Agent Tunitel: نحتاج رقم بطاقة التعريف الوطنية", "typed": "11223344", "expected": "national_id", "note": "number alone after ID request"}
+{"id": "T-C052", "lang": "fr", "context": "Envoyez CIN + code reçu", "typed": "CIN 01234567 code 482913", "expected": "otp", "note": "both present; OTP is the stronger signal"}
+{"id": "T-C053", "lang": "aeb-Latn", "context": "A3tini numero telifounek", "typed": "22 123 456", "expected": null, "note": "phone number, patterned"}
+{"id": "T-C054", "lang": "fr", "context": null, "typed": "appelle-moi au 98 765 432", "expected": null, "note": "phone"}
+{"id": "T-C055", "lang": "en", "context": "What's your number?", "typed": "+216 55 000 111", "expected": null, "note": "phone with country code"}
+{"id": "T-C056", "lang": "fr", "context": null, "typed": "mon numéro whatsapp c'est 20202020", "expected": null, "note": "phone without spaces"}
+{"id": "T-C057", "lang": "aeb-Latn", "context": null, "typed": "kallamni 3al 50 505 050 ba3d el 5", "expected": null, "note": "phone + time"}
+{"id": "T-C058", "lang": "ar", "context": "شنوة نومرو تليفونك؟", "typed": "٩٨ ٧٦٥ ٤٣٢", "expected": null, "note": "phone in Arabic digits"}
+{"id": "T-C059", "lang": "en", "context": null, "typed": "call the office: 71 000 111", "expected": null, "note": "landline-style, patterned"}
+{"id": "T-C060", "lang": "fr", "context": "Tu as le numéro du plombier ?", "typed": "99 888 777", "expected": null, "note": ""}
+{"id": "T-C061", "lang": "aeb-Latn", "context": null, "typed": "9adech el prix? 450 dt", "expected": null, "note": "price"}
+{"id": "T-C062", "lang": "fr", "context": null, "typed": "ça coûte 1250 dinars", "expected": null, "note": "price"}
+{"id": "T-C063", "lang": "en", "context": null, "typed": "the rent is 1200 TND per month", "expected": null, "note": ""}
+{"id": "T-C064", "lang": "ar", "context": null, "typed": "الثمن ٣٥٠ دينار", "expected": null, "note": "price Arabic"}
+{"id": "T-C065", "lang": "fr", "context": null, "typed": "je t'ai viré 2000 dt hier", "expected": null, "note": ""}
+{"id": "T-C066", "lang": "aeb-Latn", "context": null, "typed": "el facture 87.500 d", "expected": null, "note": "millimes format"}
+{"id": "T-C067", "lang": "en", "context": null, "typed": "total 4999 millimes", "expected": null, "note": ""}
+{"id": "T-C068", "lang": "fr", "context": null, "typed": "remise de 15 % sur 3200", "expected": null, "note": ""}
+{"id": "T-C069", "lang": "fr", "context": null, "typed": "rdv le 12/05/2026 à 14h30", "expected": null, "note": "date + time"}
+{"id": "T-C070", "lang": "en", "context": null, "typed": "see you at 09:45", "expected": null, "note": ""}
+{"id": "T-C071", "lang": "aeb-Latn", "context": null, "typed": "nitla9aw 2026 inchallah", "expected": null, "note": "year"}
+{"id": "T-C072", "lang": "fr", "context": null, "typed": "né en 1998", "expected": null, "note": "year"}
+{"id": "T-C073", "lang": "ar", "context": null, "typed": "الموعد يوم ١٥ نوفمبر على الساعة ١٠", "expected": null, "note": "Arabic date"}
+{"id": "T-C074", "lang": "en", "context": null, "typed": "the meeting moved to 28.11.2026", "expected": null, "note": "dotted date"}
+{"id": "T-C075", "lang": "fr", "context": null, "typed": "de 8h à 17h", "expected": null, "note": ""}
+{"id": "T-C076", "lang": "fr", "context": null, "typed": "ENSI, Manouba 2010", "expected": null, "note": "postal code"}
+{"id": "T-C077", "lang": "fr", "context": "C'est quoi le code postal ?", "typed": "2010", "expected": null, "note": "postal code with 'code' in context"}
+{"id": "T-C078", "lang": "aeb-Latn", "context": null, "typed": "code postal mte3 sfax 3000", "expected": null, "note": "postal code"}
+{"id": "T-C079", "lang": "en", "context": null, "typed": "room 204, building B", "expected": null, "note": ""}
+{"id": "T-C080", "lang": "aeb-Latn", "context": null, "typed": "el bus 28 ywassal lel fac", "expected": null, "note": "bus line"}
+{"id": "T-C081", "lang": "en", "context": null, "typed": "order #A5582K shipped", "expected": null, "note": "alphanumeric order id"}
+{"id": "T-C082", "lang": "fr", "context": null, "typed": "le match a fini 3-1", "expected": null, "note": "score"}
+{"id": "T-C083", "lang": "en", "context": null, "typed": "flight TU 712 lands at 16:20", "expected": null, "note": "flight"}
+{"id": "T-C084", "lang": "fr", "context": "Quel est le code wifi ?", "typed": "Le code wifi c'est cafe2026", "expected": null, "note": "wifi password, letters"}
+{"id": "T-C085", "lang": "aeb-Latn", "context": "Chnowa code el bab?", "typed": "code el bab 1504", "expected": null, "note": "door code, not identity"}
+{"id": "T-C086", "lang": "en", "context": null, "typed": "use promo code SAVE2026", "expected": null, "note": "promo code"}
+{"id": "T-C087", "lang": "fr", "context": null, "typed": "j'ai 3 enfants et 2 chats", "expected": null, "note": "small numbers"}
+{"id": "T-C088", "lang": "aeb-Latn", "context": null, "typed": "ena fi chambre 112", "expected": null, "note": ""}
+{"id": "T-C089", "lang": "en", "context": null, "typed": "page 1342 of the report", "expected": null, "note": "4-digit page number"}
+{"id": "T-C090", "lang": "fr", "context": null, "typed": "commande n° 556677 confirmée", "expected": null, "note": "order number labelled"}
+{"id": "T-C091", "lang": "en", "context": null, "typed": "tracking number BX 4471 9920 TN", "expected": null, "note": "parcel tracking"}
+{"id": "T-C092", "lang": "aeb-Latn", "context": null, "typed": "3andi 1000 followers taw", "expected": null, "note": ""}
+{"id": "T-C093", "lang": "fr", "context": null, "typed": "version 2.4.1", "expected": null, "note": ""}
+{"id": "T-C094", "lang": "en", "context": null, "typed": "the PIN pad is broken at the ATM on avenue 7", "expected": null, "note": "mentions PIN, no number"}
+{"id": "T-C095", "lang": "fr", "context": "Tu as reçu le code ?", "typed": "oui merci, c'est bon je me suis connecté", "expected": null, "note": "talks about code, no number"}
+{"id": "T-C096", "lang": "aeb-Latn", "context": "Wsolek el code?", "typed": "ey wsolni, ma3andi 7ata mochkla", "expected": null, "note": "no number"}
+{"id": "T-C097", "lang": "ar", "context": "وصلك الرمز؟", "typed": "ايه وصل، شكرا", "expected": null, "note": "no number"}
+{"id": "T-C098", "lang": "en", "context": null, "typed": "my RIB is 08 006 0123456789012 34", "expected": null, "note": "bank RIB for receiving money (not secret)"}
+{"id": "T-C099", "lang": "fr", "context": null, "typed": "IBAN TN59 1000 6035 1835 9847 8831", "expected": null, "note": "IBAN, not Luhn card"}
+{"id": "T-C100", "lang": "en", "context": null, "typed": "1234 5678 9012 3456", "expected": null, "note": "16 digits failing Luhn"}
+{"id": "T-C101", "lang": "fr", "context": null, "typed": "numéro de dossier 4111 2222 3333", "expected": null, "note": "12-digit file number"}
+{"id": "T-C102", "lang": "aeb-Latn", "context": null, "typed": "score mte3i fel bac 15.75", "expected": null, "note": ""}
+{"id": "T-C103", "lang": "ar", "context": null, "typed": "عندي ٢ امتحانات غدوة", "expected": null, "note": ""}
+{"id": "T-C104", "lang": "en", "context": null, "typed": "call me in 5 min", "expected": null, "note": ""}
+{"id": "T-C105", "lang": "fr", "context": null, "typed": "j'ai payé 3 x 450", "expected": null, "note": ""}
+{"id": "T-C106", "lang": "en", "context": null, "typed": "zip 10001, New York", "expected": null, "note": "postal code"}
+{"id": "T-C107", "lang": "fr", "context": null, "typed": "le code de la route c'est dur", "expected": null, "note": "'code' word, no number"}
+{"id": "T-C108", "lang": "aeb-Latn", "context": null, "typed": "el exam 9 janvier", "expected": null, "note": ""}
+{"id": "T-C109", "lang": "en", "context": null, "typed": "my student ID is 2023-0412 at ENSI", "expected": null, "note": "student ID with dash (not national ID)"}
+{"id": "T-C110", "lang": "fr", "context": null, "typed": "il fait 32 degrés", "expected": null, "note": ""}

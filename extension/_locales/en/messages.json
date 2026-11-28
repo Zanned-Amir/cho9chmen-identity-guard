@@ -1,0 +1,182 @@
+{
+  "ext_name": {
+    "message": "Cho9chmen Identity Guard"
+  },
+  "ext_description": {
+    "message": "Stops you typing passwords, codes and card numbers into fake pages, and explains why."
+  },
+  "checking": {
+    "message": "Cho9chmen is checking this page…"
+  },
+  "checking_hint": {
+    "message": "You can type again in a moment."
+  },
+  "blocked_overline": {
+    "message": "Page blocked"
+  },
+  "go_real_site": {
+    "message": "Go to the real site"
+  },
+  "leave_page": {
+    "message": "Leave this page"
+  },
+  "continue_anyway": {
+    "message": "Continue anyway (not recommended)"
+  },
+  "why_blocked": {
+    "message": "Why Cho9chmen blocked this page"
+  },
+  "this_page": {
+    "message": "This page"
+  },
+  "real_site": {
+    "message": "The real site"
+  },
+  "protected_by": {
+    "message": "Protected by Cho9chmen · nothing you type is sent anywhere"
+  },
+  "warn_overline": {
+    "message": "Be careful"
+  },
+  "warn_continue": {
+    "message": "Got it"
+  },
+  "warn_title_default": {
+    "message": "Check the address before typing"
+  },
+  "unverified_title": {
+    "message": "Couldn't verify this page"
+  },
+  "unverified_body": {
+    "message": "Cho9chmen couldn't reach its service. If {domain} isn't an address you know, don't type anything."
+  },
+  "code_otp_title": {
+    "message": "Don't send this code to anyone!"
+  },
+  "code_otp_body": {
+    "message": "No bank, service or friend ever needs your code. Whoever asks for it wants to get into your account."
+  },
+  "code_card_title": {
+    "message": "That's a bank card number"
+  },
+  "code_card_body": {
+    "message": "Never send it in a chat. Nobody needs your card to refund you or send you a prize."
+  },
+  "code_id_title": {
+    "message": "That's an ID card number"
+  },
+  "code_id_body": {
+    "message": "With your ID number a scammer can pretend to be you. Only give it to an official service."
+  },
+  "code_dismiss": {
+    "message": "Got it"
+  },
+  "reason_official_domain": {
+    "message": "Official address of {brand}"
+  },
+  "reason_brand_lookalike": {
+    "message": "The address {domain} imitates the name {brand}"
+  },
+  "reason_brand_off_domain": {
+    "message": "The page presents itself as {brand}, but the address isn't theirs"
+  },
+  "reason_credential_form_on_lookalike": {
+    "message": "It asks for a password, a code or a card"
+  },
+  "reason_claim_vs_location": {
+    "message": "It looks like {brand} (logo, colours, wording), but {domain} isn't their address"
+  },
+  "reason_form_posts_elsewhere": {
+    "message": "The form sends your data to another site"
+  },
+  "reason_risky_tld": {
+    "message": "Unusual address ending"
+  },
+  "reason_punycode": {
+    "message": "Address written with look-alike letters"
+  },
+  "reason_ip_url": {
+    "message": "A numeric address instead of a site name"
+  },
+  "reason_url_shortener": {
+    "message": "Link hidden behind a URL shortener"
+  },
+  "reason_complex_domain": {
+    "message": "Unusually long or complicated address"
+  },
+  "reason_ai_instruction_in_page": {
+    "message": "The page hides a message aimed at security checks"
+  },
+  "reason_unverified_credential_page": {
+    "message": "Unknown site asking for credentials"
+  },
+  "popup_status_active": {
+    "message": "Protection on"
+  },
+  "popup_status_company": {
+    "message": "Protected by {company}"
+  },
+  "popup_language": {
+    "message": "Language"
+  },
+  "popup_language_auto": {
+    "message": "Browser language"
+  },
+  "popup_trusted": {
+    "message": "Trusted sites"
+  },
+  "popup_trusted_none": {
+    "message": "None yet."
+  },
+  "popup_remove": {
+    "message": "Remove"
+  },
+  "popup_enroll_title": {
+    "message": "Company code"
+  },
+  "popup_enroll_placeholder": {
+    "message": "e.g. 4F7A2C91B0"
+  },
+  "popup_enroll_button": {
+    "message": "Join"
+  },
+  "popup_enroll_error": {
+    "message": "Unknown code."
+  },
+  "popup_leave_company": {
+    "message": "Leave company"
+  },
+  "popup_privacy": {
+    "message": "Cho9chmen never reads what you type and keeps no browsing history."
+  },
+  "popup_api": {
+    "message": "Service address (development)"
+  },
+  "popup_save": {
+    "message": "Save"
+  },
+  "feedback_mistake": {
+    "message": "Is this a mistake? This site is legitimate"
+  },
+  "feedback_thanks": {
+    "message": "Thanks, the Cho9chmen team will check this site."
+  },
+  "feedback_failed": {
+    "message": "Couldn't send the report right now."
+  },
+  "popup_report_title": {
+    "message": "Does this page look fake?"
+  },
+  "popup_report_button": {
+    "message": "Report this page as fake"
+  },
+  "popup_report_done": {
+    "message": "Thanks, report sent: {domain}"
+  },
+  "popup_report_unavailable": {
+    "message": "This page can't be reported."
+  },
+  "popup_report_hint": {
+    "message": "Only the domain is sent, never the full address or what you type."
+  }
+}

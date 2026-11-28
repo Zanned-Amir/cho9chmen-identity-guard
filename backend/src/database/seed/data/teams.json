@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Administration",
+    "slug": "administration",
+    "description": "Internal administrators team",
+    "is_active": true
+  },
+  {
+    "name": "Support",
+    "slug": "support",
+    "description": "General support team",
+    "is_active": true
+  },
+  {
+    "name": "Finance Support",
+    "slug": "finance-support",
+    "description": "Handles payments and refunds",
+    "is_active": true
+  },
+  {
+    "name": "Technical Support",
+    "slug": "technical-support",
+    "description": "Handles technical issues",
+    "is_active": true
+  }
+]

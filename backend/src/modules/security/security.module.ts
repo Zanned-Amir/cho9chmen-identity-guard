@@ -1,0 +1,53 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { AiAnalyzerService } from './analysis/ai-analyzer.service';
+import { HeuristicsService } from './analysis/heuristics.service';
+import { GuardDailyStat } from './shield/entities/guard-daily-stat.entity';
+import { GuardFeedback } from './shield/entities/guard-feedback.entity';
+import { GuardPolicy } from './shield/entities/guard-policy.entity';
+import { OrganizationGuardSettings } from './shield/entities/organization-guard-settings.entity';
+import { ProtectedBrand } from './shield/entities/protected-brand.entity';
+import { GuardConfigService } from './shield/guard-config.service';
+import { GuardFeedbackService } from './shield/guard-feedback.service';
+import { GuardKeyVaultService } from './shield/guard-key-vault.service';
+import { GuardStatsService } from './shield/guard-stats.service';
+import { PageAnalyzerService } from './shield/page-analyzer.service';
+import {
+  AdminShieldController,
+  OrganizationShieldController,
+  ShieldController,
+} from './shield/shield.controller';
+import { ShieldService } from './shield/shield.service';
+
+/**
+ * Cho9chmen Identity Guard (Protection track): the credential firewall's
+ * backend — brand registry, guard policy, company settings, page checks and
+ * aggregate counters.
+ *
+ * The older scans / threat-intel / simulations code belongs to other tracks
+ * and is deliberately not registered here.
+ */
+@Module({
+  imports: [
+    TypeOrmModule.forFeature([
+      ProtectedBrand,
+      GuardPolicy,
+      OrganizationGuardSettings,
+      GuardDailyStat,
+      GuardFeedback,
+    ]),
+  ],
+  controllers: [ShieldController, AdminShieldController, OrganizationShieldController],
+  providers: [
+    HeuristicsService,
+    AiAnalyzerService,
+    GuardConfigService,
+    GuardStatsService,
+    GuardKeyVaultService,
+    GuardFeedbackService,
+    PageAnalyzerService,
+    ShieldService,
+  ],
+  exports: [GuardConfigService, ShieldService],
+})
+export class SecurityModule {}

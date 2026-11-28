@@ -1,0 +1,69 @@
+# One branch: every push to main that passes CI deploys cho9chmen.tech.
+# Also runnable by hand: Actions > Deploy > Run workflow (branch main).
+#
+# Secrets in the `production` environment: DEPLOY_HOST, DEPLOY_USER (cho9chmen),
+# DEPLOY_SSH_KEY, DEPLOY_KNOWN_HOSTS. The key can only run scripts/deploy/gh-deploy.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    name: Deploy to cho9chmen.tech
+    needs: checks
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://cho9chmen.tech
+    timeout-minutes: 30
+    # Never cancel a deploy halfway; the next push waits its turn.
+    concurrency:
+      group: deploy-cho9chmen
+      cancel-in-progress: false
+    steps:
+      - name: Prepare SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Deploy
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          ssh -i ~/.ssh/deploy_key \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o ServerAliveInterval=30 \
+            "$DEPLOY_USER@$DEPLOY_HOST" production
+
+      - name: Health check
+        run: |
+          for url in https://cho9chmen.tech/ https://api.cho9chmen.tech/api/health; do
+            for attempt in 1 2 3 4 5 6; do
+              code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$url" || true)"
+              echo "$url -> $code (attempt $attempt)"
+              [ "$code" = "200" ] && break
+              [ "$attempt" = "6" ] && { echo "::error::$url answered $code"; exit 1; }
+              sleep 10
+            done
+          done
+
+      - name: Clean up key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

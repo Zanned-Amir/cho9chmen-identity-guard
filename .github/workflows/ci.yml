@@ -1,0 +1,119 @@
+# Checks pull requests, and gates the deploy workflow, which calls it on
+# every push to main before anything reaches the server (so no separate push trigger).
+name: CI
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The server runs Node 24.
+  NODE_VERSION: "24"
+
+jobs:
+  backend:
+    name: Backend (typecheck, lint guard, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      # Enforced on the Identity Guard code; the older starter modules are reported below.
+      - run: npx biome ci src/modules/security/shield
+      - run: npm run build
+
+  frontend:
+    name: Frontend (typecheck, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      # Inlined at build time; placeholders are enough to check the build.
+      VITE_API_URL: https://api.example.invalid/api
+      VITE_SITE_URL: https://example.invalid
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+
+  extension:
+    name: Extension (typecheck, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: extension
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: extension/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+        env:
+          GUARD_API_URL: https://api.cho9chmen.tech/api
+      # Load-unpacked build pointing at production, downloadable from the run.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cho9chmen-extension
+          path: extension/dist
+          retention-days: 14
+
+  evidence:
+    name: Evidence (frozen test set, on-device code guard)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: eval
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      # Fails if anyone edited eval/test after it was frozen.
+      - run: npm run freeze:verify
+      # Dev set only: never tune on, or rerun, the held-out set in CI.
+      - run: npm run chats:dev
+
+  # Reported, not enforced: both fail on code inherited from the starters.
+  quality-report:
+    name: Lint (whole backend, frontend), report only
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Backend Biome
+        working-directory: backend
+        run: npm ci && npx biome ci src
+        continue-on-error: true
+      - name: Frontend ESLint
+        working-directory: frontend
+        run: npm ci && npm run lint
+        continue-on-error: true

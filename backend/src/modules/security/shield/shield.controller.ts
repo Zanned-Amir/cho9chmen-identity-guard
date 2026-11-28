@@ -1,0 +1,231 @@
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Headers,
+  HttpCode,
+  Param,
+  ParseIntPipe,
+  Patch,
+  Post,
+  Put,
+  Query,
+} from '@nestjs/common';
+import { Paginate, type PaginateQuery } from 'nestjs-paginate';
+import { IpAddress } from 'src/common/decorator/ip-address.decorator';
+import { Permissions } from 'src/common/decorator/permissions.decorator';
+import { Public } from 'src/common/decorator/public.decorator';
+import { ACTION, RESSOURCE } from 'src/modules/identity/auth/types/auth.types';
+import {
+  CurrentOrganization,
+  OrganizationPermissions,
+} from 'src/modules/identity/organization/decorators/organization.decorators';
+import type { Organization } from 'src/modules/identity/organization/entities/organization.entity';
+import { AnalyzePageDto } from './dto/analyze-page.dto';
+import { CheckPageDto } from './dto/check-page.dto';
+import { CreateGuardFeedbackDto } from './dto/guard-feedback.dto';
+import {
+  ConnectOrganizationAiKeyDto,
+  CreateProtectedBrandDto,
+  EnrollGuardDto,
+  UpdateGuardPolicyDto,
+  UpdateOrganizationGuardSettingsDto,
+  UpdateProtectedBrandDto,
+} from './dto/shield-admin.dto';
+import { GuardConfigService } from './guard-config.service';
+import { GuardFeedbackService } from './guard-feedback.service';
+import { GuardStatsService } from './guard-stats.service';
+import { ShieldService } from './shield.service';
+
+/** Header the extension sends once it has joined a company. */
+const ENROLLMENT_HEADER = 'x-guard-enrollment';
+/** eval/ ablation (rules | ai | full); ignored unless GUARD_EVAL_MODE_ENABLED=true. */
+const EVAL_MODE_HEADER = 'x-guard-eval-mode';
+
+const days = (value?: string) => Math.min(90, Math.max(1, Number(value) || 30));
+
+/** Called by the extension and the mobile app; no account needed. */
+@Controller('security/shield')
+export class ShieldController {
+  constructor(
+    private readonly shield: ShieldService,
+    private readonly config: GuardConfigService,
+    private readonly feedback: GuardFeedbackService
+  ) {}
+
+  /** "Cho9chmen got this wrong": domain + verdict + choice only, counted per domain. */
+  @Public()
+  @HttpCode(200)
+  @Post('feedback')
+  createGuardFeedback(@Body() dto: CreateGuardFeedbackDto, @IpAddress() ip: string) {
+    return this.feedback.createGuardFeedback(dto, ip);
+  }
+
+  @Public()
+  @HttpCode(200)
+  @Post('check-page')
+  checkShieldPage(
+    @Body() dto: CheckPageDto,
+    @IpAddress() ip: string,
+    @Headers(ENROLLMENT_HEADER) enrollmentCode?: string
+  ) {
+    return this.shield.checkShieldPage(dto, ip, enrollmentCode);
+  }
+
+  /** Unknown domain with a credential field: rules, then Claude (screenshot + visible text). */
+  @Public()
+  @HttpCode(200)
+  @Post('analyze-page')
+  analyzeShieldPage(
+    @Body() dto: AnalyzePageDto,
+    @IpAddress() ip: string,
+    @Headers(ENROLLMENT_HEADER) enrollmentCode?: string,
+    @Headers(EVAL_MODE_HEADER) evalMode?: string
+  ) {
+    const mode = this.shield.resolveGuardEvalMode(evalMode);
+    return this.shield.analyzeShieldPage(dto, ip, enrollmentCode, mode);
+  }
+
+  @Public()
+  @Get('brands')
+  listPublicProtectedBrands() {
+    return this.config.listPublicProtectedBrands();
+  }
+
+  @Public()
+  @HttpCode(200)
+  @Post('enroll')
+  enrollGuard(@Body() dto: EnrollGuardDto) {
+    return this.config.enrollGuard(dto.code);
+  }
+}
+
+/** Platform backoffice: brand registry, guard policy, aggregate counters. */
+@Controller('security/shield/admin')
+export class AdminShieldController {
+  constructor(
+    private readonly config: GuardConfigService,
+    private readonly stats: GuardStatsService,
+    private readonly feedback: GuardFeedbackService
+  ) {}
+
+  @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.read] }])
+  @Get('feedback')
+  listGuardFeedback(@Paginate() query: PaginateQuery) {
+    return this.feedback.listGuardFeedback(query);
+  }
+
+  /** Marks a report as reviewed (the counter is removed). */
+  @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.update] }])
+  @Delete('feedback/:id')
+  deleteGuardFeedback(@Param('id', ParseIntPipe) id: number) {
+    return this.feedback.deleteGuardFeedback(id);
+  }
+
+  @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.read] }])
+  @Get('brands')
+  listProtectedBrands(@Paginate() query: PaginateQuery) {
+    return this.config.listProtectedBrands(query);
+  }
+
+  @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.read] }])
+  @Get('brands/:id')
+  getProtectedBrand(@Param('id', ParseIntPipe) id: number) {
+    return this.config.getProtectedBrand(id);
+  }
+
+  @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.update] }])
+  @Post('brands')
+  createProtectedBrand(@Body() dto: CreateProtectedBrandDto) {
+    return this.config.createProtectedBrand(dto);
+  }
+
+  @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.update] }])
+  @Patch('brands/:id')
+  updateProtectedBrand(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: UpdateProtectedBrandDto
+  ) {
+    return this.config.updateProtectedBrand(id, dto);
+  }
+
+  @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.manage] }])
+  @Delete('brands/:id')
+  deleteProtectedBrand(@Param('id', ParseIntPipe) id: number) {
+    return this.config.deleteProtectedBrand(id);
+  }
+
+  @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.read] }])
+  @Get('policy')
+  getGuardPolicy() {
+    return this.config.getGuardPolicy();
+  }
+
+  @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.update] }])
+  @Patch('policy')
+  updateGuardPolicy(@Body() dto: UpdateGuardPolicyDto) {
+    return this.config.updateGuardPolicy(dto);
+  }
+
+  @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.read] }])
+  @Get('stats')
+  getGuardStats(@Query('days') value?: string) {
+    return this.stats.getGuardStats({}, days(value));
+  }
+}
+
+/** Enterprise console for the current organization (x-organization-id). */
+@Controller('security/shield/organization')
+export class OrganizationShieldController {
+  constructor(
+    private readonly config: GuardConfigService,
+    private readonly stats: GuardStatsService
+  ) {}
+
+  @OrganizationPermissions('organization_security:read')
+  @Get('settings')
+  getOrganizationGuardSettings(@CurrentOrganization() org: Organization) {
+    return this.config.getOrganizationGuardSettings(org);
+  }
+
+  @OrganizationPermissions('organization_security:update')
+  @Patch('settings')
+  updateOrganizationGuardSettings(
+    @CurrentOrganization() org: Organization,
+    @Body() dto: UpdateOrganizationGuardSettingsDto
+  ) {
+    return this.config.updateOrganizationGuardSettings(org, dto);
+  }
+
+  /** Bring your own Anthropic key: checked, stored encrypted, never returned. */
+  @OrganizationPermissions('organization_security:update')
+  @Put('ai-key')
+  connectOrganizationAiKey(
+    @CurrentOrganization() org: Organization,
+    @Body() dto: ConnectOrganizationAiKeyDto
+  ) {
+    return this.config.connectOrganizationAiKey(org, dto);
+  }
+
+  @OrganizationPermissions('organization_security:update')
+  @Delete('ai-key')
+  disconnectOrganizationAiKey(@CurrentOrganization() org: Organization) {
+    return this.config.disconnectOrganizationAiKey(org);
+  }
+
+  @OrganizationPermissions('organization_security:update')
+  @Post('enrollment-code')
+  regenerateEnrollmentCode(@CurrentOrganization() org: Organization) {
+    return this.config.regenerateEnrollmentCode(org);
+  }
+
+  @OrganizationPermissions('organization_security:read')
+  @Get('stats')
+  getOrganizationGuardStats(
+    @CurrentOrganization() org: Organization,
+    @Query('days') value?: string
+  ) {
+    return this.stats.getGuardStats({ organization_id: org.id }, days(value));
+  }
+}

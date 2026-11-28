@@ -1,0 +1,34 @@
+{{#> layout title=(t 'email.email_changed.title')}}
+  <div class='iconBadge'><img src='cid:icon-check' alt='' /></div>
+  <span class='eyebrow'>{{t 'email.email_changed.eyebrow'}}</span>
+  <h1 class='heading'>{{t 'email.email_changed.title'}}</h1>
+  <p class='lead'>
+    {{t 'email.email_changed.greeting'}},
+    {{firstName}}.
+    {{t 'email.email_changed.success_message'}}
+  </p>
+  <p class='lead' style='text-align: left;'>{{t
+      'email.email_changed.confirmation_complete'
+    }}</p>
+  <table class='subCard' role='presentation'>
+    <tr>
+      <td class='label'>{{t 'email.email_changed.previous_email'}}</td>
+      <td class='value'>{{previousEmail}}</td>
+    </tr>
+    <tr>
+      <td class='label'>{{t 'email.email_changed.new_email'}}</td>
+      <td class='value'>{{newEmail}}</td>
+    </tr>
+    <tr>
+      <td class='label'>{{t 'email.email_changed.date'}}</td>
+      <td class='value'>{{changeDate}}</td>
+    </tr>
+  </table>
+  <div class='note'>
+    <strong>{{t 'email.email_changed.security_note'}}</strong>
+    {{t 'email.email_changed.security_message'}}
+  </div>
+  {{> button-ghost href=accountSettingsLink label=(t 'email.email_changed.view_account')}}
+  <p class='fineprint'>{{t 'email.email_changed.questions_contact'}}
+    {{t 'email.email_changed.support'}}</p>
+{{/layout}}

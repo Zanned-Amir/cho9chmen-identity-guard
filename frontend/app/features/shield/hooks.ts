@@ -1,0 +1,151 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  type BrandListParams,
+  type FeedbackListParams,
+  type GuardAiModel,
+  type GuardPolicyPayload,
+  type OrganizationGuardSettingsPayload,
+  type ProtectedBrandPayload,
+  shieldAdminApi,
+  shieldOrgApi,
+} from "./api";
+
+const BRANDS = ["shield", "brands"] as const;
+const FEEDBACK = ["shield", "feedback"] as const;
+const POLICY = ["shield", "policy"] as const;
+const STATS = ["shield", "stats"] as const;
+const ORG = ["shield", "org"] as const;
+
+// ─── Platform backoffice ────────────────────────────────────────────────────
+
+export function useProtectedBrands(params: BrandListParams) {
+  return useQuery({
+    queryKey: [...BRANDS, params],
+    queryFn: () => shieldAdminApi.listBrands(params),
+    placeholderData: (previous) => previous,
+  });
+}
+
+export function useProtectedBrand(id: number | null) {
+  return useQuery({
+    queryKey: [...BRANDS, "detail", id],
+    queryFn: () => shieldAdminApi.getBrand(id as number),
+    enabled: id != null,
+  });
+}
+
+export function useCreateProtectedBrand() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (payload: ProtectedBrandPayload) => shieldAdminApi.createBrand(payload),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: BRANDS }),
+  });
+}
+
+export function useUpdateProtectedBrand() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, payload }: { id: number; payload: Partial<ProtectedBrandPayload> }) =>
+      shieldAdminApi.updateBrand(id, payload),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: BRANDS }),
+  });
+}
+
+export function useDeleteProtectedBrand() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) => shieldAdminApi.deleteBrand(id),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: BRANDS }),
+  });
+}
+
+export function useGuardPolicy() {
+  return useQuery({ queryKey: POLICY, queryFn: shieldAdminApi.getPolicy });
+}
+
+export function useUpdateGuardPolicy() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (payload: GuardPolicyPayload) => shieldAdminApi.updatePolicy(payload),
+    onSuccess: (policy) => queryClient.setQueryData(POLICY, policy),
+  });
+}
+
+export function useGuardStats(days: number) {
+  return useQuery({
+    queryKey: [...STATS, days],
+    queryFn: () => shieldAdminApi.getStats(days),
+    placeholderData: (previous) => previous,
+    refetchInterval: 30_000,
+  });
+}
+
+// ─── Enterprise console ─────────────────────────────────────────────────────
+
+export function useOrganizationGuardSettings(orgId: number | null) {
+  return useQuery({
+    queryKey: [...ORG, orgId, "settings"],
+    queryFn: () => shieldOrgApi.getSettings(orgId as number),
+    enabled: orgId != null,
+  });
+}
+
+export function useUpdateOrganizationGuardSettings(orgId: number | null) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (payload: OrganizationGuardSettingsPayload) =>
+      shieldOrgApi.updateSettings(orgId as number, payload),
+    onSuccess: (settings) => queryClient.setQueryData([...ORG, orgId, "settings"], settings),
+  });
+}
+
+export function useRegenerateEnrollmentCode(orgId: number | null) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => shieldOrgApi.regenerateEnrollmentCode(orgId as number),
+    onSuccess: (settings) => queryClient.setQueryData([...ORG, orgId, "settings"], settings),
+  });
+}
+
+export function useConnectOrganizationAiKey(orgId: number | null) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (payload: { api_key: string; ai_model: GuardAiModel }) =>
+      shieldOrgApi.connectAiKey(orgId as number, payload),
+    onSuccess: (settings) => queryClient.setQueryData([...ORG, orgId, "settings"], settings),
+  });
+}
+
+export function useDisconnectOrganizationAiKey(orgId: number | null) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => shieldOrgApi.disconnectAiKey(orgId as number),
+    onSuccess: (settings) => queryClient.setQueryData([...ORG, orgId, "settings"], settings),
+  });
+}
+
+export function useOrganizationGuardStats(orgId: number | null, days: number) {
+  return useQuery({
+    queryKey: [...ORG, orgId, "stats", days],
+    queryFn: () => shieldOrgApi.getStats(orgId as number, days),
+    enabled: orgId != null,
+    placeholderData: (previous) => previous,
+    refetchInterval: 30_000,
+  });
+}
+
+export function useGuardFeedback(params: FeedbackListParams) {
+  return useQuery({
+    queryKey: [...FEEDBACK, params],
+    queryFn: () => shieldAdminApi.listFeedback(params),
+    placeholderData: (previous) => previous,
+  });
+}
+
+export function useReviewGuardFeedback() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) => shieldAdminApi.reviewFeedback(id),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: FEEDBACK }),
+  });
+}

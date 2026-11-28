@@ -1,0 +1,70 @@
+{
+  "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true,
+    "defaultBranch": "main",
+  },
+  "files": {
+    "ignoreUnknown": false,
+    "include": ["src", "test"],
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100,
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true,
+      "correctness": {
+        "noUnusedVariables": "warn",
+        "noUnusedImports": "warn",
+      },
+      "style": {
+        "noDefaultExport": "warn",
+        // MUST stay off. This rule rewrites `import { SomeDto }` into
+        // `import type { SomeDto }`, which TypeScript erases at compile
+        // time — so `emitDecoratorMetadata` has no runtime value left and
+        // emits `Function` for the parameter type. Nest's ValidationPipe
+        // then cannot build the DTO, and every affected @Body()/@Query()
+        // handler silently receives garbage instead of a validated
+        // object: GET /auth/me stopped returning roles at all, and
+        // PATCH /auth/me stopped saving anything, with no error either
+        // way. `npm run lint` runs with --fix across the whole tree, so
+        // leaving this on re-breaks those endpoints on the next lint.
+        "useImportType": "off",
+      },
+      "suspicious": {
+        "noExplicitAny": "off",
+        "noArrayIndexKey": "warn",
+      },
+    },
+  },
+  "javascript": {
+    // NestJS puts decorators on handler parameters (@Body(), @Query(),
+    // @Param()). Without this, Biome cannot parse those files at all —
+    // it reported ~150 parse errors per controller — and a linter that
+    // has mis-parsed a file gives unreliable advice about it, which is
+    // how every DTO import in them ended up rewritten to `import type`
+    // (see the useImportType note above for what that broke).
+    "parser": {
+      "unsafeParameterDecoratorsEnabled": true,
+    },
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "always",
+      "trailingCommas": "es5",
+      "arrowParentheses": "always",
+      "jsxQuoteStyle": "double",
+    },
+  },
+  "json": {
+    "formatter": {
+      "trailingCommas": "none",
+    },
+  },
+}

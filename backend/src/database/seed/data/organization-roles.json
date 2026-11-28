@@ -1,0 +1,77 @@
+[
+  {
+    "name": "owner",
+    "label": "Owner",
+    "description": "Full control of the organization. Exactly one per organization; only changes hands by ownership transfer.",
+    "rank": 100,
+    "permissions": [
+      "organization:read",
+      "organization:update",
+      "organization_config:read",
+      "organization_config:update",
+      "organization_member:read",
+      "organization_member:update",
+      "organization_member:delete",
+      "organization_invitation:read",
+      "organization_invitation:create",
+      "organization_invitation:delete",
+      "organization_role:read",
+      "organization_role:create",
+      "organization_role:update",
+      "organization_role:delete",
+      "organization_activity:read",
+      "organization_billing:read",
+      "organization_billing:update",
+      "organization_support:read",
+      "organization_support:create",
+      "organization_security:read",
+      "organization_security:create",
+      "organization_security:update"
+    ]
+  },
+  {
+    "name": "admin",
+    "label": "Admin",
+    "description": "Runs the organization day to day: settings, members, invitations and custom roles below their own rank.",
+    "rank": 50,
+    "permissions": [
+      "organization:read",
+      "organization:update",
+      "organization_config:read",
+      "organization_config:update",
+      "organization_member:read",
+      "organization_member:update",
+      "organization_member:delete",
+      "organization_invitation:read",
+      "organization_invitation:create",
+      "organization_invitation:delete",
+      "organization_role:read",
+      "organization_role:create",
+      "organization_role:update",
+      "organization_role:delete",
+      "organization_activity:read",
+      "organization_billing:read",
+      "organization_support:read",
+      "organization_support:create",
+      "organization_security:read",
+      "organization_security:create",
+      "organization_security:update"
+    ]
+  },
+  {
+    "name": "member",
+    "label": "Member",
+    "description": "Default role for people who join. Can see the organization, its members and its roles.",
+    "rank": 10,
+    "permissions": [
+      "organization:read",
+      "organization_config:read",
+      "organization_member:read",
+      "organization_role:read",
+      "organization_support:read",
+      "organization_support:create",
+      "organization_security:read",
+      "organization_security:create"
+    ]
+  }
+]

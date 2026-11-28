@@ -1,0 +1,98 @@
+[
+  {
+    "slug": "betbank",
+    "name": "BET Bank",
+    "full_name": "Banque Exemple de Tunisie (DEMO)",
+    "keywords": [
+      "betbank",
+      "bet bank",
+      "banque exemple"
+    ],
+    "official_domains": [
+      "betbank.example"
+    ],
+    "category": "bank",
+    "color": "#1B5E3A",
+    "accent": "#C9A227",
+    "initials": "BET"
+  },
+  {
+    "slug": "dpay",
+    "name": "D-Pay",
+    "full_name": "D-Pay Wallet (DEMO)",
+    "keywords": [
+      "dpay",
+      "d-pay"
+    ],
+    "official_domains": [
+      "dpay.example"
+    ],
+    "category": "wallet",
+    "color": "#5B2A86",
+    "accent": "#F2C14E",
+    "initials": "DP"
+  },
+  {
+    "slug": "tunitel",
+    "name": "Tunitel",
+    "full_name": "Tunitel Telecom (DEMO)",
+    "keywords": [
+      "tunitel"
+    ],
+    "official_domains": [
+      "tunitel.example"
+    ],
+    "category": "telecom",
+    "color": "#C0392B",
+    "accent": "#FFFFFF",
+    "initials": "TT"
+  },
+  {
+    "slug": "baridexpress",
+    "name": "Barid Express",
+    "full_name": "Barid Express (DEMO)",
+    "keywords": [
+      "barid express",
+      "baridexpress"
+    ],
+    "official_domains": [
+      "baridexpress.example"
+    ],
+    "category": "post",
+    "color": "#F4C20D",
+    "accent": "#1C2B4A",
+    "initials": "BE"
+  },
+  {
+    "slug": "sahlapay",
+    "name": "Sahla Pay",
+    "full_name": "Sahla Pay (DEMO)",
+    "keywords": [
+      "sahla pay",
+      "sahlapay"
+    ],
+    "official_domains": [
+      "sahlapay.example"
+    ],
+    "category": "payment",
+    "color": "#0E7C86",
+    "accent": "#FF7A59",
+    "initials": "SP"
+  },
+  {
+    "slug": "medinamail",
+    "name": "Medina Mail",
+    "full_name": "Medina Mail (DEMO)",
+    "keywords": [
+      "medina mail",
+      "medinamail"
+    ],
+    "official_domains": [
+      "medinamail.example"
+    ],
+    "category": "email",
+    "color": "#2D6CDF",
+    "accent": "#FFFFFF",
+    "initials": "MM"
+  }
+]

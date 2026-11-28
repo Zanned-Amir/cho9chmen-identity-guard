@@ -1,0 +1,12 @@
+{{#> layout title=(t 'email.helpdesk_ticket_reply.title' ticketNumber=ticketNumber) minimal=true}}
+  <div class='iconBadge'><img src='cid:icon-mail' alt='' /></div>
+  <span class='eyebrow'>{{ticketNumber}}</span>
+  <h1 class='heading'>{{t 'email.helpdesk_ticket_reply.title' ticketNumber=ticketNumber}}</h1>
+  <p class='lead'>
+    {{t 'email.helpdesk_ticket_reply.greeting' username=username}}
+    {{t 'email.helpdesk_ticket_reply.message' agentName=agentName subject=subject}}
+  </p>
+  <div class='note' style='white-space: pre-line;'>{{replyExcerpt}}</div>
+  {{> button-accent href=ticketLink label=(t 'email.helpdesk_ticket_reply.view_button')}}
+  <p class='fineprint'>{{t 'email.helpdesk_ticket_reply.footer'}}</p>
+{{/layout}}

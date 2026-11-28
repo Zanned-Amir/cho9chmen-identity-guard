@@ -1,0 +1,19 @@
+{
+  "messages": {
+    "start_authenticated": "Welcome! You are already authenticated. Use /help to see available commands.",
+    "help": "Available commands:\n/revoke - Revoke your Telegram access\n/help - Show available commands",
+    "unknown_command": "Unknown command. Use /help to see available commands.",
+    "revoked": "Your Telegram access has been revoked."
+  },
+  "auth": {
+    "chat_expired": "Your Telegram link has expired. Please restart the linking process.",
+    "request_email": "Welcome! To link your Telegram account, please provide the email address associated with your account.",
+    "invalid_email": "Invalid email. Please try again.",
+    "user_not_found": "No account found with this email address.",
+    "otp_sent": "An OTP has been sent to your email address. Please enter it.",
+    "invalid_otp": "Invalid OTP. Please try again.",
+    "link_success": "Your Telegram account has been linked successfully! ✅",
+    "link_not_found": "Your Telegram authorization is no longer valid. Please link your account again.",
+    "permission_denied": "You are not allowed to use this Telegram command."
+  }
+}

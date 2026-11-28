@@ -1,0 +1,218 @@
+{
+  "subjects": {
+    "welcome": "Welcome aboard",
+    "verification": "Verify Your Email Address",
+    "verification_otp": "Your Email Verification Code",
+    "password_reset": "Reset Your Password",
+    "password_reset_otp": "Your Password Reset Code",
+    "password_changed": "Your Password Has Been Changed",
+    "new_device_login": "New Sign-In Detected",
+    "change_email": "Confirm Your Email Change",
+    "email_changed": "Your Email Address Has Been Changed",
+    "m2fa_otp": "Your Two-Factor Authentication Code",
+    "user_created": "Your Account Has Been Created",
+    "password_reset_by_admin": "Your Password Has Been Reset",
+    "invite_backoffice": "Invitation to Join the Backoffice",
+    "invite_user": "Invitation to Join Our Platform",
+    "telegram_otp": "Your Telegram Verification Code",
+    "organization_invitation": "You've Been Invited to Join an Organization",
+    "helpdesk_ticket_reply": "New Reply to Your Support Request",
+    "helpdesk_ticket_resolved": "Your Support Request Was Resolved"
+  },
+  "welcome": {
+    "eyebrow": "Your account is ready",
+    "title": "Welcome aboard",
+    "greeting": "Hello {username}!",
+    "message": "Thank you for joining our community. We're excited to help you find the perfect study partner.",
+    "cta": "Get Started",
+    "footer": "If you have any questions, please contact our support team"
+  },
+  "verification": {
+    "eyebrow": "Confirmation required",
+    "title": "Verify Your Email",
+    "greeting": "Hello {username}!",
+    "message": "Please verify your email address by clicking the link below:",
+    "cta": "Verify Email",
+    "expiry": "This link expires",
+    "footer": "If you didn't request this, please ignore this email."
+  },
+  "password_reset": {
+    "eyebrow": "Account security",
+    "title": "Reset Your Password",
+    "greeting": "Hello {username}!",
+    "message": "We received a request to reset your password. Click the link below to create a new password:",
+    "cta": "Reset Password",
+    "expiry": "This link expires",
+    "footer": "If you didn't request this, please ignore this email and your password will remain unchanged."
+  },
+  "password_changed": {
+    "eyebrow": "Account security",
+    "title": "Password Changed",
+    "greeting": "Hello {username}!",
+    "message": "Your password has been successfully changed.",
+    "note": "If you didn't make this change, please reset your password immediately.",
+    "cta": "Manage Account",
+    "footer": "For security, never share your password with anyone."
+  },
+  "new_device_login": {
+    "eyebrow": "Account security",
+    "title": "New Sign-In Detected",
+    "greeting": "Hello {username}!",
+    "message": "We detected a sign-in to your administrator account from a device we don't recognize.",
+    "details": "Device: {device} • IP address: {ip} • On {time}",
+    "warning": "If this was you, no action is needed. If you don't recognize this sign-in, change your password immediately and sign this device out.",
+    "cta": "Manage My Sessions",
+    "footer": "For security, never share your credentials with anyone."
+  },
+  "verification_otp": {
+    "eyebrow": "Confirmation required",
+    "title": "Verify Your Email",
+    "greeting": "Hello",
+    "message": "Please use the code below to verify your email address:",
+    "important": "Important",
+    "warning": "Do not share this code with anyone. We will never ask for this code.",
+    "expiry": "Code expires",
+    "questions": "If you didn't request this verification, please ignore this email."
+  },
+  "password_reset_otp": {
+    "eyebrow": "Account security",
+    "title": "Reset Your Password",
+    "greeting": "Hello",
+    "message": "We received a request to reset your password. Use the code below to create a new password:",
+    "important": "Important",
+    "warning": "Do not share this code with anyone. We will never ask for this code.",
+    "expiry": "Code expires",
+    "questions": "If you didn't request this, please ignore this email and your password will remain unchanged."
+  },
+  "change_email": {
+    "eyebrow": "Email update",
+    "title": "Confirm Your Email Change",
+    "greeting": "Hello",
+    "message": "You have requested to change your email address. Please confirm this action by clicking the link below.",
+    "new_email": "New email address",
+    "confirmation_required": "Click the button below to confirm your new email address:",
+    "confirm_button": "Confirm Email Change",
+    "warning": "Important",
+    "link_expiration": "This confirmation link expires",
+    "no_action_required": "If you didn't request this change, please ignore this email and your email address will remain unchanged."
+  },
+  "email_changed": {
+    "eyebrow": "Email updated",
+    "title": "Email Successfully Changed",
+    "greeting": "Hello",
+    "success_message": "Success! Your email address has been successfully changed.",
+    "confirmation_complete": "Your email change request has been completed and verified.",
+    "details": "Change details",
+    "previous_email": "Previous email",
+    "new_email": "New email address",
+    "date": "Changed on",
+    "security_note": "Security note:",
+    "security_message": "If you did not make this change, please contact our support team immediately.",
+    "view_account": "View Account Settings",
+    "questions_contact": "If you have any questions, please contact our",
+    "support": "support team"
+  },
+  "m2fa_otp": {
+    "eyebrow": "Security verification",
+    "title": "Your Two-Factor Authentication Code",
+    "greeting": "Hello",
+    "message": "You have requested a two-factor authentication code. Use the code below to verify your identity:",
+    "expires_on": "Expires",
+    "do_not_share": "Do not share this code",
+    "warning_message": "This code is for your account security. Never share it with anyone, and we will never ask for this code.",
+    "alternative_method": "If you did not request this code, you can safely ignore this email.",
+    "security_alert": "Security alert",
+    "security_message": "If this login attempt was not made by you, please change your password immediately.",
+    "questions_contact": "If you have any questions, please contact our",
+    "support": "support team"
+  },
+  "telegram_otp": {
+    "eyebrow": "Telegram verification",
+    "title": "Your Telegram Verification Code",
+    "greeting": "Hello",
+    "message": "Use this one-time code to confirm your Telegram verification request.",
+    "expires_on": "Expires",
+    "ignore": "If you did not request this code, you can safely ignore this message."
+  },
+  "user_created": {
+    "eyebrow": "Account created",
+    "title": "Your Account Has Been Created",
+    "greeting": "Hello {username}!",
+    "message": "Your user account has been successfully created. Please find your login credentials below.",
+    "email_label": "Email address",
+    "password_label": "Temporary password",
+    "important": "Important",
+    "security_warning": "This is a temporary password. For your security, we strongly recommend changing your password immediately after your first login.",
+    "first_login_instruction": "You can now log in to your account using the credentials provided above.",
+    "login_button": "Log In to Your Account",
+    "need_help": "If you need any assistance or have any questions, our support team is here to help you."
+  },
+  "password_reset_by_admin": {
+    "eyebrow": "Account security",
+    "title": "Your Password Has Been Reset",
+    "greeting": "Hello {username}!",
+    "message": "An administrator has reset your account password. Here is your temporary password.",
+    "email_label": "Email address",
+    "password_label": "Temporary password",
+    "important": "Important",
+    "security_warning": "This is a temporary password. For your security, we strongly recommend changing it immediately after your next login.",
+    "not_you_warning": "If you didn't expect this, contact an administrator immediately.",
+    "login_button": "Log In to Your Account",
+    "footer": "For security, never share your password with anyone."
+  },
+  "invite_backoffice": {
+    "eyebrow": "Team invitation",
+    "title": "Invitation to Join the Backoffice",
+    "greeting": "Hello {username}!",
+    "message": "You have been invited to join the backoffice. Use the link below to accept the invitation and set up your account.",
+    "invitation_link": "Accept Invitation",
+    "expiry": "This invitation link expires",
+    "footer": "If you didn't request this invitation, please ignore this email."
+  },
+  "invite_user": {
+    "eyebrow": "You're invited",
+    "title": "Invitation to Join Our Platform",
+    "greeting": "Hello {username}!",
+    "message": "You have been invited to join our platform. Use the link below to accept the invitation and set up your account.",
+    "invitation_link": "Accept Invitation",
+    "expiry": "This invitation link expires",
+    "footer": "If you didn't request this invitation, please ignore this email."
+  },
+  "organization_invitation": {
+    "eyebrow": "You're invited",
+    "title": "Join {organizationName}",
+    "greeting": "Hello {username}!",
+    "message": "{inviterName} has invited you to join {organizationName}. Accept the invitation to start collaborating. If you don't have an account yet, create one with this email address first.",
+    "invitation_link": "Accept Invitation",
+    "expiry": "This invitation expires",
+    "footer": "If you weren't expecting this invitation, you can safely ignore this email."
+  },
+  "helpdesk_ticket_reply": {
+    "title": "New reply on {ticketNumber}",
+    "greeting": "Hello {username},",
+    "message": "{agentName} replied to your request \"{subject}\":",
+    "view_button": "View and reply",
+    "footer": "Reply from your support page; replies to this email are not read."
+  },
+  "helpdesk_ticket_resolved": {
+    "title": "{ticketNumber} is resolved",
+    "greeting": "Hello {username},",
+    "message": "We marked your request \"{subject}\" as resolved.",
+    "view_button": "View the ticket",
+    "footer": "Not fixed? Reply on the ticket within {days} days and it reopens."
+  },
+  "footer": {
+    "regards": "Best regards,",
+    "team": "The {appName} Team"
+  },
+  "common": {
+    "unsubscribe": "Unsubscribe from emails",
+    "copyright": "{appName}. All rights reserved.",
+    "footer_tagline": "Sent by {appName}.",
+    "footer_unsubscribe": "Unsubscribe",
+    "footer_preferences": "Email preferences",
+    "otp_label": "Your verification code"
+  },
+  "footer_text": "This is an automated message, please do not reply to this email.",
+  "all_rights_reserved": "All rights reserved."
+}

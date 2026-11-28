@@ -1,0 +1,24 @@
+{{#> layout title=(t 'email.m2fa_otp.title') minimal=true}}
+  <div class='iconBadge'><img src='cid:icon-security' alt='' /></div>
+  <span class='eyebrow'>{{t 'email.m2fa_otp.eyebrow'}}</span>
+  <h1 class='heading'>{{t 'email.m2fa_otp.title'}}</h1>
+  <p class='lead'>
+    {{t 'email.m2fa_otp.greeting'}},
+    {{firstName}}.
+    {{t 'email.m2fa_otp.message'}}
+  </p>
+  {{> codeblock label=(t 'email.common.otp_label') code=otp}}
+  <p class='fineprint'>{{t 'email.m2fa_otp.expires_on'}}
+    {{expiresIn expiryTime}}</p>
+  <div class='note'>
+    <strong>{{t 'email.m2fa_otp.do_not_share'}}:</strong>
+    {{t 'email.m2fa_otp.warning_message'}}
+  </div>
+  <p class='fineprint'>{{t 'email.m2fa_otp.alternative_method'}}</p>
+  <div class='note'>
+    <strong>{{t 'email.m2fa_otp.security_alert'}}:</strong>
+    {{t 'email.m2fa_otp.security_message'}}
+  </div>
+  <p class='fineprint'>{{t 'email.m2fa_otp.questions_contact'}}
+    {{t 'email.m2fa_otp.support'}}</p>
+{{/layout}}

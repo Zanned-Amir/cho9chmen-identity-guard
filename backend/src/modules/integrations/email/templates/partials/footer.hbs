@@ -1,0 +1,46 @@
+<div class='footer'>
+  <p class='brand'>{{appName}}</p>
+  <p class='tagline'>{{t 'email.common.footer_tagline' appName=appName}}</p>
+  {{#unless minimal}}
+    <div class='social'>
+      {{#if socialLinks.facebook}}<a href='{{socialLinks.facebook}}'><img
+            src='cid:social-facebook'
+            width='32'
+            height='32'
+            alt='Facebook'
+          /></a>{{/if}}
+      {{#if socialLinks.instagram}}<a href='{{socialLinks.instagram}}'><img
+            src='cid:social-instagram'
+            width='32'
+            height='32'
+            alt='Instagram'
+          /></a>{{/if}}
+      {{#if socialLinks.tiktok}}<a href='{{socialLinks.tiktok}}'><img
+            src='cid:social-tiktok'
+            width='32'
+            height='32'
+            alt='TikTok'
+          /></a>{{/if}}
+      {{#if socialLinks.whatsapp}}<a href='{{socialLinks.whatsapp}}'><img
+            src='cid:social-whatsapp'
+            width='32'
+            height='32'
+            alt='WhatsApp'
+          /></a>{{/if}}
+    </div>
+  {{/unless}}
+  <div class='divider'></div>
+  {{#if contactLine}}
+    <p class='contact'>
+      {{contactLine}}{{#if addressLine}}<br />{{addressLine}}{{/if}}
+    </p>
+  {{/if}}
+  <p class='bottom'>
+    ©{{currentYear}}
+    {{appName}}
+    ·
+    <a href='{{unsubscribeLink}}'>{{t 'email.common.footer_unsubscribe'}}</a>
+    ·
+    <a href='{{preferencesLink}}'>{{t 'email.common.footer_preferences'}}</a>
+  </p>
+</div>

@@ -1,0 +1,28 @@
+{{#> layout title=(t 'email.change_email.title')}}
+  <div class='iconBadge'><img src='cid:icon-mail' alt='' /></div>
+  <span class='eyebrow'>{{t 'email.change_email.eyebrow'}}</span>
+  <h1 class='heading'>{{t 'email.change_email.title'}}</h1>
+  <p class='lead'>
+    {{t 'email.change_email.greeting'}},
+    {{firstName}}.
+    {{t 'email.change_email.message'}}
+  </p>
+  <table class='subCard' role='presentation'>
+    <tr>
+      <td class='label'>{{t 'email.change_email.new_email'}}</td>
+      <td class='value'>{{newEmail}}</td>
+    </tr>
+  </table>
+  <p class='lead' style='text-align: left;'>{{t
+      'email.change_email.confirmation_required'
+    }}</p>
+  {{> button href=confirmationLink label=(t 'email.change_email.confirm_button')}}
+  {{#if expiryTime}}
+    <div class='note'>
+      <strong>{{t 'email.change_email.warning'}}:</strong>
+      {{t 'email.change_email.link_expiration'}}
+      {{expiresIn expiryTime}}
+    </div>
+  {{/if}}
+  <p class='fineprint'>{{t 'email.change_email.no_action_required'}}</p>
+{{/layout}}
