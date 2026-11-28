@@ -77,6 +77,16 @@ export class GuardNotifierService {
     });
   }
 
+  /** To our team: a company asked for an account through the public form. */
+  notifyCompanyRequest(companyName: string) {
+    return this.send({
+      channel: NOTIFICATION_CHANNELS.IN_APP,
+      type: NOTIFICATION_TEMPLATES_TYPES.GUARD_COMPANY_REQUEST,
+      scopes: [NOTIFICATION_SCOPES.BACKOFFICE],
+      data: { company_name: companyName },
+    });
+  }
+
   /** A notification failing must never break protection or a save. */
   private async send(input: NotifyInput) {
     try {

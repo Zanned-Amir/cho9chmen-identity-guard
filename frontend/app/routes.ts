@@ -10,6 +10,7 @@ export default [
   layout("./layouts/RootLayout.tsx", [
     index("./pages/landing/LandingPage.tsx"),
     route("install", "./pages/landing/InstallPage.tsx"),
+    route("entreprises/demande", "./pages/landing/CompanyRequestPage.tsx"),
 
     // Platform backoffice (our team): brand registry, guard policy, counters.
     layout("./layouts/BackofficeLayout.tsx", [
@@ -35,6 +36,7 @@ export default [
         route("shield/policy", "./pages/backoffice/shield/PolicyPage.tsx"),
         route("shield/feedback", "./pages/backoffice/shield/FeedbackPage.tsx"),
         route("shield/companies", "./pages/backoffice/shield/CompaniesPage.tsx"),
+        route("shield/company-requests", "./pages/backoffice/shield/CompanyRequestsPage.tsx"),
         route("notifications", "./pages/backoffice/NotificationsPage.tsx"),
 
         // Team & roles.

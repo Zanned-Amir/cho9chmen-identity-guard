@@ -13,8 +13,7 @@ export interface NotificationEventPayload {
   created_at: string;
 }
 export const NOTIFICATION_SCOPES = ROLE_SCOPES; // Reuse role scopes as notification scopes for simplicity
-export type NotificationScope =
-  (typeof NOTIFICATION_SCOPES)[keyof typeof NOTIFICATION_SCOPES];
+export type NotificationScope = (typeof NOTIFICATION_SCOPES)[keyof typeof NOTIFICATION_SCOPES];
 
 export const NOTIFICATION_TEMPLATES_TYPES = {
   // Auth
@@ -47,6 +46,7 @@ export const NOTIFICATION_TEMPLATES_TYPES = {
   GUARD_COMPANY_IMITATION: 'guard.company_imitation',
   GUARD_DOMAINS_TO_REVIEW: 'guard.domains_to_review',
   GUARD_FAKE_REPORTED: 'guard.fake_reported',
+  GUARD_COMPANY_REQUEST: 'guard.company_request',
 
   // Add your own domain events here, then a NotificationPayloadMap entry
   // below and (optionally) a NOTIFICATION_TYPE_SCOPES routing entry.
@@ -90,6 +90,11 @@ export type NotificationPayloadMap = {
   [NOTIFICATION_TEMPLATES_TYPES.GUARD_FAKE_REPORTED]: {
     domain: string;
     reports: number;
+  };
+
+  /** To our team: a company asked for an account (public form). */
+  [NOTIFICATION_TEMPLATES_TYPES.GUARD_COMPANY_REQUEST]: {
+    company_name: string;
   };
 
   [NOTIFICATION_TEMPLATES_TYPES.AUTH_LOGIN_DETECTED]: {
@@ -200,7 +205,6 @@ export type NotificationPayloadMap = {
     priority: string;
     kind: 'first_response' | 'resolution';
   };
-
 };
 
 export type NotificationTemplateType = keyof NotificationPayloadMap;
@@ -213,12 +217,11 @@ export interface BaseNotifyInput {
   target_type?: NotificationTargetType;
 }
 
-export type NotifyInput<
-  T extends NotificationTemplateType = NotificationTemplateType,
-> = BaseNotifyInput & {
-  type: T;
-  data: NotificationPayloadMap[T];
-};
+export type NotifyInput<T extends NotificationTemplateType = NotificationTemplateType> =
+  BaseNotifyInput & {
+    type: T;
+    data: NotificationPayloadMap[T];
+  };
 
 /**
  * Which slice of the backoffice each notification is actually for.

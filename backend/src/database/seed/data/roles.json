@@ -276,9 +276,6 @@
       "organization:read",
       "invitation:read",
       "invitation:update",
-      "organization_request:create",
-      "organization_request:read",
-      "organization_request:delete",
       "billing:read",
       "billing:update",
       "ticket:create",
@@ -286,8 +283,7 @@
       "ticket:update",
       "scan:create",
       "scan:read",
-      "scan:update",
-      "organization:create"
+      "scan:update"
     ]
   }
 ]

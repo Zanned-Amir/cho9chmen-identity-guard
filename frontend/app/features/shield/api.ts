@@ -267,3 +267,62 @@ export const shieldOrgApi = {
       }),
     ),
 };
+
+// ---------------------------------------------------------------- company requests
+
+export type CompanyRequestStatus = "pending" | "created" | "rejected";
+
+export interface CompanyRequest {
+  id: number;
+  created_at: string;
+  company_name: string;
+  contact_name: string;
+  contact_email: string;
+  contact_phone: string | null;
+  employees: number | null;
+  login_domain: string | null;
+  message: string | null;
+  status: CompanyRequestStatus;
+  organization_id: number | null;
+  review_note: string | null;
+}
+
+export interface CompanyRequestInput {
+  company_name: string;
+  contact_name: string;
+  contact_email: string;
+  contact_phone?: string;
+  employees?: number;
+  login_domain?: string;
+  message?: string;
+  website?: string;
+}
+
+export interface CompanyRequestListParams {
+  page?: number;
+  limit?: number;
+  search?: string;
+  status?: CompanyRequestStatus | "";
+}
+
+/** Public form: no account needed. */
+export const sendCompanyRequest = (input: CompanyRequestInput) =>
+  unwrap<{ received: boolean }>(api.post("/security/shield/company-requests", input));
+
+export const companyRequestsAdminApi = {
+  list: ({ page = 1, limit = 25, search, status }: CompanyRequestListParams = {}) =>
+    unwrap<Page<CompanyRequest>>(
+      api.get("/security/shield/admin/company-requests", {
+        params: { page, limit, ...(search ? { search } : {}), ...(status ? { "filter.status": `$eq:${status}` } : {}) },
+      }),
+    ),
+  approve: (id: number, company_name?: string) =>
+    unwrap<{ organization_id: number; new_account: boolean }>(
+      api.post(`/security/shield/admin/company-requests/${id}/approve`, company_name ? { company_name } : {}),
+    ),
+  /** Backoffice only: companies are never created from the company console. */
+  createCompany: (input: Omit<CompanyRequestInput, "employees" | "message" | "website">) =>
+    unwrap<{ organization_id: number; new_account: boolean }>(api.post("/security/shield/admin/companies", input)),
+  reject: (id: number, review_note: string) =>
+    unwrap<CompanyRequest>(api.post(`/security/shield/admin/company-requests/${id}/reject`, { review_note })),
+};

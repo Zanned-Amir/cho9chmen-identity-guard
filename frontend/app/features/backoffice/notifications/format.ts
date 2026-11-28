@@ -172,6 +172,8 @@ export function formatNotification(notification: Notification): NotificationText
         detail: domains.join(", ") || undefined,
       };
     }
+    case "guard.company_request":
+      return { title: "Nouvelle demande d'entreprise", detail: str("company_name") || undefined };
     case "guard.fake_reported":
       return {
         title: "Page signalée comme fausse",
@@ -263,6 +265,8 @@ export function resolveNotificationLink(
       return "/backoffice/shield/companies";
     case "guard.fake_reported":
       return "/backoffice/shield/feedback";
+    case "guard.company_request":
+      return "/backoffice/shield/company-requests";
 
     case "backoffice.new_activity":
       return "/backoffice/team/activity-report";
@@ -299,6 +303,7 @@ export function formatNotificationStatus(notification: Notification): Notificati
       return "urgent";
     case "guard.domains_to_review":
     case "guard.fake_reported":
+    case "guard.company_request":
       return "warning";
     case "inventory.low_stock":
     case "order.cancelled":

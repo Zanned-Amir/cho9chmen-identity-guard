@@ -147,7 +147,7 @@ export const PRICING = {
         "Compteurs anonymes, jamais de suivi nominatif",
       ],
       cta: "Essai gratuit 30 jours",
-      href: "/org/auth/login",
+      href: "/entreprises/demande",
     },
     {
       key: "partner",
@@ -156,7 +156,7 @@ export const PRICING = {
       period: "",
       features: ["Domaines officiels vérifiés", "Copies bloquées chez tous les utilisateurs", "Badge « Protégé par Cho9chmen »", "Rapport d'imitation anonyme"],
       cta: "Nous contacter",
-      href: "mailto:contact@cho9chmen.tech",
+      href: "/entreprises/demande",
     },
   ],
   /** Volume brackets: the whole company pays the price of its bracket. */

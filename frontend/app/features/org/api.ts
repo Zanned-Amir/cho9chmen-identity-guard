@@ -43,8 +43,6 @@ const orgHeader = (orgId: number) => ({ headers: { "x-organization-id": orgId } 
 export const orgApi = {
   listMyOrganizations: () =>
     unwrap<Page<OrganizationMembership>>(api.get("/organizations/me", { params: { limit: 50 } })),
-  createOrganization: (payload: { name: string; slug: string }) =>
-    unwrap<Organization>(api.post("/organizations", payload)),
   listMembers: (orgId: number) =>
     unwrap<Page<OrganizationMember>>(api.get("/organizations/current/members", { params: { limit: 100 }, ...orgHeader(orgId) })),
   inviteMember: (orgId: number, email: string) =>

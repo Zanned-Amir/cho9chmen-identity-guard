@@ -1,6 +1,9 @@
 import { BullModule } from '@nestjs/bullmq';
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { AuthModule } from 'src/modules/identity/auth/auth.module';
+import { OrganizationModule } from 'src/modules/identity/organization/organization.module';
+import { UsersModule } from 'src/modules/identity/users/users.module';
 import { PushModule } from 'src/modules/integrations/push/push.module';
 import { OrganizationMember } from '../identity/organization/entities/organization-member.entity';
 import { EMAIL_QUEUE } from '../integrations/email/types/email.types';
@@ -8,6 +11,7 @@ import { NotificationModule } from '../platform/notification/notification.module
 import { AiAnalyzerService } from './analysis/ai-analyzer.service';
 import { HeuristicsService } from './analysis/heuristics.service';
 import { ConfirmedFakeDomain } from './shield/entities/confirmed-fake-domain.entity';
+import { GuardCompanyRequest } from './shield/entities/guard-company-request.entity';
 import { GuardDailyStat } from './shield/entities/guard-daily-stat.entity';
 import { GuardFeedback } from './shield/entities/guard-feedback.entity';
 import { GuardPolicy } from './shield/entities/guard-policy.entity';
@@ -15,6 +19,7 @@ import { GuardPushDevice } from './shield/entities/guard-push-device.entity';
 import { OrganizationGuardSettings } from './shield/entities/organization-guard-settings.entity';
 import { ProtectedBrand } from './shield/entities/protected-brand.entity';
 import { GuardAlertService } from './shield/guard-alert.service';
+import { GuardCompanyRequestService } from './shield/guard-company-request.service';
 import { GuardConfigService } from './shield/guard-config.service';
 import { GuardFeedbackService } from './shield/guard-feedback.service';
 import { GuardKeyVaultService } from './shield/guard-key-vault.service';
@@ -46,12 +51,16 @@ import { ShieldService } from './shield/shield.service';
       GuardDailyStat,
       GuardFeedback,
       GuardPushDevice,
+      GuardCompanyRequest,
       ConfirmedFakeDomain,
       OrganizationMember,
     ]),
     NotificationModule,
     BullModule.registerQueue({ name: EMAIL_QUEUE }),
     PushModule,
+    UsersModule,
+    OrganizationModule,
+    AuthModule,
   ],
   controllers: [ShieldController, AdminShieldController, OrganizationShieldController],
   providers: [
@@ -61,6 +70,7 @@ import { ShieldService } from './shield/shield.service';
     GuardStatsService,
     GuardKeyVaultService,
     GuardFeedbackService,
+    GuardCompanyRequestService,
     GuardPushService,
     GuardAlertService,
     GuardNotifierService,

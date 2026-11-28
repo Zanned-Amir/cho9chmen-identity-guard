@@ -24,6 +24,12 @@ import {
 import type { Organization } from 'src/modules/identity/organization/entities/organization.entity';
 import { AnalyzePageDto } from './dto/analyze-page.dto';
 import { CheckPageDto } from './dto/check-page.dto';
+import {
+  ApproveGuardCompanyRequestDto,
+  CreateGuardCompanyDto,
+  CreateGuardCompanyRequestDto,
+  RejectGuardCompanyRequestDto,
+} from './dto/guard-company-request.dto';
 import { ConfirmGuardFeedbackDto, CreateGuardFeedbackDto } from './dto/guard-feedback.dto';
 import { RegisterGuardPushDeviceDto, UnregisterGuardPushDeviceDto } from './dto/guard-push.dto';
 import {
@@ -38,6 +44,7 @@ import {
   UpdateProtectedBrandDto,
 } from './dto/shield-admin.dto';
 import { GuardAlertService } from './guard-alert.service';
+import { GuardCompanyRequestService } from './guard-company-request.service';
 import { GuardConfigService } from './guard-config.service';
 import { GuardFeedbackService } from './guard-feedback.service';
 import { GuardPushService } from './guard-push.service';
@@ -59,8 +66,17 @@ export class ShieldController {
     private readonly config: GuardConfigService,
     private readonly feedback: GuardFeedbackService,
     private readonly stats: GuardStatsService,
-    private readonly pushNotices: GuardPushService
+    private readonly pushNotices: GuardPushService,
+    private readonly companyRequests: GuardCompanyRequestService
   ) {}
+
+  /** Public form: a company asks for an account; our team creates it from the backoffice. */
+  @Public()
+  @HttpCode(200)
+  @Post('company-requests')
+  createGuardCompanyRequest(@Body() dto: CreateGuardCompanyRequestDto, @IpAddress() ip: string) {
+    return this.companyRequests.createGuardCompanyRequest(dto, ip);
+  }
 
   /** Mobile app of an enrolled employee: receives company notices. Token + company + language only. */
   @Public()
@@ -145,8 +161,44 @@ export class AdminShieldController {
   constructor(
     private readonly config: GuardConfigService,
     private readonly stats: GuardStatsService,
-    private readonly feedback: GuardFeedbackService
+    private readonly feedback: GuardFeedbackService,
+    private readonly companyRequests: GuardCompanyRequestService
   ) {}
+
+  @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.read] }])
+  @Get('company-requests')
+  listGuardCompanyRequests(@Paginate() query: PaginateQuery) {
+    return this.companyRequests.listGuardCompanyRequests(query);
+  }
+
+  /** Companies are created only here (never from the company console): contact becomes owner. */
+  @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.update] }])
+  @Post('companies')
+  createGuardCompanyFromBackoffice(@Body() dto: CreateGuardCompanyDto, @IpAddress() ip: string) {
+    return this.companyRequests.createGuardCompanyFromBackoffice(dto, ip);
+  }
+
+  /** Creates the company (contact as owner) and emails a set-password link to a new contact. */
+  @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.update] }])
+  @HttpCode(200)
+  @Post('company-requests/:id/approve')
+  approveGuardCompanyRequest(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: ApproveGuardCompanyRequestDto,
+    @IpAddress() ip: string
+  ) {
+    return this.companyRequests.approveGuardCompanyRequest(id, dto, ip);
+  }
+
+  @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.update] }])
+  @HttpCode(200)
+  @Post('company-requests/:id/reject')
+  rejectGuardCompanyRequest(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: RejectGuardCompanyRequestDto
+  ) {
+    return this.companyRequests.rejectGuardCompanyRequest(id, dto.review_note);
+  }
 
   @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.read] }])
   @Get('feedback')

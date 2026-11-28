@@ -9,6 +9,10 @@ import {
   type ProtectedBrandPayload,
   shieldAdminApi,
   shieldOrgApi,
+  companyRequestsAdminApi,
+  sendCompanyRequest,
+  type CompanyRequestInput,
+  type CompanyRequestListParams,
 } from "./api";
 
 const BRANDS = ["shield", "brands"] as const;
@@ -237,5 +241,45 @@ export function useReviewGuardFeedback() {
   return useMutation({
     mutationFn: (id: number) => shieldAdminApi.reviewFeedback(id),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: FEEDBACK }),
+  });
+}
+
+const COMPANY_REQUESTS = ["shield", "company-requests"] as const;
+
+export function useCompanyRequests(params: CompanyRequestListParams) {
+  return useQuery({
+    queryKey: [...COMPANY_REQUESTS, params],
+    queryFn: () => companyRequestsAdminApi.list(params),
+    placeholderData: (previous) => previous,
+  });
+}
+
+export function useApproveCompanyRequest() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, company_name }: { id: number; company_name?: string }) =>
+      companyRequestsAdminApi.approve(id, company_name),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["shield"] }),
+  });
+}
+
+export function useRejectCompanyRequest() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, review_note }: { id: number; review_note: string }) => companyRequestsAdminApi.reject(id, review_note),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: COMPANY_REQUESTS }),
+  });
+}
+
+export function useSendCompanyRequest() {
+  return useMutation({ mutationFn: (input: CompanyRequestInput) => sendCompanyRequest(input) });
+}
+
+export function useCreateCompanyFromBackoffice() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: Omit<CompanyRequestInput, "employees" | "message" | "website">) =>
+      companyRequestsAdminApi.createCompany(input),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["shield"] }),
   });
 }

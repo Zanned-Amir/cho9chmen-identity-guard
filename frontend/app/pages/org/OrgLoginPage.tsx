@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { useNavigate } from "react-router";
+import { useNavigate, Link } from "react-router";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { TurnstileWidget } from "@/components/common/TurnstileWidget";
@@ -87,6 +87,12 @@ export default function OrgLoginPage() {
         Se connecter
       </Button>
 
+      <p className="text-center text-body-sm text-foreground-secondary">
+        Pas encore de compte entreprise ?{" "}
+        <Link to="/entreprises/demande" className="text-accent-text underline-offset-4 hover:underline">
+          Demander un accès
+        </Link>
+      </p>
     </form>
   );
 }

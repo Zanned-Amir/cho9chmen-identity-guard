@@ -99,6 +99,7 @@ flowchart TD
 | `POST /api/security/shield/override` | User taps « Continuer quand même » on a block screen | `{ verdict_action: "block" }` + enrollment header; adds 1 to the company's daily `overrides` counter (no domain, no user) | – |
 | `POST /api/security/shield/feedback` | User taps « C'est une erreur » (block screen, warning banner) or « Signaler cette page comme fausse » (popup) | `domain` (bare hostname, never a URL), `choice` (`legitimate` \| `should_block`), `verdict_action` | – |
 | `POST /api/security/shield/push-device` (and `/push-device/remove`) | Mobile app joins (or leaves) a company, or the user turns company notices on/off | `{ code, token, language }` (an Expo push token, nothing about the person) | – |
+| `POST /api/security/shield/company-requests` | A company asks for an account (form at `/entreprises/demande`, linked from the `/org` login, the org picker and the pricing) | company name, contact name / email / phone, size, login domain to protect, message | – |
 
 Header `x-guard-enrollment: <code>` applies a company's policy. Header `x-guard-eval-mode: rules|ai|full` is for `eval/` only and is ignored unless `GUARD_EVAL_MODE_ENABLED=true`.
 
@@ -129,6 +130,7 @@ Rate limits: 300 checks/min per IP; 30 AI analyses/min per IP; feedback is rate-
 | Cache verdicts in memory per domain | Store visited URLs or any browsing history |
 | Daily **counts** per company (checks, warnings, blocks, imitated brands); « got this wrong » counters per domain, sent only when the user taps the button | Per-user logs, URL lists or incident queues in the consoles |
 | A company's **push tokens** (token + company + language) for notices about its own settings; a count in the console | Push notices about scams going around, or anything about pages a user visited |
+| A requesting company's **contact details** (name, work email, phone), kept to create its account and reply | Use them for anything else, or keep them in any per-user log |
 | Keep the Anthropic key on the backend | Put any API key in the extension, web app or mobile app |
 
 ---
@@ -200,6 +202,7 @@ React 19 · React Router 8 · Tailwind 4 · React Query · CASL. Same convention
 | `/backoffice/shield/brands` | Our team | **Brand registry**: names, keywords, official domains, verified/demo flags |
 | `/backoffice/shield/policy` | Our team | **Guard policy**: thresholds, AI on/off, model, "continue anyway" |
 | `/backoffice/shield/feedback` | Our team | **Error reports**: per-domain counters of « site légitime » / « page fausse », filter, mark as reviewed, jump to the brand registry. **« Confirmer : page fausse »** puts the domain in the verified blocklist (tab « Pages confirmées fausses », with « Débloquer ») |
+| `/backoffice/shield/company-requests` | Our team | **Companies are created only here.** Requests from the public form (« Créer l'entreprise » / « Refuser ») or « Créer une entreprise » directly. The contact becomes owner; a new contact gets a set-password email. Company users can't create companies (no `organization:create` for the `user` role) |
 | `/backoffice/team/…`, `/backoffice/developer` | Our team | Team, roles, sessions, API keys (from the starter) |
 | `/org/auth/login`, `/org/select` | Company IT admin | Sign in, pick the company |
 | `/org/overview` | Company IT admin | Setup checklist, **fake domains imitating the company** (in memory since the last API start: address + count only), protection counts |
