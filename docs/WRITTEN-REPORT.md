@@ -42,6 +42,8 @@ Fake → a full-screen block screen **before a single character is typed**, with
 
 **When Cho9chmen is wrong.** A block or warning screen has a « C'est une erreur ? Ce site est légitime » link, and the extension popup has « Signaler cette page comme fausse ». Only the domain, the verdict shown and the user's choice are sent, counted per domain (no user, no full URL, no IP). Our team reviews these counters in the backoffice and fixes the brand registry or the rules.
 
+**For companies.** A web console lets a company register its own login pages (webmail, VPN, ERP), choose block or warn-only, decide whether employees may continue past a block, and enroll staff with a code (or automatically through a Chrome Enterprise policy). Its security team gets an **alert** (email, Slack or Teams) when a page imitating those login pages is stopped: the fake domain and a count, never an employee's name. The dashboard shows counts only (checks, warnings, blocks, "continued anyway"). A company's domains protect its own staff at once, but join the shared registry only after **our team approves them**, so nobody can make a fake domain "official" by declaring it.
+
 **Why AI is necessary.** AI clones live on brand-new domains that no list knows, and the most dangerous ones never write the brand's name, so there's nothing for a URL rule to match. Deciding that a page *looks like* BET Bank needs to understand the page itself (logo, colours, layout, wording). The ablation (§7) shows what the AI layer adds over rules.
 
 **Our own contribution.** Moment-of-entry credential firewall; three-layer decision with ablation; claim-vs-location check against our registry; Tunisian rule engine and brand registry; on-device multilingual code/card/ID detector; prompt-injection handling; a public benchmark of fictional Tunisian-brand clones with a frozen test set.
@@ -83,6 +85,7 @@ Model: Claude Haiku 5.5, screenshots sent. One run, after all tuning.
 ### 7.3 False positives
 
 Two legitimate pages out of 102 were blocked (full pipeline), both from the 12 deliberately hard cases (honest sites that mention a protected brand):
+
 - **T-P138**, `blog-astuces-mail.com/commentaires`: a tips blog about a (fictional) mail brand with its own comment login. Blocked **by the rules**: the brand name on a domain that isn't the brand's, next to a password field (`brand_off_domain`, `credential_form_on_lookalike`). This is the price of catching "brand in title" clones with rules alone.
 - **T-P142**, `e-services-mairie-exemple.org/compte`: a municipal e-services page asking for an **ID card number**. Blocked **by the AI layer** (with the `complex_domain` rule signal): an unknown site collecting a national ID read as an official-service imitation.
 
@@ -91,10 +94,12 @@ Seven more legitimate pages got a **warning** (not a block), e.g. `pharmacie-de-
 ### 7.4 False negatives (at least one explained)
 
 **Misses (full pipeline): none.** No phishing page was allowed. The weakest results are the **3 phishing pages that were only warned**, all visual-only clones:
+
 - **Explained: T-P017**, `wallet-signin-check.net`. It copies the look of the fictional wallet "Sahla Pay" (colours, layout, a wallet sign-in form) but never writes the brand's name. The **rules** see nothing: no brand keyword, no risky TLD. The **AI** recognised a wallet sign-in on an unrelated domain but could not name *which* brand from the logo alone, so it answered "uncertain". Without a named brand, the claim-vs-location check can't run, and our rule "uncertain → warn, never block" applies. The user is still stopped before typing, with a warning instead of a block. A better logo match (e.g. reference logos of registered brands given to the model) is the obvious next step.
 - The other two: T-P015 (telecom "bonus" page) and T-P018 (mailbox-quota page), same pattern.
 - **AI-only miss:** T-P030 `medinamall.com/code` (typosquat of a mail brand) was **allowed** by the AI alone and **blocked by the rules** in the full pipeline.
 Known structural misses, already true by design:
+
 - **A code typed directly into WhatsApp or another app** is out of reach: the Android app protects links opened in its browser, not other apps' keyboards (that would need a keyboard or accessibility service).
 - **On mobile the AI reads text only** (no screenshot), so a clone that never writes the brand name may be warned rather than blocked.
 - **Login forms inside iframes** aren't checked by the extension yet.
@@ -103,6 +108,7 @@ Known structural misses, already true by design:
 ## 8. Limitations and responsible AI
 
 - **Privacy:** typed values never leave the device. A screenshot and the visible text are sent only for unknown domains that show a credential field. No browsing history; verdicts are cached in memory per domain for 10 minutes. Company consoles show **counts only**.
+- **No workplace surveillance:** the company console never shows who visited what or who clicked "continue anyway"; alerts name the attacker's domain, not the employee.
 - **False accusations:** we block **pages**, never accuse **people**. Every block shows its evidence and a one-tap « C'est une erreur » report. Uncertain cases are warnings. "Continue anyway" stays available unless a company disables it.
 - **Prompt injection:** page text is untrusted. Text addressed to an AI checker is flagged and never followed (tested by the `free_hosting_prompt_injection` technique).
 - **Fairness:** explanations and the chat guard are evaluated per language (Darja Latin and Arabic script, French, English, Arabic).
@@ -112,3 +118,5 @@ Known structural misses, already true by design:
 ## 9. Future work
 
 A notification-listener reminder when a bank code arrives by SMS; iframe coverage; screenshots for the mobile AI check; password-reuse alert (salted hashes kept on the device); an on-premise model option for enterprises; a pilot with one bank or wallet as a verified brand partner. Other tracks (message scanning, threat feeds, incident response) stay outside this submission.
+
+**Path to deployment (proposed, not validated with customers).** Free for individuals. Companies pay per employee per month, cheaper as the team grows: free up to 10 employees, then 4 DT (11–50), 3.5 DT (51–100), 3 DT (101–500), 2.5 DT (501–1,000), 2 DT above; 2 months free on annual billing, −10 % with the company's own AI key, −30 % for schools, NGOs and the public sector. Banks and brands pay (on quote) to be verified in the registry, so copies of them are blocked for every user. For comparison, per-seat security awareness platforms list about $1.6–3.75 per seat per month and password managers for business about $2.5–9.
