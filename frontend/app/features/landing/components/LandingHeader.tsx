@@ -10,7 +10,7 @@ export function LandingHeader() {
   const links = LANDING_NAV.map((item) => (
     <a
       key={item.id}
-      href={`#${item.id}`}
+      href={`/#${item.id}`}
       onClick={() => setIsOpen(false)}
       className="text-label text-foreground transition-colors hover:text-accent-text"
     >
@@ -31,7 +31,7 @@ export function LandingHeader() {
           <Link to="/org/auth/login" className="text-label text-primary hover:text-accent-text">
             Console entreprise
           </Link>
-          <a href="#download" className="text-button rounded-full bg-accent px-5 py-3 text-white transition-colors hover:bg-accent-hover">
+          <a href="/install" className="text-button rounded-full bg-accent px-5 py-3 text-white transition-colors hover:bg-accent-hover">
             Installer
           </a>
         </div>
@@ -54,7 +54,7 @@ export function LandingHeader() {
           <Link to="/org/auth/login" className="text-label text-primary">
             Console entreprise
           </Link>
-          <a href="#download" onClick={() => setIsOpen(false)} className="text-button rounded-full bg-accent px-5 py-3 text-center text-white">
+          <a href="/install" onClick={() => setIsOpen(false)} className="text-button rounded-full bg-accent px-5 py-3 text-center text-white">
             Installer
           </a>
         </div>

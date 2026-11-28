@@ -131,7 +131,7 @@ export const PRICING = {
       period: "",
       features: ["Pare-feu d'identifiants", "Garde-codes, cartes et CIN", "Explications en tounsi, français, anglais, arabe", "Aucune collecte de données"],
       cta: "Installer",
-      href: "#download",
+      href: "/install",
     },
     {
       key: "business",
@@ -210,8 +210,8 @@ export const FAQ = [
 
 export const DOWNLOAD = {
   title: "Protégez vos identifiants dès aujourd'hui",
-  subtitle: "Extension Chrome et application Android bientôt disponibles.",
-  chrome: "Chrome Web Store",
+  subtitle: "Extension Chrome pour ordinateur, à installer en une minute.",
+  chrome: "Extension Chrome",
   android: "Android",
   soon: "Bientôt",
 };

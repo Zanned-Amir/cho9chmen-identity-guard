@@ -106,7 +106,7 @@ export function LandingAudiences() {
             <h2 className="mt-3 text-h3 text-primary lg:text-h2">{people.title}</h2>
             <p className="mt-4 text-body-lg text-foreground-secondary">{people.body}</p>
             <Points points={people.points} />
-            <a href="#download" className="text-button mt-10 inline-flex rounded-full bg-accent px-7 py-4 text-white hover:bg-accent-hover">
+            <a href="/install" className="text-button mt-10 inline-flex rounded-full bg-accent px-7 py-4 text-white hover:bg-accent-hover">
               {people.cta}
             </a>
           </div>

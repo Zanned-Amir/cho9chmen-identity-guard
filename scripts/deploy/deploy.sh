@@ -38,6 +38,22 @@ BRANCH="$(git rev-parse --abbrev-ref HEAD)"
 step "Building backend"
 ( cd backend && npm ci && npm run build ) || die "backend build"
 
+# The Chrome extension is offered on the site (/install): built against the live API, zipped into the
+# web app's public folder so it ships with the frontend build below.
+step "Building the Chrome extension download"
+( cd extension && npm ci && GUARD_API_URL=https://api.cho9chmen.tech/api npm run build ) || die "extension build"
+mkdir -p frontend/public/downloads
+python3 - <<'PY' || die "extension zip"
+import os, zipfile
+src, out = "extension/dist", "frontend/public/downloads/cho9chmen-extension.zip"
+with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+    for root, _, files in os.walk(src):
+        for f in files:
+            path = os.path.join(root, f)
+            z.write(path, os.path.join("cho9chmen-extension", os.path.relpath(path, src)))
+print("wrote", out, os.path.getsize(out), "bytes")
+PY
+
 step "Building frontend"
 ( cd frontend && npm ci && npm run build ) || die "frontend build"
 

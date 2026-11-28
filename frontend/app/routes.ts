@@ -9,6 +9,7 @@ import {
 export default [
   layout("./layouts/RootLayout.tsx", [
     index("./pages/landing/LandingPage.tsx"),
+    route("install", "./pages/landing/InstallPage.tsx"),
 
     // Platform backoffice (our team): brand registry, guard policy, counters.
     layout("./layouts/BackofficeLayout.tsx", [

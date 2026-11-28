@@ -19,7 +19,7 @@ export function LandingHero() {
           <p className="text-body-lg text-foreground-secondary">{HERO.subtitle}</p>
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href="#download"
+              href="/install"
               className="text-button inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 text-white transition-colors hover:bg-accent-hover"
             >
               {HERO.primaryCta}

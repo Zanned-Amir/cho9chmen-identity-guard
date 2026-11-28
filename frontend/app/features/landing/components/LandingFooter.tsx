@@ -4,15 +4,15 @@ import { IdentityWallpaper } from "@/components/common/IdentityWallpaper";
 import { Logo } from "@/components/ui";
 import { DOWNLOAD, HERO, LANDING_NAV } from "../content";
 
-function StoreButton({ icon: Icon, label }: { icon: typeof Globe; label: string }) {
+function StoreButton({ icon: Icon, label, caption }: { icon: typeof Globe; label: string; caption: string }) {
   return (
-    <span className="flex items-center gap-3 rounded-2xl bg-white px-5 py-3 text-primary" title={DOWNLOAD.soon}>
+    <Link to="/install" className="flex items-center gap-3 rounded-2xl bg-white px-5 py-3 text-primary hover:bg-orange-50">
       <Icon className="size-6" aria-hidden />
       <span className="flex flex-col leading-tight">
-        <span className="text-caption text-foreground-secondary">{DOWNLOAD.soon}</span>
+        <span className="text-caption text-foreground-secondary">{caption}</span>
         <span className="text-label">{label}</span>
       </span>
-    </span>
+    </Link>
   );
 }
 
@@ -30,8 +30,8 @@ export function LandingFooter() {
             <p className="mt-3 text-body-lg text-orange-50">{DOWNLOAD.subtitle}</p>
           </div>
           <div className="relative flex shrink-0 flex-wrap gap-3">
-            <StoreButton icon={Globe} label={DOWNLOAD.chrome} />
-            <StoreButton icon={Smartphone} label={DOWNLOAD.android} />
+            <StoreButton icon={Globe} label={DOWNLOAD.chrome} caption="Télécharger" />
+            <StoreButton icon={Smartphone} label={DOWNLOAD.android} caption={import.meta.env.VITE_ANDROID_APK_URL ? "Télécharger" : DOWNLOAD.soon} />
           </div>
         </section>
       </div>
@@ -45,7 +45,7 @@ export function LandingFooter() {
           </p>
           <nav aria-label="Sections" className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-label">
             {LANDING_NAV.map((item) => (
-              <a key={item.id} href={`#${item.id}`} className="text-navy-100 hover:text-white">
+              <a key={item.id} href={`/#${item.id}`} className="text-navy-100 hover:text-white">
                 {item.label}
               </a>
             ))}

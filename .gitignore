@@ -54,3 +54,6 @@ frontend/DESIGN-TOKENS.md
 *-sdk-*
 # Firebase service-account keys (server credentials): never in the repo
 *firebase-adminsdk*.json
+
+# Built on deploy (scripts/deploy/deploy.sh), served at /downloads
+frontend/public/downloads/
