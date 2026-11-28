@@ -33,6 +33,8 @@ export default function LoginBaPage() {
   const sendVerifyEmailOtp = useSendVerifyEmailOtp();
   const { data: publicConfig } = usePublicStoreConfig();
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  // Turnstile tokens are single-use: remount the widget after a failed attempt.
+  const [turnstileKey, setTurnstileKey] = useState(0);
   // TurnstileGuard applies to h/login and c/login regardless of scope —
   // staff and customer share the same routes, distinguished only by
   // login_scope in the body. Without this widget, this form could never
@@ -134,6 +136,8 @@ export default function LoginBaPage() {
 
       navigate("/backoffice/overview/dashboard");
     } catch (error) {
+      setTurnstileToken(null);
+      setTurnstileKey((key) => key + 1);
       const blocked = getBackofficeIpBlock(error);
       setIpBlock(blocked);
       setError("root", { message: getLoginErrorMessage(error) });
@@ -272,6 +276,7 @@ export default function LoginBaPage() {
 
         {turnstileRequired && publicConfig?.turnstile_site_key && (
           <TurnstileWidget
+            key={turnstileKey}
             siteKey={publicConfig.turnstile_site_key}
             onVerify={setTurnstileToken}
             onExpire={() => setTurnstileToken(null)}

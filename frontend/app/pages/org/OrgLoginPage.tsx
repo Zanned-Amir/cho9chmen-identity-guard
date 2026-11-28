@@ -1,10 +1,13 @@
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { TurnstileWidget } from "@/components/common/TurnstileWidget";
 import { Button, Input } from "@/components/ui";
 import { PasswordInput } from "@/features/auth/components/PasswordInput";
 import { useLogin } from "@/features/auth/hooks";
+import { usePublicStoreConfig } from "@/features/config/hooks";
 import { FormField } from "@/features/backoffice/components/FormField";
 import { apiErrorMessage } from "@/lib/api-error";
 
@@ -19,6 +22,11 @@ type LoginValues = z.infer<typeof loginSchema>;
 export default function OrgLoginPage() {
   const navigate = useNavigate();
   const login = useLogin("customer");
+  const { data: publicConfig } = usePublicStoreConfig();
+  // The customer login route is behind TurnstileGuard too; a token is single-use, so a failed try remounts the widget.
+  const turnstileRequired = !!publicConfig?.turnstile_enabled && !!publicConfig?.turnstile_site_key;
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileKey, setTurnstileKey] = useState(0);
   const {
     register,
     handleSubmit,
@@ -26,7 +34,16 @@ export default function OrgLoginPage() {
   } = useForm<LoginValues>({ resolver: zodResolver(loginSchema) });
 
   const onSubmit = (values: LoginValues) =>
-    login.mutate(values, { onSuccess: () => navigate("/org/select") });
+    login.mutate(
+      { ...values, turnstile_token: turnstileToken ?? undefined },
+      {
+        onSuccess: () => navigate("/org/select"),
+        onError: () => {
+          setTurnstileToken(null);
+          setTurnstileKey((key) => key + 1);
+        },
+      },
+    );
 
   return (
     <form
@@ -53,7 +70,20 @@ export default function OrgLoginPage() {
         <PasswordInput autoComplete="current-password" {...register("password")} />
       </FormField>
 
-      <Button type="submit" className="w-full" disabled={login.isPending}>
+      {turnstileRequired && publicConfig?.turnstile_site_key && (
+        <TurnstileWidget
+          key={turnstileKey}
+          siteKey={publicConfig.turnstile_site_key}
+          onVerify={setTurnstileToken}
+          onExpire={() => setTurnstileToken(null)}
+        />
+      )}
+
+      <Button
+        type="submit"
+        className="w-full"
+        disabled={login.isPending || (turnstileRequired && !turnstileToken)}
+      >
         Se connecter
       </Button>
 
