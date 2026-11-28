@@ -30,11 +30,36 @@ export interface PushBody {
  * the same fallback the SMS resolver and the frontend formatNotification
  * use, so a future notification type never breaks push delivery.
  */
-export function resolvePushBody(
-  type: string,
-  data: Record<string, unknown>,
-): PushBody {
+export function resolvePushBody(type: string, data: Record<string, unknown>): PushBody {
   switch (type) {
+    // Cho9chmen: a page imitates the member's company. Fake address and count only, never who opened it.
+    case NOTIFICATION_TEMPLATES_TYPES.GUARD_COMPANY_IMITATION: {
+      const warned = str(data, 'action') === 'warn';
+      const test = data.is_test === true;
+      return {
+        title: `${test ? '[Test] ' : ''}${warned ? 'Page suspecte signalée' : 'Fausse page bloquée'}`,
+        body: `${str(data, 'fake_domain')} imite ${str(data, 'imitated_domain') || 'votre page de connexion'}${
+          warned ? ' : un avertissement a été affiché.' : ' : la saisie a été bloquée.'
+        }`,
+        data: { type, route: '/notifications' },
+      };
+    }
+
+    case NOTIFICATION_TEMPLATES_TYPES.GUARD_COMPANY_NOTICE: {
+      const org = str(data, 'organization_name') || 'Votre entreprise';
+      const kind = str(data, 'kind');
+      return {
+        title: kind === 'test' ? 'Cho9chmen' : 'Protection mise à jour',
+        body:
+          kind === 'test'
+            ? `${org} : les notifications fonctionnent sur ce téléphone.`
+            : kind === 'mode_block'
+              ? `${org} bloque désormais les fausses pages de connexion avant toute saisie.`
+              : `${org} affiche désormais un avertissement au lieu de bloquer.`,
+        data: { type, route: '/notifications' },
+      };
+    }
+
     case NOTIFICATION_TEMPLATES_TYPES.BACKOFFICE_NEW_ACTIVITY:
       return {
         title: 'Activité backoffice',

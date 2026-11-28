@@ -620,7 +620,8 @@ export class ShieldService {
       company.organization_id,
       value.impersonated_brand,
       value.domain,
-      company.login_domains[0] ?? value.official_domains[0] ?? ''
+      company.login_domains[0] ?? value.official_domains[0] ?? '',
+      value.action === 'block' ? 'block' : 'warn'
     );
   }
 

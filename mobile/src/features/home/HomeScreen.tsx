@@ -1,205 +1,162 @@
 import Feather from '@expo/vector-icons/Feather';
-import { useQuery } from '@tanstack/react-query';
-import * as Clipboard from 'expo-clipboard';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import { type ComponentRef, useEffect, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { weekKey } from '@/features/notifications/notifications';
-import { useNotificationsStore } from '@/features/notifications/store';
-import { useSettingsHydrated, useSettingsStore } from '@/features/settings/store';
-import { TabBar } from './TabBar';
-import { normaliseUrl } from '@/shared/domain';
-import { isRtl, resolveLanguage, t } from '@/shared/i18n';
+import { getGuardSettings, getGuardStats, getNotificationFeed, logout } from '@/features/auth/api';
+import { useSession } from '@/features/auth/session';
+import { formatNotification, formatWhen, type Tone } from '@/features/notifications/format';
+import { unregisterThisPhone } from '@/features/notifications/push';
 
-type FeatherName = keyof typeof Feather.glyphMap;
+const TONE: Record<Tone, { box: string; icon: keyof typeof Feather.glyphMap; color: string }> = {
+  block: { box: 'bg-red-50', icon: 'shield-off', color: '#B42D31' },
+  warn: { box: 'bg-amber-50', icon: 'alert-triangle', color: '#B97A12' },
+  info: { box: 'bg-navy-50', icon: 'bell', color: '#0D2853' },
+};
 
-/** Layout inspired by the Bookili home (greeting, status card, round quick actions, cards, chips), in Cho9chmen's brand. */
+/** The company's protection at a glance, and its alerts (also received as push notifications). */
 export function HomeScreen() {
-  const hydrated = useSettingsHydrated();
-  const { language: languageSetting, organizationName, onboardingDone, apiBase } = useSettingsStore();
-  const week = useNotificationsStore((s) => s.weeks[weekKey()]);
-  // Reachability only: when the service is down, unknown credential pages get a warning, never silence.
-  const { data: online } = useQuery({
-    queryKey: ['service-health', apiBase],
-    queryFn: async () => {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 5_000);
-      try {
-        return (await fetch(`${apiBase}/health`, { signal: controller.signal })).ok;
-      } catch {
-        return false;
-      } finally {
-        clearTimeout(timer);
-      }
-    },
-    refetchInterval: 60_000,
+  const queryClient = useQueryClient();
+  const organization = useSession((s) => s.organization);
+  const signOut = useSession((s) => s.signOut);
+
+  const settings = useQuery({
+    queryKey: ['guard-settings', organization?.id],
+    queryFn: () => getGuardSettings(organization!.id),
+    enabled: organization != null,
+    retry: false, // members without security rights just don't see the details
   });
-  const offline = online === false;
-  const language = resolveLanguage(languageSetting);
-  const align = isRtl(language) ? 'text-right' : 'text-left';
-  const [link, setLink] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const input = useRef<ComponentRef<typeof TextInput>>(null);
+  const stats = useQuery({
+    queryKey: ['guard-stats', organization?.id],
+    queryFn: () => getGuardStats(organization!.id),
+    enabled: organization != null,
+    retry: false,
+  });
+  const feed = useQuery({ queryKey: ['feed'], queryFn: getNotificationFeed, refetchInterval: 60_000 });
+  const alerts = (feed.data ?? []).filter((n) => n.type.startsWith('guard.company_'));
 
-  // First launch: show the walkthrough once (after the navigator has mounted).
-  useEffect(() => {
-    if (hydrated && !onboardingDone) router.push('/onboarding');
-  }, [hydrated, onboardingDone]);
-
-  const open = (value: string) => {
-    const url = normaliseUrl(value);
-    if (!url) return setError(t(language, 'invalid_link'));
-    setError(null);
-    router.push({ pathname: '/browse', params: { url } });
+  const onSignOut = async () => {
+    await unregisterThisPhone();
+    await logout();
+    await signOut();
+    queryClient.clear();
+    router.replace('/login');
   };
 
-  const pasteAndOpen = async () => {
-    const text = await Clipboard.getStringAsync();
-    if (!normaliseUrl(text)) return setError(t(language, 'paste_empty'));
-    setLink(text);
-    open(text);
-  };
-
-  const quickActions: { icon: FeatherName; label: string; onPress: () => void }[] = [
-    { icon: 'clipboard', label: t(language, 'quick_paste'), onPress: () => void pasteAndOpen() },
-    { icon: 'link', label: t(language, 'home_open'), onPress: () => input.current?.focus() },
-    { icon: 'help-circle', label: t(language, 'home_how'), onPress: () => router.push('/onboarding') },
-    { icon: 'briefcase', label: t(language, 'settings_company'), onPress: () => router.replace('/settings') },
-  ];
-  const howCards: { icon: FeatherName; title: string; body: string }[] = [
-    { icon: 'message-square', title: t(language, 'how_card1'), body: t(language, 'home_step1') },
-    { icon: 'globe', title: t(language, 'how_card2'), body: t(language, 'home_step2') },
-    { icon: 'shield', title: t(language, 'how_card3'), body: t(language, 'home_step3') },
-  ];
-  const protects: { icon: FeatherName; key: string }[] = [
-    { icon: 'lock', key: 'chip_password' },
-    { icon: 'hash', key: 'chip_code' },
-    { icon: 'credit-card', key: 'chip_card' },
-    { icon: 'user', key: 'chip_cin' },
-  ];
-
+  const mode = settings.data?.mode;
   return (
-    <SafeAreaView className="flex-1 bg-background" edges={['top']}>
-      <KeyboardAvoidingView behavior="padding" className="flex-1">
-        <ScrollView contentContainerClassName="pb-10 pt-6">
-          {/* Greeting + round navy button */}
-          <View className="flex-row items-start gap-3 px-4">
-            <View className="flex-1 gap-0.5">
-              <Text className={`font-heading-bold text-lg text-foreground ${align}`}>{t(language, 'home_greeting')}</Text>
-              <Text className={`text-xs text-secondary ${align}`}>{t(language, 'home_greeting_sub')}</Text>
-            </View>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t(language, 'settings')}
-              onPress={() => router.replace('/settings')}
-              className="h-[42px] w-[42px] items-center justify-center rounded-full bg-primary"
-            >
-              <Feather name="settings" size={20} color="#FFFFFF" />
-            </Pressable>
+    <SafeAreaView className="flex-1 bg-subtle" edges={['top']}>
+      <ScrollView
+        contentContainerClassName="pb-12"
+        refreshControl={<RefreshControl refreshing={feed.isRefetching} onRefresh={() => {
+              void feed.refetch();
+              void stats.refetch();
+            }} />}
+      >
+        <View className="flex-row items-center justify-between px-5 pt-6">
+          <View className="flex-1">
+            <Text className="text-xs text-secondary">Cho9chmen</Text>
+            <Text className="font-heading-bold text-xl text-primary" numberOfLines={1}>
+              {organization?.name ?? 'Votre entreprise'}
+            </Text>
           </View>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Changer d'entreprise"
+            onPress={() => router.replace('/select')}
+            className="h-10 w-10 items-center justify-center rounded-full bg-background"
+          >
+            <Feather name="repeat" size={18} color="#0D2853" />
+          </Pressable>
+        </View>
 
-          {/* Protection status card */}
-          <View className="mx-4 mt-6 overflow-hidden rounded-3xl bg-primary px-5 pb-5 pt-6">
-            <View className="absolute -right-10 -top-12 h-40 w-40 rounded-full bg-white/5" />
-            <View className="flex-row items-center gap-2 self-center rounded-full bg-white/10 px-3 py-1">
-              <View className={`h-2 w-2 rounded-full ${offline ? 'bg-warning' : 'bg-success'}`} />
-              <Text className="text-xs font-semibold text-white">
-                {organizationName ? t(language, 'popup_status_company', { company: organizationName }) : t(language, 'popup_status_active')}
-              </Text>
-            </View>
-            <Text className="mt-3 text-center font-heading-bold text-2xl text-white">{t(language, 'home_title')}</Text>
-            <Text className="mt-1.5 text-center text-sm leading-5 text-navy-100">{t(language, 'status_body')}</Text>
-            {offline ? (
-              <View className="mt-3 flex-row items-center gap-2 rounded-xl bg-amber-50 px-3 py-2">
-                <Feather name="wifi-off" size={14} color="#B97A12" />
-                <Text className="flex-1 text-xs text-amber-700">{t(language, 'status_offline')}</Text>
-              </View>
-            ) : null}
-            <TextInput
-              ref={input}
-              value={link}
-              onChangeText={setLink}
-              onSubmitEditing={() => open(link)}
-              placeholder={t(language, 'home_open_placeholder')}
-              placeholderTextColor="#8EA6CC"
-              autoCapitalize="none"
-              autoCorrect={false}
-              keyboardType="url"
-              className="mt-5 rounded-full border border-white/30 px-5 py-3 text-base text-white"
-            />
-            <Pressable accessibilityRole="button" onPress={() => open(link)} className="mt-3 flex-row items-center justify-center gap-2 rounded-full bg-accent py-3.5">
-              <Text className="font-heading text-base text-white">{t(language, 'home_open')}</Text>
-              <Feather name="arrow-right" size={18} color="#FFFFFF" />
-            </Pressable>
+        {/* Protection status */}
+        <View className="mx-5 mt-5 rounded-3xl bg-primary p-5">
+          <View className="flex-row items-center gap-2 self-start rounded-full bg-white/10 px-3 py-1">
+            <View className={`h-2 w-2 rounded-full ${mode === 'warn' ? 'bg-warning' : 'bg-success'}`} />
+            <Text className="text-xs font-semibold text-white">Protection active</Text>
           </View>
-          {error ? <Text className="mx-4 mt-2 text-center text-sm text-red-700">{error}</Text> : null}
-
-          {/* This week, counted on the phone only (blocks and warnings, no addresses) */}
-          {week && week.blocks + week.warnings > 0 ? (
-            <View className="mx-4 mt-6">
-              <Text className={`font-heading-bold text-base text-foreground ${align}`}>{t(language, 'week_title')}</Text>
-              <View className="mt-3 flex-row gap-3">
-                <View className="flex-1 rounded-2xl bg-red-50 p-4">
-                  <Text className="font-heading-bold text-2xl text-red-700">{week.blocks}</Text>
-                  <Text className="mt-0.5 text-xs font-semibold text-red-700">{t(language, 'week_blocked')}</Text>
+          <Text className="mt-3 font-heading-bold text-lg text-white">
+            {mode === 'warn'
+              ? 'Les pages suspectes affichent un avertissement'
+              : mode === 'block'
+                ? 'La saisie est bloquée sur les fausses pages'
+                : 'Vos pages de connexion sont surveillées'}
+          </Text>
+          {settings.data?.login_domains.length ? (
+            <View className="mt-3 flex-row flex-wrap gap-2">
+              {settings.data.login_domains.map((d) => (
+                <View key={d} className="rounded-full bg-white/10 px-3 py-1">
+                  <Text className="text-xs text-white">{d}</Text>
                 </View>
-                <View className="flex-1 rounded-2xl bg-amber-50 p-4">
-                  <Text className="font-heading-bold text-2xl text-amber-700">{week.warnings}</Text>
-                  <Text className="mt-0.5 text-xs font-semibold text-amber-700">{t(language, 'week_warned')}</Text>
-                </View>
-              </View>
+              ))}
             </View>
           ) : null}
+          <Text className="mt-3 text-xs leading-5 text-navy-100">
+            Vous recevez une notification quand une fausse page imite ces pages de connexion.
+          </Text>
+        </View>
 
-          {/* Quick actions: round tinted icons */}
-          <Text className={`mt-8 px-4 font-heading-bold text-base text-foreground ${align}`}>{t(language, 'quick_title')}</Text>
-          <View className="mt-5 flex-row gap-4 px-4">
-            {quickActions.map((a) => (
-              <Pressable key={a.label} accessibilityRole="button" onPress={a.onPress} className="flex-1 items-center gap-2">
-                <View className="h-16 w-16 items-center justify-center rounded-full bg-navy-50">
-                  <Feather name={a.icon} size={26} color="#0D2853" />
-                </View>
-                <Text numberOfLines={2} className="text-center text-xs font-semibold text-primary">
-                  {a.label}
-                </Text>
-              </Pressable>
-            ))}
+        {/* This week, company-wide counts */}
+        {stats.data ? (
+          <View className="mx-5 mt-5">
+            <Text className="font-heading-bold text-base text-foreground">7 derniers jours</Text>
+            <View className="mt-3 flex-row gap-2">
+              <Stat value={stats.data.totals.checks} label="pages vérifiées" box="bg-background" text="text-primary" />
+              <Stat value={stats.data.totals.blocks} label="bloquées" box="bg-red-50" text="text-red-700" />
+              <Stat value={stats.data.totals.warnings} label="avertissements" box="bg-amber-50" text="text-amber-700" />
+            </View>
           </View>
+        ) : null}
 
-          {/* How it works: horizontal cards */}
-          <Text className={`mt-8 px-4 font-heading-bold text-base text-foreground ${align}`}>{t(language, 'home_how')}</Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="mt-5 gap-2 px-4">
-            {howCards.map((c, i) => (
-              <View key={c.title} className="w-[196px]">
-                <View className={`h-[120px] items-center justify-center rounded-lg ${i === 2 ? 'bg-red-50' : 'bg-navy-50'}`}>
-                  <Feather name={c.icon} size={42} color={i === 2 ? '#B42D31' : '#0D2853'} />
-                  <View className="absolute left-3 top-3 h-7 w-7 items-center justify-center rounded-full bg-background">
-                    <Text className="text-xs font-semibold text-primary">{i + 1}</Text>
+        {/* Alerts */}
+        <Text className="mx-5 mt-7 font-heading-bold text-base text-foreground">Alertes</Text>
+        {feed.isLoading ? (
+          <Text className="mx-5 mt-3 text-sm text-secondary">Chargement…</Text>
+        ) : alerts.length === 0 ? (
+          <View className="mx-5 mt-3 rounded-2xl bg-background p-5">
+            <Text className="text-sm leading-6 text-secondary">
+              Aucune alerte pour l'instant. Si une fausse page imite votre entreprise, elle apparaîtra ici et sur votre écran
+              de verrouillage.
+            </Text>
+          </View>
+        ) : (
+          <View className="mx-5 mt-3 gap-2">
+            {alerts.map((n) => {
+              const f = formatNotification(n);
+              const tone = TONE[f.tone];
+              return (
+                <View key={n.id} className="flex-row gap-3 rounded-2xl bg-background p-4">
+                  <View className={`h-10 w-10 items-center justify-center rounded-xl ${tone.box}`}>
+                    <Feather name={tone.icon} size={18} color={tone.color} />
+                  </View>
+                  <View className="flex-1">
+                    <Text className="font-heading text-sm text-foreground">{f.title}</Text>
+                    {f.body ? <Text className="mt-0.5 text-sm leading-5 text-secondary">{f.body}</Text> : null}
+                    <Text className="mt-1 text-xs text-muted">{formatWhen(n.created_at)}</Text>
                   </View>
                 </View>
-                <Text className={`mt-3 font-heading-bold text-base text-foreground ${align}`}>{c.title}</Text>
-                <Text className={`mt-1 text-sm leading-5 text-secondary ${align}`}>{c.body}</Text>
-              </View>
-            ))}
-          </ScrollView>
-
-          {/* What it protects: chips */}
-          <Text className={`mt-8 px-4 font-heading-bold text-base text-foreground ${align}`}>{t(language, 'protects_title')}</Text>
-          <View className="mt-5 flex-row flex-wrap gap-2 px-4">
-            {protects.map((p, i) => (
-              <View key={p.key} className={`flex-row items-center gap-2 rounded-full px-3 py-2 ${i === 0 ? 'bg-primary' : 'bg-navy-50'}`}>
-                <Feather name={p.icon} size={16} color={i === 0 ? '#FFFFFF' : '#0D2853'} />
-                <Text className={`text-sm font-semibold ${i === 0 ? 'text-white' : 'text-primary'}`}>{t(language, p.key)}</Text>
-              </View>
-            ))}
+              );
+            })}
           </View>
+        )}
 
-          <Text className={`mt-8 px-4 text-xs leading-5 text-secondary ${align}`}>{t(language, 'home_limit')}</Text>
-          <Text className={`mt-1 px-4 text-xs leading-5 text-secondary ${align}`}>{t(language, 'popup_privacy')}</Text>
-        </ScrollView>
-      </KeyboardAvoidingView>
-      <TabBar active="home" />
+        <Pressable accessibilityRole="button" onPress={onSignOut} className="mx-5 mt-10 items-center py-3">
+          <Text className="text-sm text-secondary underline">Se déconnecter</Text>
+        </Pressable>
+        <Text className="mx-5 text-center text-xs leading-5 text-muted">
+          Les alertes contiennent l'adresse de la fausse page et un nombre de détections, jamais qui l'a ouverte.
+        </Text>
+      </ScrollView>
     </SafeAreaView>
+  );
+}
+
+function Stat({ value, label, box, text }: { value: number; label: string; box: string; text: string }) {
+  return (
+    <View className={`flex-1 rounded-2xl p-4 ${box}`}>
+      <Text className={`font-heading-bold text-2xl ${text}`}>{value}</Text>
+      <Text className={`mt-0.5 text-xs font-semibold ${text}`}>{label}</Text>
+    </View>
   );
 }

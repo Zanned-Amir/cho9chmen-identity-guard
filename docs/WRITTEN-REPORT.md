@@ -32,7 +32,7 @@ Generative AI lets attackers clone a bank, wallet, telecom or webmail login page
 
 ## 5. The solution and the role of AI
 
-**Operating principle.** A Chrome extension and an Android protected browser (links from SMS / WhatsApp open in it) watch for the moment a user focuses a password, card, one-time-code or ID field. Typing is paused for that page and three layers decide:
+**Operating principle.** A Chrome extension watches for the moment a user focuses a password, card, one-time-code or ID field. Typing is paused for that page and three layers decide:
 
 1. **Official-domain allowlist** (brand registry): the real site is never interrupted.
 2. **Rule engine** (~6 ms): lookalike domains, risky TLDs, punycode, raw IPs, a brand named off-domain, a form posting to another domain.
@@ -100,8 +100,7 @@ Seven more legitimate pages got a **warning** (not a block), e.g. `pharmacie-de-
 - **AI-only miss:** T-P030 `medinamall.com/code` (typosquat of a mail brand) was **allowed** by the AI alone and **blocked by the rules** in the full pipeline.
 Known structural misses, already true by design:
 
-- **A code typed directly into WhatsApp or another app** is out of reach: the Android app protects links opened in its browser, not other apps' keyboards (that would need a keyboard or accessibility service).
-- **On mobile the AI reads text only** (no screenshot), so a clone that never writes the brand name may be warned rather than blocked.
+- **Phones are not protected at the moment of typing yet:** the guard runs in desktop Chrome. Our Android app only carries alerts for company members (push when a fake page imitates their company); protecting typing on a phone would need a keyboard or accessibility service, which we chose not to build.
 - **Login forms inside iframes** aren't checked by the extension yet.
 - **A phishing page on a compromised legitimate domain** passes the domain rules; only the AI layer can catch it.
 
@@ -113,10 +112,10 @@ Known structural misses, already true by design:
 - **Prompt injection:** page text is untrusted. Text addressed to an AI checker is flagged and never followed (tested by the `free_hosting_prompt_injection` technique).
 - **Fairness:** explanations and the chat guard are evaluated per language (Darja Latin and Arabic script, French, English, Arabic).
 - **AI failure:** if the AI is unavailable, rules still protect and unknown credential pages get a warning (observed live during development with a rejected API key).
-- **Limits:** desktop Chrome and our Android browser only; iframes not covered; synthetic test data may not match real attacks; the brand registry must be maintained; external AI dependency and cost per analysis (⏳ measured cost).
+- **Limits:** desktop Chrome only (the Android app carries company alerts, it doesn't filter pages); iframes not covered; synthetic test data may not match real attacks; the brand registry must be maintained; external AI dependency and cost per analysis (⏳ measured cost).
 
 ## 9. Future work
 
-A notification-listener reminder when a bank code arrives by SMS; iframe coverage; screenshots for the mobile AI check; password-reuse alert (salted hashes kept on the device); an on-premise model option for enterprises; a pilot with one bank or wallet as a verified brand partner. Other tracks (message scanning, threat feeds, incident response) stay outside this submission.
+A notification-listener reminder when a bank code arrives by SMS; iframe coverage; on-phone protection at the moment of typing; password-reuse alert (salted hashes kept on the device); an on-premise model option for enterprises; a pilot with one bank or wallet as a verified brand partner. Other tracks (message scanning, threat feeds, incident response) stay outside this submission.
 
 **Path to deployment (proposed, not validated with customers).** Free for individuals. Companies pay per employee per month, cheaper as the team grows: free up to 10 employees, then 4 DT (11–50), 3.5 DT (51–100), 3 DT (101–500), 2.5 DT (501–1,000), 2 DT above; 2 months free on annual billing, −10 % with the company's own AI key, −30 % for schools, NGOs and the public sector. Banks and brands pay (on quote) to be verified in the registry, so copies of them are blocked for every user. For comparison, per-seat security awareness platforms list about $1.6–3.75 per seat per month and password managers for business about $2.5–9.

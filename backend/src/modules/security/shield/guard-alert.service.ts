@@ -40,6 +40,8 @@ interface AlertPayload {
   count: number;
   firstSeenAt: Date;
   isTest: boolean;
+  /** What employees saw on the fake page. */
+  action: 'block' | 'warn';
 }
 
 /**
@@ -67,7 +69,8 @@ export class GuardAlertService {
     organizationId: number,
     organizationName: string,
     fakeDomain: string,
-    imitatedDomain: string
+    imitatedDomain: string,
+    action: 'block' | 'warn'
   ) {
     try {
       const key = `${organizationId}|${fakeDomain}`;
@@ -103,6 +106,7 @@ export class GuardAlertService {
         count,
         firstSeenAt: entry.firstSeenAt,
         isTest: false,
+        action,
       });
     } catch (error) {
       // Alerts must never break protection.
@@ -146,6 +150,7 @@ export class GuardAlertService {
       count: 1,
       firstSeenAt: new Date(),
       isTest: true,
+      action: 'block',
     });
   }
 
@@ -187,6 +192,7 @@ export class GuardAlertService {
       imitated_domain: alert.imitatedDomain,
       detections: alert.count,
       is_test: alert.isTest,
+      action: alert.action,
     });
     const settings = await this.findAlertSettings(organizationId);
     const result = { email: false, webhook: false };

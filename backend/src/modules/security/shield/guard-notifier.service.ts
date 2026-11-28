@@ -27,31 +27,53 @@ export class GuardNotifierService {
     private readonly members: Repository<OrganizationMember>
   ) {}
 
-  /** To the company's console admins (members whose role can read the security settings). */
+  /** To the company's members: console bell and their phones (Cho9chmen app). */
   async notifyCompanyImitation(input: {
     organization_id: number;
     fake_domain: string;
     imitated_domain: string;
     detections: number;
     is_test: boolean;
+    action: 'block' | 'warn';
   }) {
+    // Every active member: the alert only carries a fake address and a count, nothing about anyone.
+    const recipients = await this.listCompanyMemberIds(input.organization_id);
+    if (recipients.length === 0) return;
+    // Console bell and the members' phones (Cho9chmen app), same content.
+    for (const channel of [NOTIFICATION_CHANNELS.IN_APP, NOTIFICATION_CHANNELS.PUSH]) {
+      await this.send({
+        channel,
+        type: NOTIFICATION_TEMPLATES_TYPES.GUARD_COMPANY_IMITATION,
+        recipient_user_ids: recipients,
+        data: input,
+      });
+    }
+  }
+
+  /** Active members of a company (for notices about its own settings). */
+  async listCompanyMemberIds(organizationId: number) {
     const rows = await this.members
       .createQueryBuilder('m')
-      .innerJoin('m.role', 'r')
       .select('m.user_id', 'user_id')
-      .where('m.organization_id = :id', { id: input.organization_id })
+      .where('m.organization_id = :id', { id: organizationId })
       .andWhere("m.status = 'active'")
-      .andWhere(
-        "(r.permissions ? 'organization_security:read' OR r.permissions ? 'organization_security:update' OR r.permissions ? '*')"
-      )
       .getRawMany<{ user_id: string }>();
-    const recipients = rows.map((r) => Number(r.user_id));
+    return rows.map((r) => Number(r.user_id));
+  }
+
+  /** Push to the members' phones: a test, or the company switched between block and warn. */
+  async notifyCompanyNotice(
+    organizationId: number,
+    organizationName: string,
+    kind: 'test' | 'mode_block' | 'mode_warn'
+  ) {
+    const recipients = await this.listCompanyMemberIds(organizationId);
     if (recipients.length === 0) return;
     await this.send({
-      channel: NOTIFICATION_CHANNELS.IN_APP,
-      type: NOTIFICATION_TEMPLATES_TYPES.GUARD_COMPANY_IMITATION,
+      channel: NOTIFICATION_CHANNELS.PUSH,
+      type: NOTIFICATION_TEMPLATES_TYPES.GUARD_COMPANY_NOTICE,
       recipient_user_ids: recipients,
-      data: input,
+      data: { organization_name: organizationName, kind },
     });
   }
 

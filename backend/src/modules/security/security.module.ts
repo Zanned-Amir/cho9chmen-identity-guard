@@ -15,7 +15,6 @@ import { GuardCompanyRequest } from './shield/entities/guard-company-request.ent
 import { GuardDailyStat } from './shield/entities/guard-daily-stat.entity';
 import { GuardFeedback } from './shield/entities/guard-feedback.entity';
 import { GuardPolicy } from './shield/entities/guard-policy.entity';
-import { GuardPushDevice } from './shield/entities/guard-push-device.entity';
 import { OrganizationGuardSettings } from './shield/entities/organization-guard-settings.entity';
 import { ProtectedBrand } from './shield/entities/protected-brand.entity';
 import { GuardAlertService } from './shield/guard-alert.service';
@@ -50,7 +49,6 @@ import { ShieldService } from './shield/shield.service';
       OrganizationGuardSettings,
       GuardDailyStat,
       GuardFeedback,
-      GuardPushDevice,
       GuardCompanyRequest,
       ConfirmedFakeDomain,
       OrganizationMember,

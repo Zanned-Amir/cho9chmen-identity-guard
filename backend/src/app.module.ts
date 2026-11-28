@@ -75,7 +75,6 @@ import { SecurityModule } from './modules/security/security.module';
 import { GuardDailyStat } from './modules/security/shield/entities/guard-daily-stat.entity';
 import { ConfirmedFakeDomain } from './modules/security/shield/entities/confirmed-fake-domain.entity';
 import { GuardFeedback } from './modules/security/shield/entities/guard-feedback.entity';
-import { GuardPushDevice } from './modules/security/shield/entities/guard-push-device.entity';
 import { GuardCompanyRequest } from './modules/security/shield/entities/guard-company-request.entity';
 import { GuardPolicy } from './modules/security/shield/entities/guard-policy.entity';
 import { OrganizationGuardSettings } from './modules/security/shield/entities/organization-guard-settings.entity';
@@ -161,7 +160,6 @@ import { ProtectedBrand } from './modules/security/shield/entities/protected-bra
             OrganizationGuardSettings,
             GuardDailyStat,
             GuardFeedback,
-            GuardPushDevice,
             GuardCompanyRequest,
             ConfirmedFakeDomain,
           ],

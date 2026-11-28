@@ -14,7 +14,7 @@ Track: **Protection** · asset: **identities**. We don't scan messages, run thre
 flowchart LR
   subgraph Device["User's device (nothing typed leaves it)"]
     EXT["Chrome extension<br/>extension/"]
-    MOB["Mobile protected browser<br/>mobile/"]
+    MOB["Mobile alerts app<br/>mobile/"]
     DET["Code / card / ID detector<br/>extension/src/guard/sensitive-number.ts"]
     EXT --- DET
     MOB --- DET
@@ -36,7 +36,7 @@ flowchart LR
 | Part | Folder | Who uses it | Status |
 |---|---|---|---|
 | **Chrome extension**: credential firewall, code/card guard, block screen | `extension/` | Everyone (main product) | ✅ Built and tested end to end in Chrome (see `extension/README.md`) |
-| **Mobile app**: "Open with" / Share a link from SMS/WhatsApp → protected in-app browser | `mobile/` | Android users | ✅ Built (Expo). Typecheck + Android bundle pass; guard bridge tested in Chrome; **not yet run on a phone** |
+| **Mobile app**: company members sign in with their console account and receive push alerts (a fake page imitating the company was blocked or warned; policy changes; test) | `mobile/` | Company members | ✅ Built (Expo, `tn.cho9chmen.app`); needs a real build for push |
 | **API**: rules, brand registry, Claude page analysis, explanations | `backend/` | Extension, mobile, web app | ✅ Built (`check-page`, `analyze-page`, `brands`, `enroll`, admin and company endpoints) |
 | **Web app**: platform backoffice and enterprise console | `frontend/` | Our team (`/backoffice`), company IT admins (`/org`) | ✅ Built (brand registry, guard policy, company protection, enrollment, stats) |
 | **Evaluation**: frozen test set, dev set, scripts, results | `eval/` | The jury (evidence) | ✅ Harness + sets built; page numbers need a valid API key |
@@ -287,7 +287,7 @@ Swagger is off in production; the eval ablation header is refused; the fake demo
 | Blind chat set written by a teammate (~30 cases) | ❌ |
 | « Got this wrong » feedback (extension, mobile, `/backoffice/shield/feedback`) | ✅ |
 | Production deploy (CI/CD on `main`, https://cho9chmen.tech) | ✅ (AI layer off there until `ANTHROPIC_API_KEY` is set on the server) |
-| Mobile protected browser | ✅ built (`mobile/README.md`); test on a phone / emulator |
+| Mobile alerts app (sign-in + push) | ✅ built (`mobile/README.md`); test on a phone with the preview APK |
 | Demo kit: `./scripts/demo.sh` + shot list `docs/DEMO-VIDEO.md` | ✅ |
 | Record the demo video (≤ 3 min); written report draft `docs/WRITTEN-REPORT.md` → official template; slides | ❌ |
 

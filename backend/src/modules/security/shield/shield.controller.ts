@@ -31,7 +31,6 @@ import {
   RejectGuardCompanyRequestDto,
 } from './dto/guard-company-request.dto';
 import { ConfirmGuardFeedbackDto, CreateGuardFeedbackDto } from './dto/guard-feedback.dto';
-import { RegisterGuardPushDeviceDto, UnregisterGuardPushDeviceDto } from './dto/guard-push.dto';
 import {
   ApproveOrganizationLoginDomainsDto,
   ConnectOrganizationAiKeyDto,
@@ -66,7 +65,6 @@ export class ShieldController {
     private readonly config: GuardConfigService,
     private readonly feedback: GuardFeedbackService,
     private readonly stats: GuardStatsService,
-    private readonly pushNotices: GuardPushService,
     private readonly companyRequests: GuardCompanyRequestService
   ) {}
 
@@ -76,22 +74,6 @@ export class ShieldController {
   @Post('company-requests')
   createGuardCompanyRequest(@Body() dto: CreateGuardCompanyRequestDto, @IpAddress() ip: string) {
     return this.companyRequests.createGuardCompanyRequest(dto, ip);
-  }
-
-  /** Mobile app of an enrolled employee: receives company notices. Token + company + language only. */
-  @Public()
-  @HttpCode(200)
-  @Post('push-device')
-  registerGuardPushDevice(@Body() dto: RegisterGuardPushDeviceDto, @IpAddress() ip: string) {
-    return this.pushNotices.registerGuardPushDevice(dto, ip);
-  }
-
-  /** Leaving the company or turning notices off. */
-  @Public()
-  @HttpCode(200)
-  @Post('push-device/remove')
-  unregisterGuardPushDevice(@Body() dto: UnregisterGuardPushDeviceDto, @IpAddress() ip: string) {
-    return this.pushNotices.unregisterGuardPushDevice(dto.token, ip);
   }
 
   /** "Continue anyway" tap: counted per company per day. No domain, no user. */

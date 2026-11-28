@@ -32,7 +32,7 @@ export function OrgPushCard({ organizationId }: { organizationId: number }) {
     <SectionCard
       icon={Smartphone}
       title="Notifications mobiles"
-      description="Les employés qui ont rejoint votre entreprise dans l'application Cho9chmen sont prévenus quand vous passez du blocage à l'avertissement (ou l'inverse)."
+      description="Les membres connectés à l'application Cho9chmen (Android) reçoivent les alertes d'imitation et sont prévenus quand vous passez du blocage à l'avertissement."
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-body-sm text-foreground-secondary">

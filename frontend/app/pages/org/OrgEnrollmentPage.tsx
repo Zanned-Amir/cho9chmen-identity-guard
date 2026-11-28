@@ -143,7 +143,7 @@ export default function OrgEnrollmentPage() {
               <ol className="flex flex-col gap-3">
                 <Step n={1}>Installer l'application Cho9chmen.</Step>
                 <Step n={2}>Ouvrir Réglages → « Code entreprise », saisir le code puis « Rejoindre ».</Step>
-                <Step n={3}>Ouvrir les liens reçus par SMS ou WhatsApp avec Cho9chmen (Partager → Cho9chmen).</Step>
+                <Step n={3}>Installer l'application Cho9chmen sur Android et se connecter avec son compte pour recevoir les alertes.</Step>
               </ol>
             </DeviceCard>
 

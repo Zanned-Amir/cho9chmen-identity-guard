@@ -47,6 +47,7 @@ export const NOTIFICATION_TEMPLATES_TYPES = {
   GUARD_DOMAINS_TO_REVIEW: 'guard.domains_to_review',
   GUARD_FAKE_REPORTED: 'guard.fake_reported',
   GUARD_COMPANY_REQUEST: 'guard.company_request',
+  GUARD_COMPANY_NOTICE: 'guard.company_notice',
 
   // Add your own domain events here, then a NotificationPayloadMap entry
   // below and (optionally) a NOTIFICATION_TYPE_SCOPES routing entry.
@@ -78,6 +79,14 @@ export type NotificationPayloadMap = {
     imitated_domain: string;
     detections: number;
     is_test: boolean;
+    /** What employees saw on the fake page. */
+    action: 'block' | 'warn';
+  };
+
+  /** To a company's members' phones: a test, or the company switched between block and warn. */
+  [NOTIFICATION_TEMPLATES_TYPES.GUARD_COMPANY_NOTICE]: {
+    organization_name: string;
+    kind: 'test' | 'mode_block' | 'mode_warn';
   };
 
   /** To our team: a company declared login domains that need an ownership check. */

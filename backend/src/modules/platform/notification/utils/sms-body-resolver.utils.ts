@@ -22,10 +22,7 @@ const str = (data: Record<string, unknown>, key: string): string =>
  * frontend uses, so a future notification type never crashes SMS sending —
  * it just sends a less polished body until a case is added here.
  */
-export function resolveSmsBody(
-  type: string,
-  data: Record<string, unknown>,
-): string {
+export function resolveSmsBody(type: string, data: Record<string, unknown>): string {
   switch (type) {
     case NOTIFICATION_TEMPLATES_TYPES.AUTH_LOGIN_DETECTED: {
       const device = str(data, 'device');

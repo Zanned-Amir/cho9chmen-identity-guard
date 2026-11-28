@@ -198,7 +198,7 @@ export const FAQ = [
     key: "where",
     question: "Sur quels appareils fonctionne-t-il ?",
     answer:
-      "Sur Chrome pour ordinateur, et sur Android via le navigateur protégé de l'application Cho9chmen pour les liens reçus par SMS ou WhatsApp.",
+      "Sur Chrome pour ordinateur. Les membres d'une entreprise reçoivent aussi les alertes sur Android, dans l'application Cho9chmen.",
   },
   {
     key: "free",

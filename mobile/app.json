@@ -14,24 +14,7 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png",
         "backgroundColor": "#0D2853"
-      },
-      "intentFilters": [
-        {
-          "action": "VIEW",
-          "category": [
-            "BROWSABLE",
-            "DEFAULT"
-          ],
-          "data": [
-            {
-              "scheme": "http"
-            },
-            {
-              "scheme": "https"
-            }
-          ]
-        }
-      ]
+      }
     },
     "plugins": [
       "expo-router",
@@ -42,15 +25,6 @@
           "icon": "./assets/android-icon-monochrome.png",
           "color": "#0D2853",
           "defaultChannel": "default"
-        }
-      ],
-      [
-        "expo-share-intent",
-        {
-          "androidIntentFilters": [
-            "text/*"
-          ],
-          "disableIOS": true
         }
       ],
       [

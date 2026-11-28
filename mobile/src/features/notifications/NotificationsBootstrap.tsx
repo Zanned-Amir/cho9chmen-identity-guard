@@ -1,29 +1,36 @@
+import { useQueryClient } from '@tanstack/react-query';
 import * as Notifications from 'expo-notifications';
 import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { useSettingsHydrated } from '@/features/settings/store';
-import { registerCompanyNotices, setupNotifications } from './notifications';
-import { useNotificationsStore } from './store';
+import { useEffect } from 'react';
+import { useSession } from '@/features/auth/session';
+import { registerThisPhone, setupNotifications } from './push';
 
-/** Channels, the weekly summary and the company token are set once both persisted stores are loaded. */
+/** Channel at launch, token refresh when signed in, fresh alerts when one arrives or is tapped. */
 export function NotificationsBootstrap() {
-  const settingsReady = useSettingsHydrated();
-  const [notificationsReady, setNotificationsReady] = useState(useNotificationsStore.persist.hasHydrated());
-
-  useEffect(() => useNotificationsStore.persist.onFinishHydration(() => setNotificationsReady(true)), []);
+  const status = useSession((s) => s.status);
+  const queryClient = useQueryClient();
 
   useEffect(() => {
-    if (!settingsReady || !notificationsReady) return;
-    void setupNotifications().then(() => {
-      // Push tokens can rotate: refresh the company registration on every launch.
-      if (useNotificationsStore.getState().companyPushToken) void registerCompanyNotices();
-    });
-  }, [settingsReady, notificationsReady]);
-
-  useEffect(() => {
-    const subscription = Notifications.addNotificationResponseReceivedListener(() => router.navigate('/'));
-    return () => subscription.remove();
+    void setupNotifications();
   }, []);
+
+  useEffect(() => {
+    if (status === 'signedIn') void registerThisPhone();
+  }, [status]);
+
+  useEffect(() => {
+    const received = Notifications.addNotificationReceivedListener(() =>
+      queryClient.invalidateQueries({ queryKey: ['feed'] }),
+    );
+    const tapped = Notifications.addNotificationResponseReceivedListener(() => {
+      void queryClient.invalidateQueries({ queryKey: ['feed'] });
+      router.navigate('/');
+    });
+    return () => {
+      received.remove();
+      tapped.remove();
+    };
+  }, [queryClient]);
 
   return null;
 }

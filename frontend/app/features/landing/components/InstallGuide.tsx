@@ -85,7 +85,7 @@ export function InstallGuide() {
             <div>
               <h2 className="text-h4 text-foreground">Sur Android</h2>
               <p className="mt-1 text-body-sm text-foreground-secondary">
-                Navigateur protégé pour les liens reçus par SMS ou WhatsApp (« Ouvrir avec » ou « Partager »).
+                Pour les membres d'une entreprise : recevez une alerte quand une fausse page imite vos pages de connexion.
               </p>
             </div>
           </div>
