@@ -43,7 +43,7 @@ function DropdownMenuContent({
         align={align}
         className={cn(
           // `bg-popover`/`text-popover-foreground` aren't real tokens in
-          // this project's theme (see DESIGN-TOKENS.md) — they silently
+          // this project's theme (see app/app.css) — they silently
           // resolved to nothing, so every DropdownMenuContent in the app
           // rendered with a fully transparent background, letting
           // whatever was underneath (product cards, table rows…) bleed

@@ -3,6 +3,7 @@ import {
   ArrayMaxSize,
   IsArray,
   IsBoolean,
+  IsEmail,
   IsIn,
   IsInt,
   IsNotEmpty,
@@ -12,9 +13,13 @@ import {
   Max,
   MaxLength,
   Min,
+  ValidateIf,
 } from 'class-validator';
 
 const DOMAIN = /^(?!-)[a-z0-9-]+(\.[a-z0-9-]+)+$/;
+
+export const ALERT_WEBHOOK_URL =
+  /^https:\/\/(hooks\.slack\.com\/(services|triggers|workflows)\/|[a-z0-9-]+\.webhook\.office\.com\/|[a-z0-9.-]+\.logic\.azure\.com(:443)?\/)[\w\-./?=&%:]+$/i;
 
 export class CreateProtectedBrandDto {
   @IsString()
@@ -109,6 +114,29 @@ export class UpdateOrganizationGuardSettingsDto {
   @IsOptional()
   @IsIn(['fr', 'en', 'ar', 'aeb'])
   default_language?: string;
+
+  /** Security team mailbox for imitation alerts; null or '' turns email alerts off. */
+  @IsOptional()
+  @ValidateIf((_, value) => value !== null && value !== '')
+  @IsEmail()
+  @MaxLength(254)
+  alert_email?: string | null;
+}
+
+/** Slack or Microsoft Teams incoming webhook (https, known hosts only: no SSRF). */
+export class ConnectOrganizationAlertWebhookDto {
+  @IsString()
+  @MaxLength(500)
+  @Matches(ALERT_WEBHOOK_URL, {
+    message:
+      'Use a Slack (hooks.slack.com) or Microsoft Teams (webhook.office.com / logic.azure.com) webhook URL',
+  })
+  url: string;
+}
+
+export class RecordGuardOverrideDto {
+  @IsIn(['warn', 'block'])
+  verdict_action: 'warn' | 'block';
 }
 
 export class EnrollGuardDto {

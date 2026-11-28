@@ -1,0 +1,22 @@
+{{#> layout title=(t 'email.guard_company_alert.title')}}
+  <div class='iconBadge'><img src='cid:icon-security' alt='' /></div>
+  <span class='eyebrow'>{{t 'email.guard_company_alert.eyebrow'}}</span>
+  <h1 class='heading'>{{t 'email.guard_company_alert.title'}}</h1>
+  {{#if isTest}}
+    <div class='note'>{{t 'email.guard_company_alert.test_banner'}}</div>
+  {{/if}}
+  <p class='lead'>{{t 'email.guard_company_alert.message' organization=organizationName}}</p>
+  <div class='note'>
+    {{t
+      'email.guard_company_alert.details'
+      fake=fakeDomain
+      imitated=imitatedDomain
+      count=blockCount
+      time=(dayjs firstSeenAt)
+    }}
+  </div>
+  <p class='lead'>{{t 'email.guard_company_alert.advice'}}</p>
+  {{> button-ghost href=consoleLink label=(t 'email.guard_company_alert.cta')}}
+  <p class='fineprint'>{{t 'email.guard_company_alert.privacy'}}</p>
+  <p class='fineprint'>{{t 'email.guard_company_alert.footer'}}</p>
+{{/layout}}

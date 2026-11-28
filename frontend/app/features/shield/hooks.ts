@@ -4,6 +4,7 @@ import {
   type FeedbackListParams,
   type GuardAiModel,
   type GuardPolicyPayload,
+  type OrganizationGuardSettings,
   type OrganizationGuardSettingsPayload,
   type ProtectedBrandPayload,
   shieldAdminApi,
@@ -122,6 +123,28 @@ export function useDisconnectOrganizationAiKey(orgId: number | null) {
     mutationFn: () => shieldOrgApi.disconnectAiKey(orgId as number),
     onSuccess: (settings) => queryClient.setQueryData([...ORG, orgId, "settings"], settings),
   });
+}
+
+/** Webhook calls return only the hint: patch it into the cached settings. */
+function useAlertWebhookMutation<T>(orgId: number | null, call: (orgId: number, input: T) => Promise<{ alert_webhook_hint: string | null }>) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: T) => call(orgId as number, input),
+    onSuccess: ({ alert_webhook_hint }) =>
+      queryClient.setQueryData<OrganizationGuardSettings>([...ORG, orgId, "settings"], (settings) =>
+        settings ? { ...settings, alert_webhook_hint } : settings,
+      ),
+  });
+}
+
+export const useConnectOrganizationAlertWebhook = (orgId: number | null) =>
+  useAlertWebhookMutation<string>(orgId, (id, url) => shieldOrgApi.connectAlertWebhook(id, url));
+
+export const useDisconnectOrganizationAlertWebhook = (orgId: number | null) =>
+  useAlertWebhookMutation<void>(orgId, (id) => shieldOrgApi.disconnectAlertWebhook(id));
+
+export function useSendTestCompanyAlert(orgId: number | null) {
+  return useMutation({ mutationFn: () => shieldOrgApi.sendTestAlert(orgId as number) });
 }
 
 export function useOrganizationGuardStats(orgId: number | null, days: number) {

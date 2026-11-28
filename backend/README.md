@@ -2,7 +2,7 @@
 
 NestJS 11 + TypeORM + PostgreSQL + Redis/BullMQ + MinIO/S3 + Mailpit + Swagger/Scalar + Docker.
 
-A production-ready base for a backend with a backoffice and a customer-facing app: authentication, users, roles and permissions, teams, OAuth, notifications, files, API keys and runtime settings are already in place. Add your own business domains on top (see [module-structre.md](module-structre.md)).
+A production-ready base for a backend with a backoffice and a customer-facing app: authentication, users, roles and permissions, teams, OAuth, notifications, files, API keys and runtime settings are already in place. Business domains live under `src/modules/<domain>/<subdomain>/`; Cho9chmen's guard is in `src/modules/security/shield/`.
 
 ## What's included
 

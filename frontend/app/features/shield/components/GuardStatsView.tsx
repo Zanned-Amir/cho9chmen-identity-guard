@@ -48,10 +48,11 @@ export function GuardStatsView({
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <KPICard title="Vérifications de pages sensibles" value={number(totals?.checks ?? 0)} />
         <KPICard title="Saisies bloquées" value={number(totals?.blocks ?? 0)} change={`${blockRate} %`} comparisonLabel="des vérifications" positive={false} />
         <KPICard title="Avertissements" value={number(totals?.warnings ?? 0)} />
+        <KPICard title="« Continuer quand même »" value={number(totals?.overrides ?? 0)} />
         <KPICard title="Temps de décision moyen" value={`${totals?.average_latency_ms ?? 0} ms`} />
       </div>
 

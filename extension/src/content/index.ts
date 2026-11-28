@@ -74,6 +74,7 @@ function applyVerdict(v: GuardVerdict) {
       onContinue: () => {
         overridden = true;
         hideBlockScreen();
+        void sendGuardMessage({ type: 'guard:override' });
       },
       onReportMistake: () => reportGuardMistake(v),
     });

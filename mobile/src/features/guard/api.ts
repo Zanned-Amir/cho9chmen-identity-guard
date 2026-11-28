@@ -67,3 +67,11 @@ export const sendGuardFeedback = (
     choice,
     verdict_action: verdictAction,
   });
+
+/** "Continue anyway" on a block screen: one more in the company's daily counter. No page, no user. */
+export const sendGuardOverride = (apiBase: string, enrollmentCode: string | null) =>
+  postGuardJson<{ received: boolean }>(
+    `${apiBase}/security/shield/override`,
+    { verdict_action: 'block' },
+    enrollmentCode ? { 'x-guard-enrollment': enrollmentCode } : {},
+  );

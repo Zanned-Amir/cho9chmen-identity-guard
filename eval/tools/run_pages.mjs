@@ -97,13 +97,15 @@ async function postAnalyzePage(body, mode) {
   return { verdict: json.data ?? json, ms };
 }
 
-export async function runPageSet(set, { modes = ['rules', 'ai', 'full'], screenshots = false, limit } = {}) {
+export async function runPageSet(set, { modes = ['rules', 'ai', 'full'], screenshots = false, limit, every } = {}) {
   if (set === 'test') {
     const frozen = verifyTestFrozen();
     if (!frozen.ok) throw new Error(`Refusing to run: ${frozen.reason}`);
   }
   let pages = JSON.parse(readFileSync(join(ROOT, set, 'pages.json'), 'utf8'));
   if (limit) pages = pages.slice(0, limit);
+  // Fixed, mixed subset for costly comparisons (e.g. a second model): every Nth page.
+  if (every) pages = pages.filter((_, n) => n % every === 0);
   const shooter = screenshots ? await openScreenshotter() : null;
   const rows = [];
   try {

@@ -1,7 +1,7 @@
 import { hostnameOf, matchesDomain } from '../shared/domain';
 import { resolveLanguage, t } from '../shared/i18n';
 import type { GuardMessage, GuardSettings, GuardVerdict, PageContext, PageFacts } from '../shared/types';
-import { fetchOfficialDomains, postAnalyzePage, postCheckPage, postEnroll, postFeedback } from './api';
+import { fetchOfficialDomains, postAnalyzePage, postCheckPage, postEnroll, postFeedback, postOverride } from './api';
 
 declare const __GUARD_API_URL__: string;
 
@@ -153,6 +153,12 @@ async function sendGuardFeedback(message: Extract<GuardMessage, { type: 'guard:f
   return postFeedback(settings.apiBase, domain, message.choice, message.verdictAction);
 }
 
+async function sendGuardOverride() {
+  const settings = await getSettings();
+  const headers: Record<string, string> = settings.enrollmentCode ? { 'x-guard-enrollment': settings.enrollmentCode } : {};
+  return postOverride(settings.apiBase, headers);
+}
+
 async function handleGuardMessage(message: GuardMessage, sender: chrome.runtime.MessageSender): Promise<unknown> {
   switch (message.type) {
     case 'guard:check-page':
@@ -177,6 +183,8 @@ async function handleGuardMessage(message: GuardMessage, sender: chrome.runtime.
       return enrollGuard(message.code);
     case 'guard:feedback':
       return sendGuardFeedback(message);
+    case 'guard:override':
+      return sendGuardOverride();
   }
 }
 

@@ -47,3 +47,8 @@ export function postFeedback(apiBase: string, domain: string, choice: FeedbackCh
     {},
   );
 }
+
+/** "Continue anyway" on a block screen: a company counter, nothing about the page or the user. */
+export function postOverride(apiBase: string, headers: Record<string, string>) {
+  return postJson<{ received: boolean }>(`${apiBase}/security/shield/override`, { verdict_action: 'block' }, headers);
+}

@@ -42,6 +42,11 @@ const newEnrollmentCode = () => randomBytes(5).toString('hex').toUpperCase();
 @Injectable()
 export class GuardConfigService implements OnModuleInit {
   private policy: GuardPolicy | null = null;
+  /** Company name (as registered in the rule engine) → company, for imitation alerts. */
+  private readonly orgByBrandName = new Map<
+    string,
+    { organization_id: number; login_domains: string[] }
+  >();
   private readonly orgByCode = new Map<
     string,
     OrganizationGuardSettings & { organization_name: string }
@@ -164,7 +169,14 @@ export class GuardConfigService implements OnModuleInit {
         })),
     ]);
     this.orgByCode.clear();
+    this.orgByBrandName.clear();
     for (const o of orgs) {
+      if (o.login_domains.length > 0) {
+        this.orgByBrandName.set(o.organization?.name ?? `Organization ${o.organization_id}`, {
+          organization_id: o.organization_id,
+          login_domains: o.login_domains,
+        });
+      }
       this.orgByCode.set(o.enrollment_code, {
         ...o,
         organization_name: o.organization?.name ?? '',
@@ -289,6 +301,11 @@ export class GuardConfigService implements OnModuleInit {
       { organization_id: organizationId },
       { ai_key_status: 'rejected', ai_key_checked_at: new Date() }
     );
+  }
+
+  /** The company whose own login a verdict says is being imitated, if any. */
+  findOrganizationByImitatedBrand(brand: string | null) {
+    return brand ? (this.orgByBrandName.get(brand) ?? null) : null;
   }
 
   /** Company settings for an enrolled extension, or null for personal users. */

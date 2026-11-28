@@ -25,6 +25,7 @@ export type I18nTranslations = {
             "organization_invitation": string;
             "helpdesk_ticket_reply": string;
             "helpdesk_ticket_resolved": string;
+            "guard_company_alert": string;
         };
         "welcome": {
             "eyebrow": string;
@@ -222,6 +223,17 @@ export type I18nTranslations = {
         };
         "footer_text": string;
         "all_rights_reserved": string;
+        "guard_company_alert": {
+            "eyebrow": string;
+            "title": string;
+            "test_banner": string;
+            "message": string;
+            "details": string;
+            "privacy": string;
+            "advice": string;
+            "cta": string;
+            "footer": string;
+        };
     };
     "telegram": {
         "messages": {

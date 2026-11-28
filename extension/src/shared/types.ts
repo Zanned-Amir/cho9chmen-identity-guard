@@ -46,7 +46,8 @@ export type GuardMessage =
   | { type: 'guard:get-settings' }
   | { type: 'guard:save-settings'; settings: Partial<GuardSettings> }
   | { type: 'guard:enroll'; code: string }
-  | { type: 'guard:feedback'; domain: string; choice: FeedbackChoice; verdictAction: GuardAction };
+  | { type: 'guard:feedback'; domain: string; choice: FeedbackChoice; verdictAction: GuardAction }
+  | { type: 'guard:override' };
 
 /** "Cho9chmen got this wrong": only the domain, the verdict shown and the user's choice are sent. */
 export type FeedbackChoice = 'legitimate' | 'should_block';

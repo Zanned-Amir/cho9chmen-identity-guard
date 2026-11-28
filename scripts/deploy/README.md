@@ -13,7 +13,7 @@ apart from them on every axis:
 | PM2 | its own daemon (user `cho9chmen`): `cho9chmen-api`, `cho9chmen-web` | `ubuntu`'s PM2 |
 | App ports | API `3110`, web `4110` | 3000, 3001, 4000, 4001 |
 | Docker | project `cho9chmen-prod`: Postgres `5442`, Redis `6390`, MinIO `9010`/`9011`, Mailpit `1035`/`8035` (all `127.0.0.1`) | 5432/5433, 6379/6380, 9000–9003, 1025/8025 |
-| Nginx | `cho9chmen.tech`, `www.`, `api.`, `s3.` vhosts | their own vhosts |
+| Nginx | `cho9chmen.tech`, `www.`, `api.`, `s3.`, `smtp.dev.` vhosts | their own vhosts |
 
 The eval/demo phishing test pages (`eval/demo`) are **never** deployed (hackathon rule).
 
@@ -31,8 +31,8 @@ pm2 logs cho9chmen-api
 cd ~/app && ./scripts/deploy/deploy.sh   # manual deploy (after git pull)
 ```
 
-Mail (backoffice 2FA codes) goes to Mailpit: `ssh -L 8035:127.0.0.1:8035 sbh`,
-then http://localhost:8035. MinIO console: `ssh -L 9011:127.0.0.1:9011 sbh`.
+Mail (backoffice 2FA codes, security-team alerts) goes to Mailpit, never to real inboxes:
+https://smtp.dev.cho9chmen.tech (login = `MAILPIT_UI_AUTH` in `backend/.env.docker.prod`). MinIO console: `ssh -L 9011:127.0.0.1:9011 sbh`.
 
 Rollback: revert the commit on `main` and push. The deployed commits are listed in
 `~/app/logs/.deploy-history`.
@@ -89,11 +89,12 @@ sudo env PATH="$PATH:/usr/bin" pm2 startup systemd -u cho9chmen --hp /home/cho9c
 
 ```bash
 cd /home/cho9chmen/app/scripts/deploy/nginx
-for f in cho9chmen.tech api.cho9chmen.tech s3.cho9chmen.tech; do
+for f in cho9chmen.tech api.cho9chmen.tech s3.cho9chmen.tech smtp.dev.cho9chmen.tech; do
   sudo cp "$f.conf" /etc/nginx/sites-available/ && sudo ln -sf "/etc/nginx/sites-available/$f.conf" /etc/nginx/sites-enabled/
 done
 sudo nginx -t && sudo systemctl reload nginx
 sudo certbot --nginx -d cho9chmen.tech -d www.cho9chmen.tech -d api.cho9chmen.tech -d s3.cho9chmen.tech
+sudo certbot --nginx --cert-name smtp.dev.cho9chmen.tech -d smtp.dev.cho9chmen.tech
 ```
 
 **6. GitHub Actions access**

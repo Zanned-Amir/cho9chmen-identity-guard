@@ -17,6 +17,7 @@ interface DayRow {
   warnings: number;
   blocks: number;
   ai_calls: number;
+  overrides: number;
   total_latency_ms: string;
 }
 
@@ -60,6 +61,21 @@ export class GuardStatsService {
     }
   }
 
+  /** "Continue anyway" tap: one more in today's company counter, nothing else. */
+  async recordGuardOverride(organizationId: number | null) {
+    try {
+      await this.stats.query(
+        `INSERT INTO shield_daily_stats (day, organization_id, overrides)
+         VALUES (CURRENT_DATE, $1, 1)
+         ON CONFLICT (day, organization_id) DO UPDATE SET overrides = shield_daily_stats.overrides + 1`,
+        [organizationId ?? 0]
+      );
+    } catch (error) {
+      this.logger.warn(`Could not record override: ${(error as Error).message}`);
+    }
+    return { received: true };
+  }
+
   /** Totals and per-day series; scoped to one company, or the whole platform. */
   async getGuardStats(scope: { organization_id?: number }, days = 30) {
     const params = [days, scope.organization_id ?? null];
@@ -70,7 +86,7 @@ export class GuardStatsService {
       this.stats.query(
         `SELECT to_char(s.day, 'YYYY-MM-DD') AS day,
                 SUM(s.checks)::int AS checks, SUM(s.warnings)::int AS warnings, SUM(s.blocks)::int AS blocks,
-                SUM(s.ai_calls)::int AS ai_calls, SUM(s.total_latency_ms)::bigint AS total_latency_ms
+                SUM(s.ai_calls)::int AS ai_calls, SUM(s.overrides)::int AS overrides, SUM(s.total_latency_ms)::bigint AS total_latency_ms
            FROM shield_daily_stats s
           WHERE ${where}
           GROUP BY s.day ORDER BY s.day ASC`,
@@ -96,6 +112,7 @@ export class GuardStatsService {
         warnings: sum('warnings'),
         blocks: sum('blocks'),
         ai_calls: sum('ai_calls'),
+        overrides: sum('overrides'),
         average_latency_ms: checks ? Math.round(sum('total_latency_ms') / checks) : 0,
       },
       per_day: rows.map((r) => ({

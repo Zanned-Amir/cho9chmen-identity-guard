@@ -15,6 +15,8 @@ AI makes pixel-perfect clones of bank, wallet and telecom login pages in minutes
 - **Learns from mistakes:** users can say « C'est une erreur » on a block or warning, or report a fake page from the popup; only the domain is counted, and our team reviews it in the backoffice.
 - **Private by design:** typed values never leave the device; pages are sent to the server only when an unknown domain shows a credential field; no browsing history is stored.
 
+Live: **https://cho9chmen.tech** · API: `https://api.cho9chmen.tech/api`
+
 How it works in detail: [`docs/HOW-IT-WORKS.md`](docs/HOW-IT-WORKS.md) · brand kit: [`docs/brand/`](docs/brand/) · evidence: [`eval/`](eval/)
 
 ## Repository
@@ -25,6 +27,7 @@ frontend/    Web app: platform backoffice (/backoffice) and enterprise console (
 extension/   Chrome extension (Manifest V3): credential firewall, block screen, code/card guard, popup
 mobile/      Android app (Expo): protected browser for links from SMS / WhatsApp ("Open with" / Share)
 eval/        Frozen test set, dev set, evaluation scripts, results.md
+scripts/     dev.sh (local stack), demo.sh (video), deploy/ (CI/CD to cho9chmen.tech)
 docs/        How it works, brand kit
 ```
 

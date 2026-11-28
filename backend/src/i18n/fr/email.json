@@ -17,7 +17,8 @@
     "telegram_otp": "Votre code de vérification Telegram",
     "organization_invitation": "Invitation à rejoindre une organisation",
     "helpdesk_ticket_reply": "Nouvelle réponse à votre demande",
-    "helpdesk_ticket_resolved": "Votre demande a été résolue"
+    "helpdesk_ticket_resolved": "Votre demande a été résolue",
+    "guard_company_alert": "Alerte : une page imite la connexion de votre entreprise"
   },
   "welcome": {
     "eyebrow": "Votre compte est prêt",
@@ -214,5 +215,16 @@
     "otp_label": "Votre code de vérification"
   },
   "footer_text": "Ceci est un message automatisé, veuillez ne pas répondre à cet e-mail.",
-  "all_rights_reserved": "Tous les droits réservés."
+  "all_rights_reserved": "Tous les droits réservés.",
+  "guard_company_alert": {
+    "eyebrow": "Cho9chmen Identity Guard",
+    "title": "Une fausse page imite votre connexion",
+    "test_banner": "Ceci est une alerte de test envoyée depuis votre console. Aucune page n'a été bloquée.",
+    "message": "Cho9chmen a arrêté une page qui imite la connexion de {organization}, avant que quelqu'un n'y tape son mot de passe.",
+    "details": "Fausse adresse : {fake} • Imite : {imitated} • Détections depuis la dernière alerte : {count} • Première détection : {time}",
+    "privacy": "Cette alerte ne contient aucun nom d'employé, aucun appareil et aucun historique de navigation : seulement la fausse adresse et un nombre.",
+    "advice": "Conseil : prévenez vos équipes que cette adresse est fausse et demandez son retrait à l'hébergeur ou au registraire.",
+    "cta": "Ouvrir la console",
+    "footer": "Vous recevez cet e-mail car cette adresse est le contact sécurité de votre entreprise dans Cho9chmen."
+  }
 }

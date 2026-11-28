@@ -1,5 +1,5 @@
 // Runs the whole evaluation and writes eval/results.md.
-//   node --experimental-strip-types tools/run_eval.mjs dev|test [--screenshots] [--no-pages] [--limit N]
+//   node --experimental-strip-types tools/run_eval.mjs dev|test [--screenshots] [--no-pages] [--limit N] [--every N] [--modes rules,ai,full] [--model <id>]
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,7 +34,7 @@ if (!args.includes('--no-pages')) {
   try {
     pages = flag('--bridge-in')
       ? runPageSetFromResponses(set, modesArg ?? ['rules'], JSON.parse(readFileSync(flag('--bridge-in'), 'utf8')))
-      : await runPageSet(set, { screenshots, limit, ...(modesArg ? { modes: modesArg } : {}) });
+      : await runPageSet(set, { screenshots, limit, every: Number(flag('--every')) || undefined, ...(modesArg ? { modes: modesArg } : {}) });
   } catch (e) {
     pageError = e.message;
   }
@@ -45,9 +45,11 @@ const now = new Date().toISOString();
 const lines = [];
 lines.push(`## Run on the ${set.toUpperCase()} set: ${now}`, '');
 lines.push(`- Test-set hash: \`${frozen.combined}\` (${frozen.ok ? 'intact' : 'CHANGED'})`);
-lines.push(`- Screenshots sent to the AI: ${screenshots ? 'yes' : 'no (text only)'}${limit ? ` · limited to the first ${limit} pages` : ''}`);
+lines.push(`- Screenshots sent to the AI: ${screenshots ? 'yes' : 'no (text only)'}${limit ? ` · limited to the first ${limit} pages` : ''}${flag('--every') ? ` · every ${flag('--every')}th page only` : ''}`);
 if (pages?.bridge) lines.push('- Page requests sent from a browser on the API machine (bridge run); latency is measured in that browser.');
 if (modesArg) lines.push(`- Modes run: ${modesArg.join(', ')}`);
+// The API reads its model from the guard policy, so the runner is told which one was set.
+if (flag('--model')) lines.push(`- AI model (guard policy): \`${flag('--model')}\``);
 lines.push('');
 
 lines.push('### Code / card / ID guard (on-device, no AI)', '');

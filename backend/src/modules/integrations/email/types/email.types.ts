@@ -143,6 +143,17 @@ export interface OrganizationInvitationEmailContext extends BaseEmailContext {
   invitationLink: string;
 }
 
+/** Identity Guard: a page imitating the company's login was blocked (counts only, no employee). */
+export interface GuardCompanyAlertEmailContext extends BaseEmailContext {
+  organizationName: string;
+  fakeDomain: string;
+  imitatedDomain: string;
+  blockCount: number;
+  firstSeenAt: string;
+  consoleLink: string;
+  isTest: boolean;
+}
+
 /**
  * Union type for all email contexts
  */
@@ -164,7 +175,8 @@ export type EmailContext =
   | OrganizationInvitationEmailContext
   | HelpdeskTicketReplyEmailContext
   | HelpdeskTicketResolvedEmailContext
-  | TelegramOTPEmailContext;
+  | TelegramOTPEmailContext
+  | GuardCompanyAlertEmailContext;
 
 export const EMAIL_TEMPLATES = {
   welcome: 'welcome',
@@ -185,6 +197,7 @@ export const EMAIL_TEMPLATES = {
   helpdeskTicketReply: 'helpdesk-ticket-reply',
   helpdeskTicketResolved: 'helpdesk-ticket-resolved',
   telegramOtp: 'telegram-otp',
+  guardCompanyAlert: 'guard-company-alert',
 } as const;
 
 /**
@@ -237,10 +250,12 @@ export const EMAIL_SUBJECTS = {
   helpdeskTicketReply: 'subjects.helpdesk_ticket_reply',
   helpdeskTicketResolved: 'subjects.helpdesk_ticket_resolved',
   telegramOtp: 'subjects.telegram_otp',
+  guardCompanyAlert: 'subjects.guard_company_alert',
 } as const;
 
 export const TEMPLATE_SUBJECT_MAP: Record<EmailTemplateType, string> = {
   [EMAIL_TEMPLATES.telegramOtp]: EMAIL_SUBJECTS.telegramOtp,
+  [EMAIL_TEMPLATES.guardCompanyAlert]: EMAIL_SUBJECTS.guardCompanyAlert,
   [EMAIL_TEMPLATES.welcome]: EMAIL_SUBJECTS.welcome,
   [EMAIL_TEMPLATES.passwordReset]: EMAIL_SUBJECTS.passwordReset,
   [EMAIL_TEMPLATES.passwordResetOTP]: EMAIL_SUBJECTS.passwordResetOTP,

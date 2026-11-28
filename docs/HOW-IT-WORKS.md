@@ -1,10 +1,10 @@
 # How Cho9chmen Identity Guard works
 
-A guide for the team: what each part does, how a decision is made, where the code lives, how to run it, and what's left. Read this first, then `CLAUDE.md` (rules), `docs/brand/` (design) and `eval/README.md` (evidence).
+A guide for the team: what each part does, how a decision is made, where the code lives, how to run it, and what's left. Read this first, then `docs/brand/` (design) and `eval/README.md` (evidence).
 
 > **One sentence:** when someone is about to type a password, a one-time code, a card number or an ID number, Cho9chmen checks whether the page (or the chat) is safe, blocks the fake ones *before* anything is typed, and explains why in Darja, French or English.
 
-Track: **Protection** · asset: **identities**. We don't scan messages, run threat feeds, audit accounts or handle incidents (other tracks). See `CLAUDE.md` → Scope.
+Track: **Protection** · asset: **identities**. We don't scan messages, run threat feeds, audit accounts or handle incidents (other tracks).
 
 ---
 
@@ -96,6 +96,7 @@ flowchart TD
 | `POST /api/security/shield/analyze-page` | Unknown domain with a credential field | + `visible_text` (≤ 4,000 chars), `form_action_domain`, `field_kinds`, optional `screenshot_base64` (JPEG/PNG/WebP, ≤ ~2 MB) | Only if rules don't decide |
 | `GET /api/security/shield/brands` | At startup, to stay silent on official sites | – | – |
 | `POST /api/security/shield/enroll` | Employee joins a company with a code | `{ code }` | – |
+| `POST /api/security/shield/override` | User taps « Continuer quand même » on a block screen | `{ verdict_action: "block" }` + enrollment header; adds 1 to the company's daily `overrides` counter (no domain, no user) | – |
 | `POST /api/security/shield/feedback` | User taps « C'est une erreur » (block screen, warning banner) or « Signaler cette page comme fausse » (popup) | `domain` (bare hostname, never a URL), `choice` (`legitimate` \| `should_block`), `verdict_action` | – |
 
 Header `x-guard-enrollment: <code>` applies a company's policy. Header `x-guard-eval-mode: rules|ai|full` is for `eval/` only and is ignored unless `GUARD_EVAL_MODE_ENABLED=true`.
@@ -172,6 +173,14 @@ A company can use **its own Anthropic key** for its employees' page analyses, in
 
 A Claude Pro subscription has no API access; Max, Ultra and Team plans include monthly API credits once a Console organization is linked, so their key works here.
 
+### Security team alerts ("a page is imitating your company")
+- **Trigger:** any warn/block verdict whose imitated brand is a company's own login domains (`shield.service.ts` → `alertImitatedCompany`). It fires whoever hit the page, enrolled employee or not: the alert is about the attack, not the person.
+- **Content:** fake domain, the company domain it imitates, number of detections, first seen. **Never** an employee, device, IP or page URL.
+- **Channels:** email to `alert_email` (template `guard-company-alert.hbs`, Mailpit in dev) and an optional Slack / Teams webhook (stored AES-256-GCM encrypted, hosts allowlisted: `hooks.slack.com`, `*.webhook.office.com`, `*.logic.azure.com`; https only, no redirects).
+- **Throttle:** at most one alert per fake domain per company per hour; detections in between are summed into the next alert. Counters live in memory (`guard-alert.service.ts`), so a restart resets them.
+- Endpoints: `PATCH …/organization/settings` (`alert_email`), `PUT`/`DELETE …/organization/alert-webhook`, `POST …/organization/alerts/test` (one per 30 s).
+- "Continue anyway" is **not** an alert: it's the `overrides` count on the dashboard. Telling IT *who* continued would be per-user monitoring, which we refuse.
+
 ## 6. Web app (`frontend/`)
 
 React 19 · React Router 8 · Tailwind 4 · React Query · CASL. Same conventions as tout-est-casa.
@@ -186,7 +195,7 @@ React 19 · React Router 8 · Tailwind 4 · React Query · CASL. Same convention
 | `/backoffice/team/…`, `/backoffice/developer` | Our team | Team, roles, sessions, API keys (from the starter) |
 | `/org/auth/login`, `/org/select` | Company IT admin | Sign in, pick the company |
 | `/org/overview` | Company IT admin | Weekly protection summary (**counts only**) |
-| `/org/protection` | Company IT admin | Company login domains (webmail, VPN, ERP), warn/block mode, language, and **their own AI key** (paste → *Connecter*) |
+| `/org/protection` | Company IT admin | Company login domains (webmail, VPN, ERP), warn/block mode, language, **security team alerts** (email + Slack/Teams webhook, *Envoyer une alerte de test*), and **their own AI key** (paste → *Connecter*) |
 | `/org/enrollment` | Company IT admin | Enrollment code that connects employees' extensions |
 | `/org/members` | Company IT admin | Who can manage the console |
 
@@ -235,21 +244,37 @@ Quick manual test: `POST /api/security/shield/analyze-page` with `{"url":"https:
 
 ---
 
+### Production (cho9chmen.tech)
+
+A push to `main` runs CI (typechecks, builds, frozen-test-set check, chat-guard dev run), then deploys to our server.
+
+| What | Where |
+|---|---|
+| Web app | https://cho9chmen.tech (`www` redirects) |
+| API | https://api.cho9chmen.tech/api (health: `/api/health`) |
+| Files (MinIO) | https://s3.cho9chmen.tech |
+| Extension built for production | Actions → Deploy run → artifact `cho9chmen-extension` |
+
+Swagger is off in production; the eval ablation header is refused; the fake demo pages are never deployed. Server layout, ports and setup: `scripts/deploy/README.md`.
+
+---
+
 ## 10. Status and what's left (deadline 29/11 10:00, target 09:30)
 
 | Item | Status |
 |---|---|
 | Brand registry, policy, company settings, stats (API + web) | ✅ |
-| `check-page`, `analyze-page` (rules + Claude + claim-vs-location + fallbacks) | ✅ (AI layer blocked by an **invalid API key**: fix `ANTHROPIC_API_KEY`) |
+| `check-page`, `analyze-page` (rules + Claude + claim-vs-location + fallbacks) | ✅ live with Claude Haiku 5.5 locally (key not yet on the production server) |
 | On-device code/card/ID detector | ✅ |
 | Test set frozen, dev set, eval scripts, ablation | ✅ |
-| Rules-only dev result | ✅ in `eval/results.md` (visual-only clones are missed by rules: that's what the AI layer is for) |
-| Full / AI-only results with screenshots | ❌ needs the API key |
+| Dev tuning runs + Haiku vs Opus comparison | ✅ in `eval/results.md` |
+| Held-out test run (rules / AI / full, screenshots) | ✅ done once, 2026-11-28 17:45 UTC; numbers in `eval/results.md` and the written report §7 |
 | **Chrome extension** (firewall, block screen, banners, popup, 4 languages) | ✅ load `extension/dist` unpacked |
 | Root `README.md` with the disclosure list | ✅ (update it when you add a model, API, dataset, font or template) |
 | Out-of-scope routes off (billing, helpdesk, scans, threat-intel, simulations: modules not registered, routes return 404) | ✅ |
 | Blind chat set written by a teammate (~30 cases) | ❌ |
 | « Got this wrong » feedback (extension, mobile, `/backoffice/shield/feedback`) | ✅ |
+| Production deploy (CI/CD on `main`, https://cho9chmen.tech) | ✅ (AI layer off there until `ANTHROPIC_API_KEY` is set on the server) |
 | Mobile protected browser | ✅ built (`mobile/README.md`); test on a phone / emulator |
 | Demo kit: `./scripts/demo.sh` + shot list `docs/DEMO-VIDEO.md` | ✅ |
 | Record the demo video (≤ 3 min); written report draft `docs/WRITTEN-REPORT.md` → official template; slides | ❌ |

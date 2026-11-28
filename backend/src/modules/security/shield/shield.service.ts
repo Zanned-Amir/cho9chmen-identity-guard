@@ -9,6 +9,7 @@ import { SCAN_VERDICT, type ScanVerdict } from '../security.types';
 import type { AnalyzePageDto } from './dto/analyze-page.dto';
 import type { CheckPageDto, GuardLanguage } from './dto/check-page.dto';
 import type { GuardPolicy } from './entities/guard-policy.entity';
+import { GuardAlertService } from './guard-alert.service';
 import { GuardConfigService } from './guard-config.service';
 import { buildGuardMessage } from './guard-messages';
 import { GuardStatsService } from './guard-stats.service';
@@ -27,6 +28,7 @@ const URL_SIGNALS = new Set([
 
 const RATE_LIMIT = 300;
 const AI_RATE_LIMIT = 30;
+const OVERRIDE_RATE_LIMIT = 20;
 const RATE_WINDOW_MS = 60_000;
 const CACHE_TTL_MS = 10 * 60_000;
 const AI_BLOCK_CONFIDENCE = 70;
@@ -80,6 +82,7 @@ const siteOf = (domain: string) => {
 @Injectable()
 export class ShieldService {
   private readonly hits = new Map<string, { count: number; since: number }>();
+  private readonly overrideHits = new Map<string, { count: number; since: number }>();
   private readonly aiHits = new Map<string, { count: number; since: number }>();
   private readonly cache = new Map<string, { at: number; value: ShieldVerdict }>();
   private readonly evalModeEnabled: boolean;
@@ -89,6 +92,7 @@ export class ShieldService {
     private readonly config: GuardConfigService,
     private readonly stats: GuardStatsService,
     private readonly pageAnalyzer: PageAnalyzerService,
+    private readonly alerts: GuardAlertService,
     configService: ConfigService
   ) {
     this.evalModeEnabled = configService.get<string>('GUARD_EVAL_MODE_ENABLED') === 'true';
@@ -98,6 +102,11 @@ export class ShieldService {
   resolveGuardEvalMode(value?: string): GuardEvalMode | null {
     if (!this.evalModeEnabled || !value || !EVAL_MODES.has(value)) return null;
     return value as GuardEvalMode;
+  }
+
+  /** Rate-limited so a script can't inflate a company's counter cheaply. */
+  enforceOverrideRateLimit(ip: string) {
+    this.enforceRateLimit(this.overrideHits, ip, OVERRIDE_RATE_LIMIT);
   }
 
   async checkShieldPage(
@@ -494,6 +503,7 @@ export class ShieldService {
     aiCalled: boolean,
     started: number
   ) {
+    this.alertImitatedCompany(value);
     return this.stats.recordGuardCheck({
       organization_id: org?.organization_id ?? null,
       action: value.action,
@@ -501,6 +511,19 @@ export class ShieldService {
       latency_ms: Date.now() - started,
       imitated_brand: value.impersonated_brand,
     });
+  }
+
+  /** Tells the imitated company's security team (fake domain + count, never who hit it). */
+  private alertImitatedCompany(value: ShieldVerdict) {
+    if (value.action === 'allow') return;
+    const company = this.config.findOrganizationByImitatedBrand(value.impersonated_brand);
+    if (!company || !value.impersonated_brand) return;
+    void this.alerts.recordCompanyImitation(
+      company.organization_id,
+      value.impersonated_brand,
+      value.domain,
+      company.login_domains[0] ?? value.official_domains[0] ?? ''
+    );
   }
 
   private enforceRateLimit(

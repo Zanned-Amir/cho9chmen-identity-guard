@@ -27,12 +27,15 @@ import { CheckPageDto } from './dto/check-page.dto';
 import { CreateGuardFeedbackDto } from './dto/guard-feedback.dto';
 import {
   ConnectOrganizationAiKeyDto,
+  ConnectOrganizationAlertWebhookDto,
   CreateProtectedBrandDto,
   EnrollGuardDto,
+  RecordGuardOverrideDto,
   UpdateGuardPolicyDto,
   UpdateOrganizationGuardSettingsDto,
   UpdateProtectedBrandDto,
 } from './dto/shield-admin.dto';
+import { GuardAlertService } from './guard-alert.service';
 import { GuardConfigService } from './guard-config.service';
 import { GuardFeedbackService } from './guard-feedback.service';
 import { GuardStatsService } from './guard-stats.service';
@@ -51,8 +54,23 @@ export class ShieldController {
   constructor(
     private readonly shield: ShieldService,
     private readonly config: GuardConfigService,
-    private readonly feedback: GuardFeedbackService
+    private readonly feedback: GuardFeedbackService,
+    private readonly stats: GuardStatsService
   ) {}
+
+  /** "Continue anyway" tap: counted per company per day. No domain, no user. */
+  @Public()
+  @HttpCode(200)
+  @Post('override')
+  recordGuardOverride(
+    @Body() _dto: RecordGuardOverrideDto,
+    @IpAddress() ip: string,
+    @Headers(ENROLLMENT_HEADER) enrollmentCode?: string
+  ) {
+    this.shield.enforceOverrideRateLimit(ip);
+    const org = this.config.findOrganizationByEnrollmentCode(enrollmentCode);
+    return this.stats.recordGuardOverride(org?.organization_id ?? null);
+  }
 
   /** "Cho9chmen got this wrong": domain + verdict + choice only, counted per domain. */
   @Public()
@@ -180,7 +198,8 @@ export class AdminShieldController {
 export class OrganizationShieldController {
   constructor(
     private readonly config: GuardConfigService,
-    private readonly stats: GuardStatsService
+    private readonly stats: GuardStatsService,
+    private readonly alerts: GuardAlertService
   ) {}
 
   @OrganizationPermissions('organization_security:read')
@@ -212,6 +231,29 @@ export class OrganizationShieldController {
   @Delete('ai-key')
   disconnectOrganizationAiKey(@CurrentOrganization() org: Organization) {
     return this.config.disconnectOrganizationAiKey(org);
+  }
+
+  /** Slack / Teams webhook for imitation alerts: stored encrypted, never returned. */
+  @OrganizationPermissions('organization_security:update')
+  @Put('alert-webhook')
+  connectOrganizationAlertWebhook(
+    @CurrentOrganization() org: Organization,
+    @Body() dto: ConnectOrganizationAlertWebhookDto
+  ) {
+    return this.alerts.connectOrganizationAlertWebhook(org, dto.url);
+  }
+
+  @OrganizationPermissions('organization_security:update')
+  @Delete('alert-webhook')
+  disconnectOrganizationAlertWebhook(@CurrentOrganization() org: Organization) {
+    return this.alerts.disconnectOrganizationAlertWebhook(org);
+  }
+
+  @OrganizationPermissions('organization_security:update')
+  @HttpCode(200)
+  @Post('alerts/test')
+  sendTestCompanyAlert(@CurrentOrganization() org: Organization) {
+    return this.alerts.sendTestCompanyAlert(org);
   }
 
   @OrganizationPermissions('organization_security:update')

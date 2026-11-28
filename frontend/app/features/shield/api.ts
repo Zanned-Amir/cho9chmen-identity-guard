@@ -54,7 +54,15 @@ export type GuardPolicyPayload = Partial<
 
 export interface GuardStats {
   days: number;
-  totals: { checks: number; warnings: number; blocks: number; ai_calls: number; average_latency_ms: number };
+  totals: {
+    checks: number;
+    warnings: number;
+    blocks: number;
+    ai_calls: number;
+    /** "Continue anyway" taps (a count only). */
+    overrides: number;
+    average_latency_ms: number;
+  };
   per_day: { day: string; checks: number; warnings: number; blocks: number; ai_calls: number }[];
   top_imitated_brands: { brand: string; count: number }[];
 }
@@ -73,13 +81,17 @@ export interface OrganizationGuardSettings {
   ai_model: GuardAiModel | null;
   ai_key_status: "connected" | "rejected" | null;
   ai_key_checked_at: string | null;
+  /** Security team mailbox for "a page is imitating your company" alerts. */
+  alert_email: string | null;
+  /** Slack / Teams webhook: only a hint is ever returned. */
+  alert_webhook_hint: string | null;
   updated_at: string;
 }
 
 export type GuardAiModel = "claude-haiku-5-5" | "claude-opus-5-5";
 
 export type OrganizationGuardSettingsPayload = Partial<
-  Pick<OrganizationGuardSettings, "login_domains" | "keywords" | "mode" | "allow_override" | "default_language">
+  Pick<OrganizationGuardSettings, "login_domains" | "keywords" | "mode" | "allow_override" | "default_language" | "alert_email">
 >;
 
 /** "Cho9chmen got this wrong" reports, aggregated per domain (no URL, no user). */
@@ -159,6 +171,18 @@ export const shieldOrgApi = {
   disconnectAiKey: (orgId: number) =>
     unwrap<OrganizationGuardSettings>(
       api.delete("/security/shield/organization/ai-key", { headers: { "x-organization-id": orgId } }),
+    ),
+  connectAlertWebhook: (orgId: number, url: string) =>
+    unwrap<{ alert_webhook_hint: string | null }>(
+      api.put("/security/shield/organization/alert-webhook", { url }, { headers: { "x-organization-id": orgId } }),
+    ),
+  disconnectAlertWebhook: (orgId: number) =>
+    unwrap<{ alert_webhook_hint: string | null }>(
+      api.delete("/security/shield/organization/alert-webhook", { headers: { "x-organization-id": orgId } }),
+    ),
+  sendTestAlert: (orgId: number) =>
+    unwrap<{ email: boolean; webhook: boolean }>(
+      api.post("/security/shield/organization/alerts/test", null, { headers: { "x-organization-id": orgId } }),
     ),
   getStats: (orgId: number, days: number) =>
     unwrap<GuardStats>(

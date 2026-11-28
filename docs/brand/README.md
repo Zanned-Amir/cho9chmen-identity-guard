@@ -7,7 +7,7 @@ Everything a teammate needs for slides, the video, Figma, the extension and the 
 | [COLORS.md](COLORS.md) | 60-30-10 rule, tokens, verdict colours, screen recipes, full scales, contrast |
 | [FONTS.md](FONTS.md) | Families, weights, files, how to load them in web, extension and mobile, licences |
 | [TYPOGRAPHY.md](TYPOGRAPHY.md) | Type scale, hierarchy recipes, writing style, Arabic and RTL |
-**Don't redraw or recolour the logo: use these files.** The colour and type rules are the same ones the code follows (root `CLAUDE.md` → Design, `frontend/app/app.css`).
+**Don't redraw or recolour the logo: use these files.** The colour and type rules are the same ones the code follows (`frontend/app/app.css`).
 
 ![Logo overview](logo-overview.png)
 

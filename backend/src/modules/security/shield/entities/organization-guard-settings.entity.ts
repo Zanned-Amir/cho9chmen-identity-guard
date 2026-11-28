@@ -56,4 +56,16 @@ export class OrganizationGuardSettings extends NumericTimestampedEntity {
 
   @Column({ type: 'timestamptz', nullable: true })
   ai_key_checked_at: Date | null;
+
+  /** Where "a page is imitating your company" alerts go (security team mailbox). */
+  @Column({ type: 'varchar', length: 254, nullable: true })
+  alert_email: string | null;
+
+  /** Slack / Teams incoming webhook, AES-256-GCM encrypted (the URL is a secret). Never returned. */
+  @Column({ type: 'text', nullable: true, select: false })
+  alert_webhook_encrypted: string | null;
+
+  /** Safe to show: "hooks.slack.com/…a1b2". */
+  @Column({ type: 'varchar', length: 80, nullable: true })
+  alert_webhook_hint: string | null;
 }

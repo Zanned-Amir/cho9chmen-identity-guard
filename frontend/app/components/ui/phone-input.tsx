@@ -2,7 +2,7 @@ import { forwardRef, type ChangeEvent, type FocusEventHandler } from "react";
 import { cn } from "@/lib/utils";
 import { PHONE_TN_LOCAL_DIGITS } from "@/lib/validation";
 
-// Store is Tunisia-only for now (see DESIGN-TOKENS/currency being fixed to
+// Store is Tunisia-only for now (see the currency being fixed to
 // TND) — a fixed prefix instead of a full country picker.
 const COUNTRY_CODE = "+216";
 

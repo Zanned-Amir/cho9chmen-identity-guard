@@ -26,7 +26,7 @@ const buttonVariants = cva(
       },
       // Only padding changes by size — typography always stays `text-button`
       // (already in the base classes above, applied unconditionally) per
-      // DESIGN-TOKENS.md: there is no separate "small button" type scale.
+      // Design tokens (app/app.css): there is no separate "small button" type scale.
       // `sm` used to also add `text-body-sm` here, stacking a second,
       // conflicting text-size/weight/family utility on the same element.
       // Tailwind-merge doesn't know these two custom design-token classes

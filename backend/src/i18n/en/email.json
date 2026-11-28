@@ -17,7 +17,8 @@
     "telegram_otp": "Your Telegram Verification Code",
     "organization_invitation": "You've Been Invited to Join an Organization",
     "helpdesk_ticket_reply": "New Reply to Your Support Request",
-    "helpdesk_ticket_resolved": "Your Support Request Was Resolved"
+    "helpdesk_ticket_resolved": "Your Support Request Was Resolved",
+    "guard_company_alert": "Alert: a page is imitating your company sign-in"
   },
   "welcome": {
     "eyebrow": "Your account is ready",
@@ -214,5 +215,16 @@
     "otp_label": "Your verification code"
   },
   "footer_text": "This is an automated message, please do not reply to this email.",
-  "all_rights_reserved": "All rights reserved."
+  "all_rights_reserved": "All rights reserved.",
+  "guard_company_alert": {
+    "eyebrow": "Cho9chmen Identity Guard",
+    "title": "A fake page is imitating your sign-in",
+    "test_banner": "This is a test alert sent from your console. No page was blocked.",
+    "message": "Cho9chmen stopped a page imitating the {organization} sign-in, before anyone typed their password into it.",
+    "details": "Fake address: {fake} • Imitates: {imitated} • Detections since last alert: {count} • First seen: {time}",
+    "privacy": "This alert contains no employee names, no devices and no browsing history: only the fake address and a count.",
+    "advice": "Tip: tell your teams this address is fake and ask the host or registrar to take it down.",
+    "cta": "Open the console",
+    "footer": "You receive this email because this address is your company's security contact in Cho9chmen."
+  }
 }

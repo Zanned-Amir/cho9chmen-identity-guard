@@ -4,7 +4,7 @@ import { type ComponentType, type Ref, useCallback, useEffect, useRef, useState 
 import { BackHandler, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import WebView, { type WebViewMessageEvent, type WebViewNavigation, type WebViewProps } from 'react-native-webview';
-import { checkGuardPage, fetchOfficialDomains, sendGuardFeedback } from '@/features/guard/api';
+import { checkGuardPage, fetchOfficialDomains, sendGuardFeedback, sendGuardOverride } from '@/features/guard/api';
 import { INJECTED_GUARD } from '@/features/guard/injected-guard.generated';
 import { readEnrollmentCode, useSettingsStore } from '@/features/settings/store';
 import { hostnameOf, matchesDomain } from '@/shared/domain';
@@ -212,6 +212,9 @@ export function ProtectedBrowser({ initialUrl }: { initialUrl: string }) {
             onContinue={() => {
               setOverridden(true);
               pushPageState('overridden');
+              void readEnrollmentCode()
+                .then((code) => sendGuardOverride(apiBase, code))
+                .catch(() => undefined);
             }}
             onReportMistake={() => reportGuardMistake(verdict)}
           />

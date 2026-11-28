@@ -11,7 +11,7 @@
  * `img` rules, so an ordered list rendered unstyled there but numbered on
  * the storefront).
  *
- * Sizes follow DESIGN-TOKENS.md; `h3` composes a weight on top of
+ * Sizes follow the design tokens in app/app.css; `h3` composes a weight on top of
  * `text-body-lg` because Figma's CMS/legal pages set section headings at
  * 18px SemiBold (e.g. node 506:41994) and the type scale has no
  * 18px-SemiBold entry — `text-title` (24px) was a full step too large.

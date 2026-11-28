@@ -28,6 +28,10 @@ export class GuardDailyStat extends NumericBaseEntity {
   @Column({ type: 'int', default: 0 })
   ai_calls: number;
 
+  /** "Continue anyway" taps on a warning or block screen (a count, never who or where). */
+  @Column({ type: 'int', default: 0 })
+  overrides: number;
+
   @Column({ type: 'bigint', default: 0, transformer: bigint_transformer })
   total_latency_ms: number;
 

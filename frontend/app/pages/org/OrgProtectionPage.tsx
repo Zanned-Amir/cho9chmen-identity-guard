@@ -11,6 +11,7 @@ import { SettingRow } from "@/features/backoffice/components/SettingRow";
 import { useOrgStore } from "@/features/org/store";
 import type { OrganizationGuardSettings } from "@/features/shield/api";
 import { OrgAiKeyCard } from "@/features/shield/components/OrgAiKeyCard";
+import { OrgAlertsCard } from "@/features/shield/components/OrgAlertsCard";
 import { useOrganizationGuardSettings, useUpdateOrganizationGuardSettings } from "@/features/shield/hooks";
 import { toastApiError } from "@/lib/api-error";
 
@@ -150,7 +151,8 @@ export default function OrgProtectionPage() {
         </form>
       )}
       {settings && organizationId != null && (
-        <div className="max-w-3xl px-4 pb-8 md:px-8">
+        <div className="flex max-w-3xl flex-col gap-6 px-4 pb-8 md:px-8">
+          <OrgAlertsCard organizationId={organizationId} settings={settings} />
           <OrgAiKeyCard organizationId={organizationId} settings={settings} />
         </div>
       )}

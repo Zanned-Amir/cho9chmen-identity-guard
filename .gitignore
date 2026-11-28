@@ -42,3 +42,10 @@ extension/test/shots/
 
 # Firebase client config (API key): keep local, never in the repo
 mobile/google-services.json
+
+# Local AI-assistant and team-internal guides (kept on disk, not in the submission repo)
+CLAUDE.md
+.claude/
+backend/module-structre.md
+frontend/folder-structre.md
+frontend/DESIGN-TOKENS.md

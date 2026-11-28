@@ -1,5 +1,7 @@
+import { BullModule } from '@nestjs/bullmq';
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { EMAIL_QUEUE } from '../integrations/email/types/email.types';
 import { AiAnalyzerService } from './analysis/ai-analyzer.service';
 import { HeuristicsService } from './analysis/heuristics.service';
 import { GuardDailyStat } from './shield/entities/guard-daily-stat.entity';
@@ -7,6 +9,7 @@ import { GuardFeedback } from './shield/entities/guard-feedback.entity';
 import { GuardPolicy } from './shield/entities/guard-policy.entity';
 import { OrganizationGuardSettings } from './shield/entities/organization-guard-settings.entity';
 import { ProtectedBrand } from './shield/entities/protected-brand.entity';
+import { GuardAlertService } from './shield/guard-alert.service';
 import { GuardConfigService } from './shield/guard-config.service';
 import { GuardFeedbackService } from './shield/guard-feedback.service';
 import { GuardKeyVaultService } from './shield/guard-key-vault.service';
@@ -36,6 +39,7 @@ import { ShieldService } from './shield/shield.service';
       GuardDailyStat,
       GuardFeedback,
     ]),
+    BullModule.registerQueue({ name: EMAIL_QUEUE }),
   ],
   controllers: [ShieldController, AdminShieldController, OrganizationShieldController],
   providers: [
@@ -45,6 +49,7 @@ import { ShieldService } from './shield/shield.service';
     GuardStatsService,
     GuardKeyVaultService,
     GuardFeedbackService,
+    GuardAlertService,
     PageAnalyzerService,
     ShieldService,
   ],
