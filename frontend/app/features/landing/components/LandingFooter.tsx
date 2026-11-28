@@ -1,12 +1,22 @@
-import { Globe, Smartphone } from "lucide-react";
+import { Building2, Globe, Smartphone } from "lucide-react";
 import { Link } from "react-router";
 import { IdentityWallpaper } from "@/components/common/IdentityWallpaper";
 import { Logo } from "@/components/ui";
 import { DOWNLOAD, HERO, LANDING_NAV } from "../content";
 
-function StoreButton({ icon: Icon, label, caption }: { icon: typeof Globe; label: string; caption: string }) {
+function StoreButton({
+  icon: Icon,
+  label,
+  caption,
+  to = "/install",
+}: {
+  icon: typeof Globe;
+  label: string;
+  caption: string;
+  to?: string;
+}) {
   return (
-    <Link to="/install" className="flex items-center gap-3 rounded-2xl bg-white px-5 py-3 text-primary hover:bg-orange-50">
+    <Link to={to} className="flex items-center gap-3 rounded-2xl bg-white px-5 py-3 text-primary hover:bg-orange-50">
       <Icon className="size-6" aria-hidden />
       <span className="flex flex-col leading-tight">
         <span className="text-caption text-foreground-secondary">{caption}</span>
@@ -30,7 +40,8 @@ export function LandingFooter() {
             <p className="mt-3 text-body-lg text-orange-50">{DOWNLOAD.subtitle}</p>
           </div>
           <div className="relative flex shrink-0 flex-wrap gap-3">
-            <StoreButton icon={Globe} label={DOWNLOAD.chrome} caption="Télécharger" />
+            <StoreButton icon={Globe} label={DOWNLOAD.chrome} caption="Gratuit" to="/install#personnel" />
+            <StoreButton icon={Building2} label={DOWNLOAD.chromeEnterprise} caption="Avec code entreprise" to="/install#entreprise" />
             <StoreButton icon={Smartphone} label={DOWNLOAD.android} caption={import.meta.env.VITE_ANDROID_APK_URL ? "Télécharger" : DOWNLOAD.soon} />
           </div>
         </section>

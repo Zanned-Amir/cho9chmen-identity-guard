@@ -1,5 +1,6 @@
+import { useEffect } from "react";
 import { Building2, Download, Monitor, Puzzle, Smartphone, ToggleRight, Upload } from "lucide-react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { LandingHeader } from "./LandingHeader";
 
 const EXTENSION_ZIP = "/downloads/cho9chmen-extension.zip";
@@ -31,19 +32,33 @@ const STEPS = [
 ];
 
 export function InstallGuide() {
+  const { hash } = useLocation();
+  // The page scrolls inside its own container, so /install#entreprise needs a nudge after client-side navigation.
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" });
+  }, [hash]);
+
   return (
     <div className="h-screen overflow-y-auto overflow-x-clip bg-background">
       <LandingHeader />
       <main className="mx-auto max-w-[1100px] px-6 py-14 lg:py-20">
         <span className="text-overline text-accent-text">INSTALLATION</span>
         <h1 className="mt-3 text-h3 text-primary lg:text-h2">Installer Cho9chmen sur votre ordinateur</h1>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href="#personnel" className="text-label rounded-full bg-navy-50 px-4 py-2 text-primary hover:bg-navy-100">
+            Pour moi : extension Personnel
+          </a>
+          <a href="#entreprise" className="text-label rounded-full bg-navy-50 px-4 py-2 text-primary hover:bg-navy-100">
+            Mon entreprise m'a donné un code : extension Entreprise
+          </a>
+        </div>
         <p className="mt-4 max-w-[720px] text-body-lg text-foreground-secondary">
           Extension pour Chrome sur ordinateur. Elle est connectée au service Cho9chmen et fonctionne tout de suite, sans
           compte. En attendant sa publication sur le Chrome Web Store, l'installation se fait en une minute.
         </p>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <section className="flex flex-col rounded-3xl bg-primary p-8 text-white">
+          <section id="personnel" className="flex scroll-mt-24 flex-col rounded-3xl bg-primary p-8 text-white">
             <Monitor className="size-8 text-orange-300" aria-hidden />
             <h2 className="mt-6 text-h4">Extension Chrome · Personnel</h2>
             <p className="mt-2 text-body text-navy-100">
@@ -55,7 +70,7 @@ export function InstallGuide() {
               className="text-button mt-8 flex w-fit items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-white hover:bg-accent-hover"
             >
               <Download className="size-5" aria-hidden />
-              Télécharger l'extension (.zip)
+              Télécharger l'extension Personnel (.zip)
             </a>
             <p className="mt-4 text-caption text-navy-100">
               Rien de ce que vous tapez ne quitte votre ordinateur. Aucun historique de navigation n'est conservé.
@@ -80,7 +95,7 @@ export function InstallGuide() {
           </ol>
         </div>
 
-        <section className="mt-6 flex flex-col gap-4 rounded-3xl border border-primary/20 bg-white p-6 sm:flex-row sm:items-center sm:justify-between lg:p-8">
+        <section id="entreprise" className="mt-6 flex scroll-mt-24 flex-col gap-4 rounded-3xl border border-primary/20 bg-white p-6 sm:flex-row sm:items-center sm:justify-between lg:p-8">
           <div className="flex items-start gap-4">
             <Building2 className="mt-1 size-6 shrink-0 text-primary" aria-hidden />
             <div>

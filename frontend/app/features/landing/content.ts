@@ -105,12 +105,13 @@ export const AUDIENCES = {
       "Détection faite sur votre appareil : le code ne part nulle part",
       "Gratuit, pour toute la famille",
     ],
-    cta: "Installer l'extension",
+    cta: "Installer l'extension Personnel",
   },
   business: {
     eyebrow: "Pour les entreprises",
     title: "Vos pages de connexion ne seront plus copiées impunément.",
     points: [
+      "Une extension Entreprise dédiée, avec l'analyse par l'IA des pages inconnues",
       "Déclarez vos webmail, VPN et ERP : leurs copies sont bloquées",
       "Politique centralisée : bloquer ou avertir",
       "Inscription des postes par code ou politique Chrome Enterprise",
@@ -129,9 +130,15 @@ export const PRICING = {
       name: "Personnel",
       price: "0 DT",
       period: "",
-      features: ["Pare-feu d'identifiants", "Garde-codes, cartes et CIN", "Explications en tounsi, français, anglais, arabe", "Aucune collecte de données"],
-      cta: "Installer",
-      href: "/install",
+      features: [
+        "Extension Chrome Personnel, sans compte",
+        "Vrais sites des marques reconnus, fausses pages confirmées bloquées",
+        "Garde-codes, cartes et CIN",
+        "Explications en tounsi, français, anglais, arabe",
+        "Aucune collecte de données",
+      ],
+      cta: "Installer l'extension Personnel",
+      href: "/install#personnel",
     },
     {
       key: "business",
@@ -139,6 +146,7 @@ export const PRICING = {
       price: "dès 4 DT",
       period: "/ employé / mois",
       features: [
+        "Extension Chrome Entreprise : analyse IA des pages inconnues",
         "Gratuit jusqu'à 10 employés",
         "Pages de connexion de l'entreprise protégées",
         "Politique bloquer / avertir",
@@ -180,7 +188,7 @@ export const FAQ = [
     key: "privacy",
     question: "Est-ce que Cho9chmen voit ce que je tape ?",
     answer:
-      "Non. Les valeurs de vos champs ne quittent jamais votre appareil. Seules des informations sur la page (adresse, titre, capture) sont analysées, et uniquement pour une page inconnue qui demande des identifiants.",
+      "Non. Les valeurs de vos champs ne quittent jamais votre appareil. L'extension Personnel ne vérifie que l'adresse et le titre de la page. L'extension Entreprise envoie aussi un extrait du texte et une capture, uniquement pour une page inconnue qui demande des identifiants.",
   },
   {
     key: "different",
@@ -198,7 +206,13 @@ export const FAQ = [
     key: "where",
     question: "Sur quels appareils fonctionne-t-il ?",
     answer:
-      "Sur Chrome pour ordinateur. Les membres d'une entreprise reçoivent aussi les alertes sur Android, dans l'application Cho9chmen.",
+      "Sur Chrome pour ordinateur (fonctionne aussi dans Edge et Brave). Les membres d'une entreprise reçoivent aussi les alertes sur Android, dans l'application Cho9chmen.",
+  },
+  {
+    key: "which",
+    question: "Quelle extension choisir : Personnel ou Entreprise ?",
+    answer:
+      "Personnel si vous vous protégez vous-même : gratuite, sans compte, elle reconnaît les vrais sites des marques et bloque les fausses pages connues. Entreprise si votre employeur vous a donné un code : elle ajoute l'analyse par l'IA des pages inconnues et applique la politique de votre entreprise. Sans code, elle bloque la navigation, pour que les postes de l'entreprise ne restent jamais sans protection.",
   },
   {
     key: "free",
@@ -210,8 +224,9 @@ export const FAQ = [
 
 export const DOWNLOAD = {
   title: "Protégez vos identifiants dès aujourd'hui",
-  subtitle: "Extension Chrome pour ordinateur, à installer en une minute.",
-  chrome: "Extension Chrome",
+  subtitle: "Deux extensions Chrome : Personnel, gratuite et sans compte ; Entreprise, avec le code de votre employeur.",
+  chrome: "Extension Personnel",
+  chromeEnterprise: "Extension Entreprise",
   android: "Android",
   soon: "Bientôt",
 };
