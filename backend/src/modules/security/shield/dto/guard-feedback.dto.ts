@@ -1,4 +1,4 @@
-import { IsIn, IsString, Matches, MaxLength } from 'class-validator';
+import { IsIn, IsOptional, IsString, Matches, MaxLength } from 'class-validator';
 
 export class CreateGuardFeedbackDto {
   /** Hostname only (never a full URL). */
@@ -12,4 +12,12 @@ export class CreateGuardFeedbackDto {
 
   @IsIn(['allow', 'warn', 'block'])
   verdict_action: 'allow' | 'warn' | 'block';
+}
+
+/** Backoffice: the team confirms a reported page is fake (judged from the domain and reports, never by opening it). */
+export class ConfirmGuardFeedbackDto {
+  @IsOptional()
+  @IsString()
+  @MaxLength(120)
+  imitated_brand?: string;
 }

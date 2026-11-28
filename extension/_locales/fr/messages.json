@@ -89,6 +89,9 @@
   "reason_form_posts_elsewhere": {
     "message": "Le formulaire envoie tes données vers un autre site"
   },
+  "reason_confirmed_report": {
+    "message": "Page signalée par des utilisateurs et confirmée fausse par l'équipe Cho9chmen"
+  },
   "reason_risky_tld": {
     "message": "Terminaison d'adresse inhabituelle"
   },

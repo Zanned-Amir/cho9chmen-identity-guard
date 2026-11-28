@@ -6,6 +6,7 @@ import {
   findProtectedBrandByClaim,
 } from '../analysis/heuristics.service';
 import { SCAN_VERDICT, type ScanVerdict } from '../security.types';
+import { confirmedFakesVersion, findConfirmedFakeDomain } from './confirmed-fakes.store';
 import type { AnalyzePageDto } from './dto/analyze-page.dto';
 import type { CheckPageDto, GuardLanguage } from './dto/check-page.dto';
 import type { GuardPolicy } from './entities/guard-policy.entity';
@@ -120,7 +121,7 @@ export class ShieldService {
     const org = this.config.findOrganizationByEnrollmentCode(enrollmentCode);
     const domain = this.heuristics.extractDomain(dto.url) ?? '';
     const language = dto.language ?? 'fr';
-    const cacheKey = `rules|${org?.organization_id ?? 0}|${domain}|${dto.has_credential_field ? 1 : 0}|${language}|${dto.title ?? ''}`;
+    const cacheKey = `rules|${confirmedFakesVersion()}|${org?.organization_id ?? 0}|${domain}|${dto.has_credential_field ? 1 : 0}|${language}|${dto.title ?? ''}`;
 
     const value = await this.fromCache(cacheKey, async () => {
       const policy = await this.config.getGuardPolicy();
@@ -166,7 +167,7 @@ export class ShieldService {
       return rules;
     }
 
-    const cacheKey = `ai|${org?.organization_id ?? 0}|${domain}|${language}`;
+    const cacheKey = `ai|${confirmedFakesVersion()}|${org?.organization_id ?? 0}|${domain}|${language}`;
     const cached = evalMode ? undefined : this.cache.get(cacheKey);
     if (cached && Date.now() - cached.at < CACHE_TTL_MS) {
       await this.recordShieldCheck(org, cached.value, false, started);
@@ -332,6 +333,37 @@ export class ShieldService {
         headline: null,
         explanation: null,
         source: 'allowlist',
+      };
+    }
+
+    const confirmedFake = findConfirmedFakeDomain(domain);
+    if (confirmedFake) {
+      const claimed = confirmedFake.imitated_brand
+        ? findProtectedBrandByClaim(confirmedFake.imitated_brand)
+        : null;
+      const action = this.applyOrganizationMode('block', org);
+      const message = buildGuardMessage(action === 'block' ? 'block' : 'warn_rules', language, {
+        brand: claimed?.name ?? confirmedFake.imitated_brand,
+        domain,
+        official: claimed?.domains[0] ?? null,
+      });
+      return {
+        ...base,
+        action,
+        verdict: this.toScanVerdict(action),
+        risk_score: 100,
+        impersonated_brand: claimed?.name ?? confirmedFake.imitated_brand,
+        official_brand: null,
+        official_domains: claimed?.domains ?? [],
+        reasons: [
+          {
+            code: 'confirmed_report',
+            label: 'Reported by users and confirmed by the Cho9chmen team',
+          },
+        ],
+        headline: message.headline,
+        explanation: message.explanation,
+        source: 'rules',
       };
     }
 

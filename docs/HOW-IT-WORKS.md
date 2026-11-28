@@ -175,6 +175,12 @@ A company can use **its own Anthropic key** for its employees' page analyses, in
 
 A Claude Pro subscription has no API access; Max, Ultra and Team plans include monthly API credits once a Console organization is linked, so their key works here.
 
+### Verified reports → blocklist (community protection, never published)
+- A « page fausse » report confirmed by our team (judged from the domain and the report count, without opening the page) is stored in `shield_confirmed_fakes` (`entities/confirmed-fake-domain.entity.ts`), loaded in memory (`confirmed-fakes.store.ts`).
+- Rule: after the allowlist (official domains always win), a confirmed domain or its subdomains is **blocked** (warn for companies in warn mode) with reason `confirmed_report` (« Page signalée par des utilisateurs et confirmée fausse par l'équipe Cho9chmen »). Verdict caches include a version, so a confirmation applies at once.
+- Nothing is published: no public list, no trends, no comments. That keeps it in the Protection track (a report becomes a block, not information).
+- Endpoints: `POST /security/shield/admin/feedback/:id/confirm`, `GET /security/shield/admin/confirmed-fakes`, `DELETE /security/shield/admin/confirmed-fakes/:id`.
+
 ### Security team alerts ("a page is imitating your company")
 - **Trigger:** any warn/block verdict whose imitated brand is a company's own login domains (`shield.service.ts` → `alertImitatedCompany`). It fires whoever hit the page, enrolled employee or not: the alert is about the attack, not the person.
 - **Content:** fake domain, the company domain it imitates, number of detections, first seen. **Never** an employee, device, IP or page URL.
@@ -193,7 +199,7 @@ React 19 · React Router 8 · Tailwind 4 · React Query · CASL. Same convention
 | `/backoffice/auth/login` | Our team (2FA code arrives in Mailpit) | Staff sign-in |
 | `/backoffice/shield/brands` | Our team | **Brand registry**: names, keywords, official domains, verified/demo flags |
 | `/backoffice/shield/policy` | Our team | **Guard policy**: thresholds, AI on/off, model, "continue anyway" |
-| `/backoffice/shield/feedback` | Our team | **Error reports**: per-domain counters of « site légitime » / « page fausse », filter, mark as reviewed, jump to the brand registry |
+| `/backoffice/shield/feedback` | Our team | **Error reports**: per-domain counters of « site légitime » / « page fausse », filter, mark as reviewed, jump to the brand registry. **« Confirmer : page fausse »** puts the domain in the verified blocklist (tab « Pages confirmées fausses », with « Débloquer ») |
 | `/backoffice/team/…`, `/backoffice/developer` | Our team | Team, roles, sessions, API keys (from the starter) |
 | `/org/auth/login`, `/org/select` | Company IT admin | Sign in, pick the company |
 | `/org/overview` | Company IT admin | Setup checklist, **fake domains imitating the company** (in memory since the last API start: address + count only), protection counts |

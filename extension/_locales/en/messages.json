@@ -89,6 +89,9 @@
   "reason_form_posts_elsewhere": {
     "message": "The form sends your data to another site"
   },
+  "reason_confirmed_report": {
+    "message": "Reported by users and confirmed fake by the Cho9chmen team"
+  },
   "reason_risky_tld": {
     "message": "Unusual address ending"
   },

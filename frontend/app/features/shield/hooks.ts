@@ -17,6 +17,7 @@ const POLICY = ["shield", "policy"] as const;
 const STATS = ["shield", "stats"] as const;
 const ORG = ["shield", "org"] as const;
 const COMPANIES = ["shield", "companies"] as const;
+const CONFIRMED = ["shield", "confirmed-fakes"] as const;
 
 // ─── Platform backoffice ────────────────────────────────────────────────────
 
@@ -201,6 +202,33 @@ export function useGuardFeedback(params: FeedbackListParams) {
     queryKey: [...FEEDBACK, params],
     queryFn: () => shieldAdminApi.listFeedback(params),
     placeholderData: (previous) => previous,
+  });
+}
+
+export function useConfirmedFakeDomains(params: BrandListParams) {
+  return useQuery({
+    queryKey: [...CONFIRMED, params],
+    queryFn: () => shieldAdminApi.listConfirmedFakes(params),
+    placeholderData: (previous) => previous,
+  });
+}
+
+export function useConfirmGuardFeedback() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, brand }: { id: number; brand?: string }) => shieldAdminApi.confirmFeedback(id, brand),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: FEEDBACK });
+      void queryClient.invalidateQueries({ queryKey: CONFIRMED });
+    },
+  });
+}
+
+export function useUnblockConfirmedFake() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) => shieldAdminApi.unblockConfirmedFake(id),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: CONFIRMED }),
   });
 }
 

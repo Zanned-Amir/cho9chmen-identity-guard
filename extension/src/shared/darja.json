@@ -89,6 +89,9 @@
   "reason_form_posts_elsewhere": {
     "message": "El formulaire yab3ath ma3loumetek l site ekher"
   },
+  "reason_confirmed_report": {
+    "message": "Page signalawha el users w l'équipe Cho9chmen akdet elli hiya fausse"
+  },
   "reason_risky_tld": {
     "message": "Akher el adresse ghrib"
   },

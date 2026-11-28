@@ -6,6 +6,7 @@ import { EMAIL_QUEUE } from '../integrations/email/types/email.types';
 import { AiAnalyzerService } from './analysis/ai-analyzer.service';
 import { HeuristicsService } from './analysis/heuristics.service';
 import { GuardDailyStat } from './shield/entities/guard-daily-stat.entity';
+import { ConfirmedFakeDomain } from './shield/entities/confirmed-fake-domain.entity';
 import { GuardFeedback } from './shield/entities/guard-feedback.entity';
 import { GuardPolicy } from './shield/entities/guard-policy.entity';
 import { GuardPushDevice } from './shield/entities/guard-push-device.entity';
@@ -42,6 +43,7 @@ import { ShieldService } from './shield/shield.service';
       GuardDailyStat,
       GuardFeedback,
       GuardPushDevice,
+      ConfirmedFakeDomain,
     ]),
     BullModule.registerQueue({ name: EMAIL_QUEUE }),
     PushModule,

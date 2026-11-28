@@ -24,7 +24,7 @@ import {
 import type { Organization } from 'src/modules/identity/organization/entities/organization.entity';
 import { AnalyzePageDto } from './dto/analyze-page.dto';
 import { CheckPageDto } from './dto/check-page.dto';
-import { CreateGuardFeedbackDto } from './dto/guard-feedback.dto';
+import { ConfirmGuardFeedbackDto, CreateGuardFeedbackDto } from './dto/guard-feedback.dto';
 import { RegisterGuardPushDeviceDto, UnregisterGuardPushDeviceDto } from './dto/guard-push.dto';
 import {
   ApproveOrganizationLoginDomainsDto,
@@ -152,6 +152,29 @@ export class AdminShieldController {
   @Get('feedback')
   listGuardFeedback(@Paginate() query: PaginateQuery) {
     return this.feedback.listGuardFeedback(query);
+  }
+
+  /** The team confirms a reported page is fake: it joins the blocklist (never published). */
+  @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.update] }])
+  @HttpCode(200)
+  @Post('feedback/:id/confirm')
+  confirmGuardFeedback(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: ConfirmGuardFeedbackDto
+  ) {
+    return this.feedback.confirmGuardFeedback(id, dto);
+  }
+
+  @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.read] }])
+  @Get('confirmed-fakes')
+  listConfirmedFakeDomains(@Paginate() query: PaginateQuery) {
+    return this.feedback.listConfirmedFakeDomains(query);
+  }
+
+  @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.update] }])
+  @Delete('confirmed-fakes/:id')
+  deleteConfirmedFakeDomain(@Param('id', ParseIntPipe) id: number) {
+    return this.feedback.deleteConfirmedFakeDomain(id);
   }
 
   /** Marks a report as reviewed (the counter is removed). */

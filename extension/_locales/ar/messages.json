@@ -89,6 +89,9 @@
   "reason_form_posts_elsewhere": {
     "message": "النموذج يرسل بياناتك إلى موقع آخر"
   },
+  "reason_confirmed_report": {
+    "message": "صفحة أبلغ عنها المستخدمون وأكّد فريق الشقشمان أنها مزيفة"
+  },
   "reason_risky_tld": {
     "message": "نهاية عنوان غير معتادة"
   },

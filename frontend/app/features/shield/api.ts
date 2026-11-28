@@ -106,6 +106,15 @@ export interface GuardFeedback {
   last_reported_at: string;
 }
 
+/** A reported page our team confirmed as fake: the guard blocks it (never published). */
+export interface ConfirmedFakeDomain {
+  id: number;
+  domain: string;
+  imitated_brand: string | null;
+  report_count: number;
+  created_at: string;
+}
+
 export interface FeedbackListParams {
   page?: number;
   limit?: number;
@@ -173,6 +182,16 @@ export const shieldAdminApi = {
         },
       }),
     ),
+  confirmFeedback: (id: number, imitated_brand?: string) =>
+    unwrap<ConfirmedFakeDomain>(
+      api.post(`/security/shield/admin/feedback/${id}/confirm`, imitated_brand ? { imitated_brand } : {}),
+    ),
+  listConfirmedFakes: ({ page = 1, limit = 25, search }: BrandListParams = {}) =>
+    unwrap<Page<ConfirmedFakeDomain>>(
+      api.get("/security/shield/admin/confirmed-fakes", { params: { page, limit, ...(search ? { search } : {}) } }),
+    ),
+  unblockConfirmedFake: (id: number) =>
+    unwrap<{ id: number }>(api.delete(`/security/shield/admin/confirmed-fakes/${id}`)),
   reviewFeedback: (id: number) => unwrap<{ id: number }>(api.delete(`/security/shield/admin/feedback/${id}`)),
 
   listOrganizations: ({ page = 1, limit = 25, search }: BrandListParams = {}) =>
