@@ -206,6 +206,7 @@ React 19 · React Router 8 · Tailwind 4 · React Query · CASL. Same convention
 | `/backoffice/team/…`, `/backoffice/developer` | Our team | Team, roles, sessions, API keys (from the starter) |
 | `/org/auth/login`, `/org/select` | Company IT admin | Sign in, pick the company |
 | `/org/overview` | Company IT admin | Setup checklist, **fake domains imitating the company** (in memory since the last API start: address + count only), protection counts |
+| `/backoffice/shield/pricing` | Our team | **Tarifs entreprise**: free seats, price brackets per employee, discounts (annual, own AI key, non-profit), VAT, trial; live preview of the public estimator; internal cost/margin helper (assumptions, not saved). Public `GET /security/shield/pricing`, admin `PATCH /security/shield/admin/pricing` |
 | `/backoffice/shield/companies` | Our team | **Companies**: each company's declared login domains; approve them after checking ownership. Only approved domains (and the company's keywords) join the shared registry; unapproved ones protect only that company's enrolled staff |
 | `/org/protection` | Company IT admin | Company login domains (webmail, VPN, ERP), warn/block mode, language, **security team alerts** (email + Slack/Teams webhook, *Envoyer une alerte de test*), and **their own AI key** (paste → *Connecter*), **mobile notices** (count of enrolled phones, test push; employees are told when block/warn changes) |
 | `/org/enrollment` | Company IT admin | Enrollment code, copyable invitation message, steps for Chrome and Android, and the **Chrome Enterprise policy** (`{"enrollmentCode":{"Value":"…"}}`): the extension reads it from managed storage (`managed_schema.json`) and enrolls itself |
@@ -214,6 +215,8 @@ React 19 · React Router 8 · Tailwind 4 · React Query · CASL. Same convention
 ---
 
 ## 7. Chrome extension (`extension/`)
+
+Two editions from the same code (`GUARD_EDITION`): **Personnel** (light: official domains, team-confirmed fakes, rules; only the address and title are sent) and **Entreprise** (adds the AI analysis, and blocks all browsing until a company code is entered or pushed by Chrome Enterprise policy). Both are downloadable at `/install`.
 
 Manifest V3, TypeScript, esbuild. **Built.** Permissions: `storage` + `<all_urls>` host access only (justified in `extension/README.md`).
 

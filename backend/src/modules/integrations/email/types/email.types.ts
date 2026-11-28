@@ -154,6 +154,13 @@ export interface GuardCompanyAlertEmailContext extends BaseEmailContext {
   isTest: boolean;
 }
 
+/** Identity Guard: the company's enrollment code, sent to a member by the console. */
+export interface GuardEnrollmentCodeEmailContext extends BaseEmailContext {
+  organizationName: string;
+  enrollmentCode: string;
+  installLink: string;
+}
+
 /**
  * Union type for all email contexts
  */
@@ -176,7 +183,8 @@ export type EmailContext =
   | HelpdeskTicketReplyEmailContext
   | HelpdeskTicketResolvedEmailContext
   | TelegramOTPEmailContext
-  | GuardCompanyAlertEmailContext;
+  | GuardCompanyAlertEmailContext
+  | GuardEnrollmentCodeEmailContext;
 
 export const EMAIL_TEMPLATES = {
   welcome: 'welcome',
@@ -198,6 +206,7 @@ export const EMAIL_TEMPLATES = {
   helpdeskTicketResolved: 'helpdesk-ticket-resolved',
   telegramOtp: 'telegram-otp',
   guardCompanyAlert: 'guard-company-alert',
+  guardEnrollmentCode: 'guard-enrollment-code',
 } as const;
 
 /**
@@ -251,11 +260,13 @@ export const EMAIL_SUBJECTS = {
   helpdeskTicketResolved: 'subjects.helpdesk_ticket_resolved',
   telegramOtp: 'subjects.telegram_otp',
   guardCompanyAlert: 'subjects.guard_company_alert',
+  guardEnrollmentCode: 'subjects.guard_enrollment_code',
 } as const;
 
 export const TEMPLATE_SUBJECT_MAP: Record<EmailTemplateType, string> = {
   [EMAIL_TEMPLATES.telegramOtp]: EMAIL_SUBJECTS.telegramOtp,
   [EMAIL_TEMPLATES.guardCompanyAlert]: EMAIL_SUBJECTS.guardCompanyAlert,
+  [EMAIL_TEMPLATES.guardEnrollmentCode]: EMAIL_SUBJECTS.guardEnrollmentCode,
   [EMAIL_TEMPLATES.welcome]: EMAIL_SUBJECTS.welcome,
   [EMAIL_TEMPLATES.passwordReset]: EMAIL_SUBJECTS.passwordReset,
   [EMAIL_TEMPLATES.passwordResetOTP]: EMAIL_SUBJECTS.passwordResetOTP,

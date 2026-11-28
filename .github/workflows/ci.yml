@@ -76,6 +76,12 @@ jobs:
       - run: npm run build
         env:
           GUARD_API_URL: https://api.cho9chmen.tech/api
+      # Enterprise edition (blocks browsing until a company code is set).
+      - run: node build.mjs
+        env:
+          GUARD_API_URL: https://api.cho9chmen.tech/api
+          GUARD_EDITION: enterprise
+          GUARD_OUT_DIR: dist-enterprise
       # Load-unpacked build pointing at production, downloadable from the run.
       - uses: actions/upload-artifact@v4
         with:

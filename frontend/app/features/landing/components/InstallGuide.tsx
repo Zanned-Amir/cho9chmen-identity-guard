@@ -1,8 +1,9 @@
-import { Download, Monitor, Puzzle, Smartphone, ToggleRight, Upload } from "lucide-react";
+import { Building2, Download, Monitor, Puzzle, Smartphone, ToggleRight, Upload } from "lucide-react";
 import { Link } from "react-router";
 import { LandingHeader } from "./LandingHeader";
 
 const EXTENSION_ZIP = "/downloads/cho9chmen-extension.zip";
+const ENTERPRISE_ZIP = "/downloads/cho9chmen-extension-entreprise.zip";
 const ANDROID_APK = import.meta.env.VITE_ANDROID_APK_URL as string | undefined;
 
 // Chrome installs extensions from outside the Web Store only through "Load unpacked" in developer mode.
@@ -44,9 +45,9 @@ export function InstallGuide() {
         <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <section className="flex flex-col rounded-3xl bg-primary p-8 text-white">
             <Monitor className="size-8 text-orange-300" aria-hidden />
-            <h2 className="mt-6 text-h4">Extension Chrome</h2>
+            <h2 className="mt-6 text-h4">Extension Chrome · Personnel</h2>
             <p className="mt-2 text-body text-navy-100">
-              Pare-feu d'identifiants, garde-codes et cartes, explications en tounsi, français, anglais et arabe.
+              Protection légère : les vrais sites de chaque marque, les fausses pages confirmées par notre équipe et nos règles. Seules l'adresse et le titre d'une page sont vérifiés.
             </p>
             <a
               href={EXTENSION_ZIP}
@@ -78,6 +79,28 @@ export function InstallGuide() {
             ))}
           </ol>
         </div>
+
+        <section className="mt-6 flex flex-col gap-4 rounded-3xl border border-primary/20 bg-white p-6 sm:flex-row sm:items-center sm:justify-between lg:p-8">
+          <div className="flex items-start gap-4">
+            <Building2 className="mt-1 size-6 shrink-0 text-primary" aria-hidden />
+            <div>
+              <h2 className="text-h4 text-foreground">Extension Chrome · Entreprise</h2>
+              <p className="mt-1 max-w-[640px] text-body-sm text-foreground-secondary">
+                Protection complète, avec l'analyse des pages inconnues par l'IA. Tant que le code d'entreprise n'est pas
+                saisi, la navigation est bloquée. Le code est envoyé par votre équipe informatique (e-mail ou application
+                Cho9chmen), ou installé automatiquement par la politique Chrome Enterprise.
+              </p>
+            </div>
+          </div>
+          <a
+            href={ENTERPRISE_ZIP}
+            download
+            className="text-button flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-white hover:bg-primary-hover"
+          >
+            <Download className="size-4" aria-hidden />
+            Version Entreprise (.zip)
+          </a>
+        </section>
 
         <section className="mt-6 flex flex-col gap-4 rounded-3xl border border-border-subtle bg-background-subtle p-6 sm:flex-row sm:items-center sm:justify-between lg:p-8">
           <div className="flex items-start gap-4">

@@ -187,5 +187,17 @@
   },
   "popup_report_hint": {
     "message": "Ken el domaine yetba3ath, jamais l'adresse kemla wala chnowa tekteb."
+  },
+  "ext_name_enterprise": {
+    "message": "Cho9chmen Entreprise"
+  },
+  "gate_title": {
+    "message": "Lazem code mta3 el charika"
+  },
+  "gate_body": {
+    "message": "El charika mte3ek t7ami el navigateur hedha b Cho9chmen. Ekteb el code elli b3athhoulek l'équipe informatique bech tnajjem t9allab."
+  },
+  "gate_help": {
+    "message": "Ma 3andekch code? Tal9ah fil e-mail mta3 charitek wala fil application Cho9chmen."
   }
 }

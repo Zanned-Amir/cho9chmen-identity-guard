@@ -97,6 +97,22 @@ export function HomeScreen() {
           </Text>
         </View>
 
+        {/* Enrollment code, for this member's own computer */}
+        {settings.data?.enrollment_code ? (
+          <View className="mx-5 mt-4 flex-row items-center gap-3 rounded-2xl bg-background p-4">
+            <View className="h-10 w-10 items-center justify-center rounded-xl bg-navy-50">
+              <Feather name="key" size={18} color="#0D2853" />
+            </View>
+            <View className="flex-1">
+              <Text className="text-xs text-secondary">Code d'inscription du poste</Text>
+              <Text selectable className="font-heading-bold text-lg tracking-widest text-primary">
+                {settings.data.enrollment_code}
+              </Text>
+              <Text className="text-xs text-secondary">À saisir dans l'extension Chrome → Code entreprise.</Text>
+            </View>
+          </View>
+        ) : null}
+
         {/* This week, company-wide counts */}
         {stats.data ? (
           <View className="mx-5 mt-5">

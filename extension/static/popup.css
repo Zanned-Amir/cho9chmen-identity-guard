@@ -1,3 +1,5 @@
+/* The `hidden` attribute must win over class display rules (.row is flex). */
+[hidden] { display: none !important; }
 @font-face { font-family: 'C9 Instrument'; src: url('fonts/InstrumentSans-SemiBold.ttf'); font-weight: 600; }
 @font-face { font-family: 'C9 Inter'; src: url('fonts/inter-latin-wght-normal.woff2'); font-weight: 400 700; }
 @font-face { font-family: 'C9 Cairo'; src: url('fonts/cairo-arabic-400-normal.woff2'); font-weight: 400; }

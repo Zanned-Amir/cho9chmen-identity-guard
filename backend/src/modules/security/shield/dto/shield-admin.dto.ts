@@ -181,3 +181,11 @@ export class ConnectOrganizationAiKeyDto {
   @IsIn(GUARD_AI_MODELS)
   ai_model?: (typeof GUARD_AI_MODELS)[number];
 }
+
+export class SendEnrollmentCodeDto {
+  /** Omit to send the code to every active member. */
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  user_id?: number;
+}

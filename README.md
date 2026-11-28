@@ -28,7 +28,11 @@ How it works in detail: [`docs/HOW-IT-WORKS.md`](docs/HOW-IT-WORKS.md) · brand 
 | Company console (login domains, policy, enrollment, alerts, mobile notices) | https://cho9chmen.tech/org (account on request) |
 | API (used by the extension and the app) | https://api.cho9chmen.tech/api (health: `/api/health`) |
 
-**Chrome extension (points at the live API).** GitHub → **Actions** → latest **Deploy** run → artifact **`cho9chmen-extension`** → unzip → `chrome://extensions` → Developer mode → **Load unpacked** → the unzipped folder. Or build it yourself: `cd extension && npm install && GUARD_API_URL=https://api.cho9chmen.tech/api npm run build`.
+**Chrome extension (points at the live API), two editions** at https://cho9chmen.tech/install:
+- **Personnel** (light): official brand domains, pages our team confirmed as fake, and the rule engine; only the page address and title are checked.
+- **Entreprise** (full): adds the AI analysis of unknown credential pages, and **blocks all browsing until a company code is entered** (or pushed by Chrome Enterprise policy).
+
+Unzip → `chrome://extensions` → Developer mode → **Load unpacked**. Build it yourself: `cd extension && npm install && GUARD_API_URL=https://api.cho9chmen.tech/api GUARD_EDITION=enterprise npm run build` (`GUARD_EDITION=personal` is the default).
 
 **Android app** (`tn.cho9chmen.app`, uses the live API by default). Install the APK from the EAS link the team shares, or build one: `cd mobile && npx eas-cli build --profile preview --platform android` (details in [`mobile/README.md`](mobile/README.md)). Share any link to Cho9chmen, or paste it on the home screen.
 

@@ -187,5 +187,17 @@
   },
   "popup_report_hint": {
     "message": "Seul le domaine est envoyé, jamais l'adresse complète ni ce que vous tapez."
+  },
+  "ext_name_enterprise": {
+    "message": "Cho9chmen Entreprise"
+  },
+  "gate_title": {
+    "message": "Code entreprise requis"
+  },
+  "gate_body": {
+    "message": "Votre entreprise protège ce navigateur avec Cho9chmen. Saisissez le code d'entreprise reçu de votre équipe informatique pour naviguer."
+  },
+  "gate_help": {
+    "message": "Pas de code ? Il est dans l'e-mail envoyé par votre entreprise ou dans l'application Cho9chmen."
   }
 }

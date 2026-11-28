@@ -12,6 +12,7 @@ import { Inbox,
   SlidersHorizontal,
   MessageSquareWarning,
   Building2,
+  BadgeDollarSign,
   UserCog,
   Settings,
 } from "lucide-react";
@@ -33,7 +34,7 @@ const navItemVariants = cva(
   },
 );
 
-type NavKey = "dashboard" | "brands" | "policy" | "companies" | "requests" | "feedback" | "team" | "settings";
+type NavKey = "dashboard" | "brands" | "policy" | "companies" | "pricing" | "requests" | "feedback" | "team" | "settings";
 
 type SvgIconComponent = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -60,6 +61,7 @@ const navItems: NavItem[] = [
   { key: "brands", label: "Marques protégées", to: "/backoffice/shield/brands", icon: BadgeCheck },
   { key: "policy", label: "Politique du bouclier", to: "/backoffice/shield/policy", icon: SlidersHorizontal },
   { key: "companies", label: "Entreprises", to: "/backoffice/shield/companies", icon: Building2 },
+  { key: "pricing", label: "Tarifs entreprise", to: "/backoffice/shield/pricing", icon: BadgeDollarSign },
   { key: "requests", label: "Demandes d'entreprise", to: "/backoffice/shield/company-requests", icon: Inbox },
   { key: "feedback", label: "Signalements d'erreur", to: "/backoffice/shield/feedback", icon: MessageSquareWarning },
   { key: "team", label: "Équipe & rôles", to: "/backoffice/team/members", icon: UserCog },
@@ -73,6 +75,7 @@ export const NAV_ITEM_PERMISSION: Partial<Record<NavKey, { action: string; resou
   policy: { action: "read", resource: "security" },
   feedback: { action: "read", resource: "security" },
   companies: { action: "read", resource: "security" },
+  pricing: { action: "read", resource: "security" },
   requests: { action: "read", resource: "security" },
   team: { action: "read", resource: ["roles", "users"] },
 };
@@ -85,6 +88,8 @@ function isItemActive(key: NavKey, pathname: string) {
       return pathname.startsWith("/backoffice/shield/brands");
     case "policy":
       return pathname.startsWith("/backoffice/shield/policy");
+    case "pricing":
+      return pathname.startsWith("/backoffice/shield/pricing");
     case "companies":
       return pathname.startsWith("/backoffice/shield/companies");
     case "requests":

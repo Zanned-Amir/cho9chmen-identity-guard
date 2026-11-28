@@ -8,12 +8,23 @@ Manifest V3 · TypeScript · esbuild. How the whole product works: [`docs/HOW-IT
 - **Code / card / ID guard:** in chat boxes and text fields, `src/guard/sensitive-number.ts` checks what you type or paste **on the device** and shows « Ma tab3ath 7atta code! » before you send a code, a card number or a CIN number.
 - **Popup:** status, language (Darja / Français / English / العربية / browser), company code, trusted sites, API address (development).
 
+## Two editions
+
+| | Personnel (default) | Entreprise |
+|---|---|---|
+| Decision | Official brand domains, pages our team confirmed as fake, rule engine | Same, **plus** Claude's analysis of unknown credential pages (text + screenshot) |
+| Sent to the API | Page address and title only | Address, title; page text and a screenshot only for unknown domains with a credential field |
+| Without a company code | Works normally | **Every page is redirected to « Code entreprise requis »** until a code is entered or pushed by Chrome Enterprise policy; cho9chmen.tech stays reachable |
+
+Build with `GUARD_EDITION=personal|enterprise` (and `GUARD_OUT_DIR` for the folder). Both zips are built on every deploy and offered at https://cho9chmen.tech/install.
+
 ## Build and load
 
 ```bash
 cd extension
 npm install
-npm run build                 # → dist/   (GUARD_API_URL=https://… npm run build to point at another API)
+npm run build                 # personal edition → dist/   (GUARD_API_URL=https://… to point at another API)
+GUARD_EDITION=enterprise GUARD_OUT_DIR=dist-enterprise node build.mjs   # enterprise edition
 npm run typecheck
 ```
 
@@ -25,6 +36,7 @@ Chrome → `chrome://extensions` → Developer mode → **Load unpacked** → se
 |---|---|
 | `storage` | Settings only: language, trusted sites, company code, API address, the official-domain list. **No visited URLs, no verdict history.** |
 | `host_permissions: <all_urls>` | The content script must run on any page, since a phishing page can be on any domain. It's also needed for `chrome.tabs.captureVisibleTab`, used **only** when an unknown domain shows a credential field, to let the AI see the page. |
+| `declarativeNetRequest` (**enterprise edition only**) | One dynamic rule that redirects top-level pages to the extension's code page while no company code is set; removed as soon as a code is saved. Nothing is read or logged. |
 | `web_accessible_resources: fonts/*` (`use_dynamic_url`) | Fonts are bundled so the block screen never loads remote fonts (a remote font request would reveal the page being visited). |
 
 No `tabs`, `history`, `cookies`, `webRequest` or `scripting` permission. No remote code, no `eval` (CSP `script-src 'self'`).

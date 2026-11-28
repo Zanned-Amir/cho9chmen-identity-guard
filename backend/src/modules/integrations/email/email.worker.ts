@@ -43,6 +43,7 @@ export class EmailWorker extends WorkerHost {
     [EMAIL_TEMPLATES.helpdeskTicketResolved]: 'Helpdesk ticket resolved',
     [EMAIL_TEMPLATES.telegramOtp]: 'Telegram OTP',
     [EMAIL_TEMPLATES.guardCompanyAlert]: 'Identity Guard company alert',
+    [EMAIL_TEMPLATES.guardEnrollmentCode]: 'Identity Guard enrollment code',
   };
 
   async process(job: Job<EmailMetadata, any, string>): Promise<void> {

@@ -4,6 +4,10 @@ import type { GuardMessage, GuardSettings, GuardVerdict, PageContext, PageFacts 
 import { fetchOfficialDomains, postAnalyzePage, postCheckPage, postEnroll, postFeedback, postOverride } from './api';
 
 declare const __GUARD_API_URL__: string;
+/** Build flavour: "personal" (light: registry + team-confirmed fakes + rules, nothing sent but the URL and title)
+ * or "enterprise" (full pipeline incl. AI, and the browser is blocked until a company code is set). */
+declare const __GUARD_EDITION__: 'personal' | 'enterprise';
+const ENTERPRISE = __GUARD_EDITION__ === 'enterprise';
 
 const DEFAULT_SETTINGS: GuardSettings = {
   apiBase: __GUARD_API_URL__,
@@ -28,7 +32,40 @@ async function saveSettings(patch: Partial<GuardSettings>): Promise<GuardSetting
   const next = { ...(await getSettings()), ...patch };
   await chrome.storage.local.set({ settings: next });
   verdictCache.clear();
+  await updateEnterpriseGate(next);
   return next;
+}
+
+// ---------------------------------------------------------------- enterprise gate
+
+const GATE_RULE_ID = 1;
+// Still reachable without a code, so employees can get help and install instructions.
+const GATE_OPEN_DOMAINS = ['cho9chmen.tech', 'localhost', '127.0.0.1'];
+
+/**
+ * Enterprise edition: no company code, no browsing. Every top-level page is redirected (before it loads)
+ * to the extension's gate page, which keeps the requested address to return to after enrollment.
+ */
+async function updateEnterpriseGate(settings?: GuardSettings) {
+  if (!ENTERPRISE) return;
+  const current = settings ?? (await getSettings());
+  const gate: chrome.declarativeNetRequest.Rule = {
+    id: GATE_RULE_ID,
+    priority: 1,
+    action: {
+      type: chrome.declarativeNetRequest.RuleActionType.REDIRECT,
+      redirect: { regexSubstitution: `chrome-extension://${chrome.runtime.id}/gate.html#\\0` },
+    },
+    condition: {
+      regexFilter: '^https?://.*',
+      resourceTypes: [chrome.declarativeNetRequest.ResourceType.MAIN_FRAME],
+      excludedRequestDomains: GATE_OPEN_DOMAINS,
+    },
+  };
+  await chrome.declarativeNetRequest.updateDynamicRules({
+    removeRuleIds: [GATE_RULE_ID],
+    addRules: current.enrollmentCode ? [] : [gate],
+  });
 }
 
 /** Official brand domains: refreshed from the API every 6 h, kept for offline use. */
@@ -91,7 +128,7 @@ async function checkGuardPage(page: PageFacts, sender: chrome.runtime.MessageSen
     // Rules first: instant, free, nothing but the URL and title leave the browser.
     const quick = await postCheckPage(settings.apiBase, base, headers);
     let verdict = quick;
-    if (quick.action !== 'block' && quick.source !== 'allowlist') {
+    if (ENTERPRISE && quick.action !== 'block' && quick.source !== 'allowlist') {
       // Unknown domain with a credential field: only now are page text and a screenshot sent.
       const screenshot = await captureScreenshot(sender.tab?.windowId);
       verdict = await postAnalyzePage(
@@ -209,9 +246,9 @@ async function applyManagedEnrollment() {
 
 chrome.runtime.onInstalled.addListener(() => {
   void getSettings().then(getOfficialDomains);
-  void applyManagedEnrollment();
+  void updateEnterpriseGate().then(applyManagedEnrollment);
 });
-chrome.runtime.onStartup.addListener(() => void applyManagedEnrollment());
+chrome.runtime.onStartup.addListener(() => void updateEnterpriseGate().then(applyManagedEnrollment));
 chrome.storage.onChanged.addListener((_changes, area) => {
   if (area === 'managed') void applyManagedEnrollment();
 });

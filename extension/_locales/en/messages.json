@@ -187,5 +187,17 @@
   },
   "popup_report_hint": {
     "message": "Only the domain is sent, never the full address or what you type."
+  },
+  "ext_name_enterprise": {
+    "message": "Cho9chmen Enterprise"
+  },
+  "gate_title": {
+    "message": "Company code required"
+  },
+  "gate_body": {
+    "message": "Your company protects this browser with Cho9chmen. Enter the company code from your IT team to browse."
+  },
+  "gate_help": {
+    "message": "No code? It's in the email from your company or in the Cho9chmen app."
   }
 }

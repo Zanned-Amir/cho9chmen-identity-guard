@@ -38,20 +38,24 @@ BRANCH="$(git rev-parse --abbrev-ref HEAD)"
 step "Building backend"
 ( cd backend && npm ci && npm run build ) || die "backend build"
 
-# The Chrome extension is offered on the site (/install): built against the live API, zipped into the
-# web app's public folder so it ships with the frontend build below.
-step "Building the Chrome extension download"
-( cd extension && npm ci && GUARD_API_URL=https://api.cho9chmen.tech/api npm run build ) || die "extension build"
+# Both Chrome extension editions are offered on the site (/install): built against the live API, zipped
+# into the web app's public folder so they ship with the frontend build below.
+step "Building the Chrome extension downloads (personal + enterprise)"
+( cd extension && npm ci ) || die "extension install"
 mkdir -p frontend/public/downloads
+for edition in personal enterprise; do
+  ( cd extension && GUARD_API_URL=https://api.cho9chmen.tech/api GUARD_EDITION=$edition GUARD_OUT_DIR=dist-$edition node build.mjs )     || die "extension build ($edition)"
+done
 python3 - <<'PY' || die "extension zip"
 import os, zipfile
-src, out = "extension/dist", "frontend/public/downloads/cho9chmen-extension.zip"
-with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-    for root, _, files in os.walk(src):
-        for f in files:
-            path = os.path.join(root, f)
-            z.write(path, os.path.join("cho9chmen-extension", os.path.relpath(path, src)))
-print("wrote", out, os.path.getsize(out), "bytes")
+for edition, name in (("personal", "cho9chmen-extension"), ("enterprise", "cho9chmen-extension-entreprise")):
+    src, out = f"extension/dist-{edition}", f"frontend/public/downloads/{name}.zip"
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        for root, _, files in os.walk(src):
+            for f in files:
+                path = os.path.join(root, f)
+                z.write(path, os.path.join(name, os.path.relpath(path, src)))
+    print("wrote", out, os.path.getsize(out), "bytes")
 PY
 
 step "Building frontend"

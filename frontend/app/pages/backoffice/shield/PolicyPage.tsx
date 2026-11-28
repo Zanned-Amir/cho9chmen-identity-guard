@@ -4,13 +4,14 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { z } from "zod";
 import { SectionCard } from "@/components/common/SectionCard";
-import { Button, Input, Select, Spinner, Toggle } from "@/components/ui";
+import { Button, Select, Spinner, Toggle } from "@/components/ui";
 import { useAppAbility } from "@/features/auth/AbilityContext";
 import { RequirePermission } from "@/features/auth/components/RequirePermission";
 import { AdminPageHeader } from "@/features/backoffice/components/AdminPageHeader";
 import { FormField } from "@/features/backoffice/components/FormField";
 import { SettingRow } from "@/features/backoffice/components/SettingRow";
 import type { GuardPolicy } from "@/features/shield/api";
+import { ThresholdRange } from "@/features/shield/components/ThresholdRange";
 import { useGuardPolicy, useUpdateGuardPolicy } from "@/features/shield/hooks";
 import { toastApiError } from "@/lib/api-error";
 
@@ -44,7 +45,6 @@ export default function PolicyPage() {
   const updatePolicy = useUpdateGuardPolicy();
 
   const {
-    register,
     control,
     handleSubmit,
     reset,
@@ -81,14 +81,32 @@ export default function PolicyPage() {
         <form onSubmit={handleSubmit(onSubmit)} className="flex max-w-3xl flex-col gap-6 px-4 py-5 md:px-8 md:py-8">
           <fieldset disabled={!canEdit} className="flex flex-col gap-6">
             <SectionCard title="Seuils de risque" description="Score de 0 à 100 calculé par les règles et l'IA.">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <FormField label="Bloquer à partir de" error={errors.block_threshold?.message}>
-                  <Input type="number" min={1} max={100} {...register("block_threshold")} />
-                </FormField>
-                <FormField label="Avertir à partir de" error={errors.warn_threshold?.message}>
-                  <Input type="number" min={1} max={100} {...register("warn_threshold")} />
-                </FormField>
-              </div>
+              <Controller
+                control={control}
+                name="warn_threshold"
+                render={({ field: warnField }) => (
+                  <Controller
+                    control={control}
+                    name="block_threshold"
+                    render={({ field: blockField }) => (
+                      <ThresholdRange
+                        warn={Number(warnField.value)}
+                        block={Number(blockField.value)}
+                        disabled={!canEdit}
+                        onChange={({ warn, block }) => {
+                          warnField.onChange(warn);
+                          blockField.onChange(block);
+                        }}
+                      />
+                    )}
+                  />
+                )}
+              />
+              {(errors.warn_threshold || errors.block_threshold) && (
+                <p className="mt-2 text-body-sm text-error">
+                  {errors.warn_threshold?.message ?? errors.block_threshold?.message}
+                </p>
+              )}
             </SectionCard>
 
             <SectionCard title="Analyse par l'IA" description="Appelée uniquement pour les pages inconnues qui demandent un mot de passe, un code ou une carte.">

@@ -1,0 +1,13 @@
+{{#> layout title=(t 'email.guard_enrollment_code.title')}}
+  <div class='iconBadge'><img src='cid:icon-security' alt='' /></div>
+  <span class='eyebrow'>{{t 'email.guard_enrollment_code.eyebrow'}}</span>
+  <h1 class='heading'>{{t 'email.guard_enrollment_code.title'}}</h1>
+  <p class='lead'>{{t 'email.guard_enrollment_code.message' organization=organizationName}}</p>
+  <div class='note'>
+    {{t 'email.guard_enrollment_code.code_label'}} : <strong>{{enrollmentCode}}</strong>
+  </div>
+  {{> button-ghost href=installLink label=(t 'email.guard_enrollment_code.cta')}}
+  <p class='lead'>{{t 'email.guard_enrollment_code.app'}}</p>
+  <p class='fineprint'>{{t 'email.guard_enrollment_code.privacy'}}</p>
+  <p class='fineprint'>{{t 'email.guard_enrollment_code.footer'}}</p>
+{{/layout}}

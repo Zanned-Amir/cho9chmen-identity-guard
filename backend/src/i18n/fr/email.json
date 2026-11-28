@@ -18,7 +18,8 @@
     "organization_invitation": "Invitation à rejoindre une organisation",
     "helpdesk_ticket_reply": "Nouvelle réponse à votre demande",
     "helpdesk_ticket_resolved": "Votre demande a été résolue",
-    "guard_company_alert": "Alerte : une page imite la connexion de votre entreprise"
+    "guard_company_alert": "Alerte : une page imite la connexion de votre entreprise",
+    "guard_enrollment_code": "Votre code d'inscription Cho9chmen"
   },
   "welcome": {
     "eyebrow": "Votre compte est prêt",
@@ -226,5 +227,15 @@
     "advice": "Conseil : prévenez vos équipes que cette adresse est fausse et demandez son retrait à l'hébergeur ou au registraire.",
     "cta": "Ouvrir la console",
     "footer": "Vous recevez cet e-mail car cette adresse est le contact sécurité de votre entreprise dans Cho9chmen."
+  },
+  "guard_enrollment_code": {
+    "eyebrow": "Cho9chmen Identity Guard",
+    "title": "Votre code d'inscription",
+    "message": "{organization} protège vos identifiants avec Cho9chmen. Installez l'extension Chrome, puis saisissez ce code dans Cho9chmen → Code entreprise.",
+    "code_label": "Code d'inscription",
+    "cta": "Installer l'extension",
+    "app": "Sur Android, connectez-vous à l'application Cho9chmen avec votre compte pour recevoir les alertes de l'entreprise.",
+    "privacy": "Cho9chmen ne lit jamais ce que vous tapez et ne garde aucun historique de navigation.",
+    "footer": "Vous recevez cet e-mail parce que votre entreprise vous a envoyé son code depuis la console Cho9chmen."
   }
 }

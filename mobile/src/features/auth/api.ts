@@ -74,6 +74,8 @@ export const listMyOrganizations = () =>
 export interface GuardSettings {
   mode: 'block' | 'warn';
   login_domains: string[];
+  /** Links a computer's Chrome extension to the company (Cho9chmen → Code entreprise). */
+  enrollment_code: string;
 }
 
 export const getGuardSettings = (organizationId: number) =>

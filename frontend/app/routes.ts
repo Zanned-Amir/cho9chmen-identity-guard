@@ -36,6 +36,7 @@ export default [
         route("shield/policy", "./pages/backoffice/shield/PolicyPage.tsx"),
         route("shield/feedback", "./pages/backoffice/shield/FeedbackPage.tsx"),
         route("shield/companies", "./pages/backoffice/shield/CompaniesPage.tsx"),
+        route("shield/pricing", "./pages/backoffice/shield/PricingPage.tsx"),
         route("shield/company-requests", "./pages/backoffice/shield/CompanyRequestsPage.tsx"),
         route("notifications", "./pages/backoffice/NotificationsPage.tsx"),
 

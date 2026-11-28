@@ -31,6 +31,7 @@ import {
   RejectGuardCompanyRequestDto,
 } from './dto/guard-company-request.dto';
 import { ConfirmGuardFeedbackDto, CreateGuardFeedbackDto } from './dto/guard-feedback.dto';
+import { UpdateGuardPricingDto } from './dto/guard-pricing.dto';
 import {
   ApproveOrganizationLoginDomainsDto,
   ConnectOrganizationAiKeyDto,
@@ -38,6 +39,7 @@ import {
   CreateProtectedBrandDto,
   EnrollGuardDto,
   RecordGuardOverrideDto,
+  SendEnrollmentCodeDto,
   UpdateGuardPolicyDto,
   UpdateOrganizationGuardSettingsDto,
   UpdateProtectedBrandDto,
@@ -45,7 +47,9 @@ import {
 import { GuardAlertService } from './guard-alert.service';
 import { GuardCompanyRequestService } from './guard-company-request.service';
 import { GuardConfigService } from './guard-config.service';
+import { GuardEnrollmentService } from './guard-enrollment.service';
 import { GuardFeedbackService } from './guard-feedback.service';
+import { GuardPricingService } from './guard-pricing.service';
 import { GuardPushService } from './guard-push.service';
 import { GuardStatsService } from './guard-stats.service';
 import { ShieldService } from './shield.service';
@@ -65,8 +69,16 @@ export class ShieldController {
     private readonly config: GuardConfigService,
     private readonly feedback: GuardFeedbackService,
     private readonly stats: GuardStatsService,
-    private readonly companyRequests: GuardCompanyRequestService
+    private readonly companyRequests: GuardCompanyRequestService,
+    private readonly pricing: GuardPricingService
   ) {}
+
+  /** Company pricing shown on the site and used by its estimator (edited in the backoffice). */
+  @Public()
+  @Get('pricing')
+  getGuardPricing() {
+    return this.pricing.getGuardPricing();
+  }
 
   /** Public form: a company asks for an account; our team creates it from the backoffice. */
   @Public()
@@ -144,8 +156,21 @@ export class AdminShieldController {
     private readonly config: GuardConfigService,
     private readonly stats: GuardStatsService,
     private readonly feedback: GuardFeedbackService,
-    private readonly companyRequests: GuardCompanyRequestService
+    private readonly companyRequests: GuardCompanyRequestService,
+    private readonly pricing: GuardPricingService
   ) {}
+
+  @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.read] }])
+  @Get('pricing')
+  getGuardPricingForAdmin() {
+    return this.pricing.getGuardPricing();
+  }
+
+  @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.update] }])
+  @Patch('pricing')
+  updateGuardPricing(@Body() dto: UpdateGuardPricingDto) {
+    return this.pricing.updateGuardPricing(dto);
+  }
 
   @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.read] }])
   @Get('company-requests')
@@ -293,7 +318,8 @@ export class OrganizationShieldController {
     private readonly config: GuardConfigService,
     private readonly stats: GuardStatsService,
     private readonly alerts: GuardAlertService,
-    private readonly pushNotices: GuardPushService
+    private readonly pushNotices: GuardPushService,
+    private readonly enrollment: GuardEnrollmentService
   ) {}
 
   @OrganizationPermissions('organization_security:read')
@@ -377,6 +403,14 @@ export class OrganizationShieldController {
   @Post('enrollment-code')
   regenerateEnrollmentCode(@CurrentOrganization() org: Organization) {
     return this.config.regenerateEnrollmentCode(org);
+  }
+
+  /** Emails the enrollment code to one member (body.user_id) or to every active member. */
+  @OrganizationPermissions('organization_security:update')
+  @HttpCode(200)
+  @Post('enrollment-code/send')
+  sendEnrollmentCode(@CurrentOrganization() org: Organization, @Body() dto: SendEnrollmentCodeDto) {
+    return this.enrollment.sendEnrollmentCode(org, dto.user_id);
   }
 
   @OrganizationPermissions('organization_security:read')

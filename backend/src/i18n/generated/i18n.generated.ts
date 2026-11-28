@@ -26,6 +26,7 @@ export type I18nTranslations = {
             "helpdesk_ticket_reply": string;
             "helpdesk_ticket_resolved": string;
             "guard_company_alert": string;
+            "guard_enrollment_code": string;
         };
         "welcome": {
             "eyebrow": string;
@@ -232,6 +233,16 @@ export type I18nTranslations = {
             "privacy": string;
             "advice": string;
             "cta": string;
+            "footer": string;
+        };
+        "guard_enrollment_code": {
+            "eyebrow": string;
+            "title": string;
+            "message": string;
+            "code_label": string;
+            "cta": string;
+            "app": string;
+            "privacy": string;
             "footer": string;
         };
     };

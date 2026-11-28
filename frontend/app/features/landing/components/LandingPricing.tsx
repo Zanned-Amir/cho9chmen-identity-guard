@@ -1,6 +1,8 @@
 import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
+import { PricingEstimator } from "@/features/pricing/components/PricingEstimator";
+import { bracketLabels, formatDt, useCompanyPricing } from "@/features/pricing/pricing";
 import { PRICING } from "../content";
 
 type Plan = (typeof PRICING.plans)[number];
@@ -32,7 +34,18 @@ function Features({ items, inverse = false }: { items: readonly string[]; invers
 
 /** People never pay; organisations do. One block per audience instead of three look-alike cards. */
 export function LandingPricing() {
+  const { data: pricing } = useCompanyPricing();
   const [personal, ...organisations] = PRICING.plans;
+  // Live pricing from the backoffice; the static copy is only a fallback while it loads.
+  const tiers = pricing ? bracketLabels(pricing) : PRICING.tiers;
+  const discounts = pricing
+    ? [
+        `Paiement annuel : −${pricing.annual_discount_pct} %`,
+        `Votre propre clé IA : −${pricing.own_ai_key_discount_pct} %`,
+        `Écoles, associations et secteur public : −${pricing.nonprofit_discount_pct} %`,
+      ]
+    : PRICING.discounts;
+  const fromPrice = pricing ? `dès ${formatDt(Math.min(...pricing.tiers.map((t) => t.price)))}` : null;
   return (
     <section id="pricing" className="scroll-mt-20 bg-background px-6 py-16 lg:py-28">
       <div className="mx-auto max-w-[1160px]">
@@ -68,7 +81,7 @@ export function LandingPricing() {
               >
                 <h3 className="text-h4 text-foreground">{plan.name}</h3>
                 <p className="mt-4 flex flex-wrap items-baseline gap-x-2">
-                  <span className="text-h2 text-primary">{plan.price}</span>
+                  <span className="text-h2 text-primary">{plan.key === "business" && fromPrice ? fromPrice : plan.price}</span>
                   {plan.period && <span className="text-body-sm text-foreground-secondary">{plan.period}</span>}
                 </p>
                 <div className="mt-8 flex-1">
@@ -92,7 +105,7 @@ export function LandingPricing() {
             <p className="text-body-sm text-foreground-secondary">Toute l'équipe paie le prix de sa tranche.</p>
           </div>
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {PRICING.tiers.map((tier, index) => (
+            {tiers.map((tier, index) => (
               <div
                 key={tier.seats}
                 className={`flex flex-col rounded-2xl bg-white p-4 ${index === 0 ? "ring-1 ring-success/40" : ""}`}
@@ -104,7 +117,7 @@ export function LandingPricing() {
             ))}
           </div>
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-            {PRICING.discounts.map((item) => (
+            {discounts.map((item) => (
               <li key={item} className="flex items-center gap-2 text-body-sm text-foreground">
                 <Check className="size-4 shrink-0 text-success" aria-hidden />
                 {item}
@@ -112,6 +125,12 @@ export function LandingPricing() {
             ))}
           </ul>
         </div>
+
+        {pricing && (
+          <div className="mt-6">
+            <PricingEstimator pricing={pricing} />
+          </div>
+        )}
       </div>
     </section>
   );

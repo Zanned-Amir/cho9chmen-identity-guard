@@ -136,7 +136,7 @@ export const PRICING = {
     {
       key: "business",
       name: "Entreprise",
-      price: "dès 2 DT",
+      price: "dès 4 DT",
       period: "/ employé / mois",
       features: [
         "Gratuit jusqu'à 10 employés",
@@ -162,11 +162,11 @@ export const PRICING = {
   /** Volume brackets: the whole company pays the price of its bracket. */
   tiers: [
     { seats: "1 – 10 employés", price: "Gratuit", note: "Pour les TPE" },
-    { seats: "11 – 50", price: "4 DT", note: "par employé / mois" },
-    { seats: "51 – 100", price: "3,5 DT", note: "par employé / mois" },
-    { seats: "101 – 500", price: "3 DT", note: "par employé / mois" },
-    { seats: "501 – 1 000", price: "2,5 DT", note: "par employé / mois" },
-    { seats: "1 000 +", price: "2 DT", note: "ou sur devis" },
+    { seats: "11 – 50", price: "6 DT", note: "par employé / mois" },
+    { seats: "51 – 200", price: "5,5 DT", note: "par employé / mois" },
+    { seats: "201 – 500", price: "5 DT", note: "par employé / mois" },
+    { seats: "501 – 1 000", price: "4,5 DT", note: "par employé / mois" },
+    { seats: "1 001 +", price: "4 DT", note: "ou sur devis" },
   ],
   discounts: [
     "Paiement annuel : 2 mois offerts (−17 %)",

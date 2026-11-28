@@ -45,6 +45,7 @@ const BACKOFFICE_ENTRIES: AdminSearchEntry[] = [
   { label: "Nouvelle marque", to: "/backoffice/shield/brands/new", section: "Bouclier", keywords: ["ajouter marque", "banque", "registre"], permission: SECURITY_UPDATE, isAction: true },
   { label: "Politique du bouclier", to: "/backoffice/shield/policy", section: "Bouclier", keywords: ["seuils", "ia", "modèle", "haiku", "opus", "policy"], permission: SECURITY_READ },
   { label: "Entreprises", to: "/backoffice/shield/companies", section: "Bouclier", keywords: ["organisations", "domaines à vérifier", "approuver", "companies"], permission: SECURITY_READ },
+  { label: "Tarifs entreprise", to: "/backoffice/shield/pricing", section: "Bouclier", keywords: ["prix", "pricing", "tranches", "réductions", "estimateur", "tva"], permission: SECURITY_READ },
   { label: "Signalements d'erreur", to: "/backoffice/shield/feedback", section: "Bouclier", keywords: ["feedback", "page fausse", "c'est une erreur", "signaler"], permission: SECURITY_READ },
   { label: "Membres de l'équipe", to: "/backoffice/team/members", section: "Équipe et rôles", keywords: ["staff", "utilisateurs", "admins"], permission: { action: "read", resource: "users" } },
   { label: "Rôles", to: "/backoffice/team/roles", section: "Équipe et rôles", keywords: ["permissions", "accès"], permission: { action: "read", resource: "roles" } },

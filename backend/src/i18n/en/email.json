@@ -18,7 +18,8 @@
     "organization_invitation": "You've Been Invited to Join an Organization",
     "helpdesk_ticket_reply": "New Reply to Your Support Request",
     "helpdesk_ticket_resolved": "Your Support Request Was Resolved",
-    "guard_company_alert": "Alert: a page is imitating your company sign-in"
+    "guard_company_alert": "Alert: a page is imitating your company sign-in",
+    "guard_enrollment_code": "Your Cho9chmen enrollment code"
   },
   "welcome": {
     "eyebrow": "Your account is ready",
@@ -226,5 +227,15 @@
     "advice": "Tip: tell your teams this address is fake and ask the host or registrar to take it down.",
     "cta": "Open the console",
     "footer": "You receive this email because this address is your company's security contact in Cho9chmen."
+  },
+  "guard_enrollment_code": {
+    "eyebrow": "Cho9chmen Identity Guard",
+    "title": "Your enrollment code",
+    "message": "{organization} protects your sign-ins with Cho9chmen. Install the Chrome extension, then enter this code in Cho9chmen → Company code.",
+    "code_label": "Enrollment code",
+    "cta": "Install the extension",
+    "app": "On Android, sign in to the Cho9chmen app with your account to receive your company's alerts.",
+    "privacy": "Cho9chmen never reads what you type and keeps no browsing history.",
+    "footer": "You receive this email because your company sent you its code from the Cho9chmen console."
   }
 }

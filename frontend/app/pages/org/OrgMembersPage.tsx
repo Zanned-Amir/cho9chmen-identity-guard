@@ -1,15 +1,24 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { UserPlus } from "lucide-react";
+import { Ban, RotateCcw, Send, UserMinus, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 import { SectionCard } from "@/components/common/SectionCard";
 import { Button, Input, Spinner, StatusPill } from "@/components/ui";
 import { AdminPageHeader } from "@/features/backoffice/components/AdminPageHeader";
 import { FormField } from "@/features/backoffice/components/FormField";
-import { useInviteOrganizationMember, useOrganizationMembers } from "@/features/org/hooks";
+import { DropdownActionMenu } from "@/features/backoffice/components/DropDownActionsMenu";
+import type { OrganizationMember } from "@/features/org/api";
+import {
+  useInviteOrganizationMember,
+  useOrganizationMembers,
+  useRemoveMember,
+  useSendEnrollmentCode,
+  useSetMemberStatus,
+} from "@/features/org/hooks";
 import { useOrgStore } from "@/features/org/store";
 import { toastApiError } from "@/lib/api-error";
+import { useModal } from "@/lib/context/ModalContext";
 
 const inviteSchema = z.object({ email: z.email("Adresse e-mail invalide.") });
 
@@ -18,6 +27,10 @@ export default function OrgMembersPage() {
   const organizationId = useOrgStore((state) => state.organizationId);
   const { data, isLoading } = useOrganizationMembers(organizationId);
   const invite = useInviteOrganizationMember(organizationId);
+  const sendCode = useSendEnrollmentCode(organizationId);
+  const setStatus = useSetMemberStatus(organizationId);
+  const remove = useRemoveMember(organizationId);
+  const { openConfirmModal } = useModal();
   const members = data?.data ?? [];
 
   const {
@@ -37,6 +50,57 @@ export default function OrgMembersPage() {
     }
   };
 
+  const onSendCode = async (userId?: number, email?: string) => {
+    try {
+      const { sent } = await sendCode.mutateAsync(userId);
+      toast.success(email ? `Code d'inscription envoyé à ${email}` : `Code d'inscription envoyé à ${sent} membre${sent > 1 ? "s" : ""}`);
+    } catch (error) {
+      toastApiError(error, "Impossible d'envoyer le code d'inscription.");
+    }
+  };
+
+  const label = (m: OrganizationMember) => m.user?.full_name || m.user?.email || "ce membre";
+
+  const toggleAccess = (m: OrganizationMember) => {
+    const suspend = m.status === "active";
+    openConfirmModal({
+      icon: suspend ? <Ban className="size-5" /> : <RotateCcw className="size-5" />,
+      iconVariant: suspend ? "danger" : "warning",
+      title: suspend ? `Suspendre l'accès de ${label(m)} ?` : `Réactiver l'accès de ${label(m)} ?`,
+      description: suspend
+        ? "Il ne peut plus ouvrir la console ni recevoir les alertes de l'entreprise, jusqu'à sa réactivation."
+        : "Il retrouve l'accès à la console et aux alertes de l'entreprise.",
+      confirmLabel: suspend ? "Suspendre" : "Réactiver",
+      confirmVariant: suspend ? "danger" : "primary",
+      onConfirm: async () => {
+        try {
+          await setStatus.mutateAsync({ userId: m.user_id, status: suspend ? "suspended" : "active" });
+          toast.success(suspend ? "Accès suspendu" : "Accès réactivé");
+        } catch (error) {
+          toastApiError(error, "Impossible de modifier l'accès de ce membre.");
+        }
+      },
+    });
+  };
+
+  const confirmRemove = (m: OrganizationMember) =>
+    openConfirmModal({
+      icon: <UserMinus className="size-5" />,
+      iconVariant: "danger",
+      title: `Retirer ${label(m)} de l'entreprise ?`,
+      description: "Il perd l'accès à la console et aux alertes. Pour revenir, il faudra l'inviter à nouveau.",
+      confirmLabel: "Retirer",
+      confirmVariant: "danger",
+      onConfirm: async () => {
+        try {
+          await remove.mutateAsync(m.user_id);
+          toast.success("Membre retiré");
+        } catch (error) {
+          toastApiError(error, "Impossible de retirer ce membre.");
+        }
+      },
+    });
+
   return (
     <>
       <AdminPageHeader title="Membres" subtitle="Les administrateurs qui gèrent la protection de l'entreprise." />
@@ -53,7 +117,18 @@ export default function OrgMembersPage() {
           </form>
         </SectionCard>
 
-        <SectionCard title="Membres actuels">
+        <SectionCard
+          title="Membres actuels"
+          description="Le code d'inscription relie l'extension Chrome d'un poste à votre entreprise. Il apparaît aussi dans l'application Android du membre connecté."
+          actions={
+            members.length > 0 ? (
+              <Button type="button" variant="secondary" onClick={() => onSendCode()} disabled={sendCode.isPending}>
+                <Send className="size-4" />
+                Envoyer le code à tous
+              </Button>
+            ) : undefined
+          }
+        >
           {isLoading ? (
             <div className="flex justify-center py-6">
               <Spinner />
@@ -68,9 +143,20 @@ export default function OrgMembersPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="text-caption text-foreground-muted">{member.role?.label ?? member.role?.name}</span>
-                    <StatusPill tone={member.status === "active" ? "success" : "neutral"}>
-                      {member.status === "active" ? "Actif" : member.status}
+                    <StatusPill tone={member.status === "active" ? "success" : member.status === "suspended" ? "error" : "neutral"}>
+                      {member.status === "active" ? "Actif" : member.status === "suspended" ? "Suspendu" : member.status}
                     </StatusPill>
+                    <DropdownActionMenu
+                      actions={[
+                        ...(member.status === "active"
+                          ? [{ label: "Envoyer le code d'inscription", icon: <Send className="size-4" />, onClick: () => onSendCode(member.user_id, member.user?.email) }]
+                          : []),
+                        member.status === "active"
+                          ? { label: "Suspendre l'accès", icon: <Ban className="size-4" />, destructive: true, onClick: () => toggleAccess(member) }
+                          : { label: "Réactiver l'accès", icon: <RotateCcw className="size-4" />, onClick: () => toggleAccess(member) },
+                        { label: "Retirer de l'entreprise", icon: <UserMinus className="size-4" />, destructive: true, onClick: () => confirmRemove(member) },
+                      ]}
+                    />
                   </div>
                 </li>
               ))}

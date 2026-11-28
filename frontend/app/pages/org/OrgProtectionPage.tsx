@@ -56,7 +56,7 @@ const toValues = (s: OrganizationGuardSettings): Values => ({
 
 const TABS = [
   { key: "domains", label: "Pages de connexion" },
-  { key: "rules", label: "Règles" },
+  { key: "rules", label: "Sites bloqués" },
   { key: "behaviour", label: "Comportement" },
   { key: "alerts", label: "Alertes" },
   { key: "ai", label: "Clé IA" },

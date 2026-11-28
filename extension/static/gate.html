@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cho9chmen</title>
+  <link rel="stylesheet" href="popup.css">
+  <style>
+    body { width: auto; min-height: 100vh; margin: 0; display: grid; place-items: center; background: #0D2853; }
+    .gate { width: min(440px, calc(100vw - 32px)); background: #FFFFFF; border-radius: 20px; overflow: hidden; box-shadow: 0 24px 64px rgba(5, 14, 31, 0.45); }
+    .gate .main { padding: 24px; }
+    .gate h1 { margin: 0 0 8px; font: 700 22px/1.3 'C9 Instrument', 'C9 Cairo', sans-serif; color: #0D2853; }
+    .gate p { margin: 0 0 16px; color: #66635C; line-height: 1.5; }
+    .gate .target { font-family: ui-monospace, monospace; font-size: 12px; color: #A8A49B; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <div class="gate">
+    <header class="head"><img src="icons/lockup-white.svg" alt="Cho9chmen Identity Guard" height="34"></header>
+    <main class="main">
+      <h1 id="gate-title"></h1>
+      <p id="gate-body"></p>
+      <form id="gate-form" class="row">
+        <input id="gate-code" class="control" autocomplete="off" spellcheck="false" maxlength="20" autofocus>
+        <button class="btn" id="gate-button" type="submit"></button>
+      </form>
+      <p class="error" id="gate-error" hidden></p>
+      <p class="hint" id="gate-help"></p>
+      <p class="target" id="gate-target"></p>
+    </main>
+  </div>
+  <script src="gate.js"></script>
+</body>
+</html>

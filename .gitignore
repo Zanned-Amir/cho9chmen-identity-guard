@@ -57,3 +57,6 @@ frontend/DESIGN-TOKENS.md
 
 # Built on deploy (scripts/deploy/deploy.sh), served at /downloads
 frontend/public/downloads/
+
+# Extension builds per edition (build.mjs GUARD_OUT_DIR)
+extension/dist-*/
