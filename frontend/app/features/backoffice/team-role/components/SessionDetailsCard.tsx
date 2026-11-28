@@ -33,7 +33,7 @@ function formatDateTime(value: string | null | undefined): string {
 // than a blank/raw string.
 function formatSessionScope(scope: string | null): string {
   if (scope === "backoffice") return "Back-office";
-  if (scope === "storefront") return "Boutique";
+  if (scope === "storefront") return "Espace client";
   return "Non précisée";
 }
 

@@ -16,17 +16,6 @@ import { LoggerMiddleware } from './common/middleware/logger.middleware';
 import { readBooleanEnv, readTriStateEnv } from './common/utils/env.util';
 import { validationSchema } from './config/env.config';
 import oauthConfig from './config/oauth.config';
-import { Invoice } from './modules/billing/invoices/invoice.entity';
-import { PaymentWebhookEvent } from './modules/billing/payments/entities/payment-webhook-event.entity';
-import { Payment } from './modules/billing/payments/entities/payment.entity';
-import { PlanPrice } from './modules/billing/subscriptions/entities/plan-price.entity';
-import { Plan } from './modules/billing/subscriptions/entities/plan.entity';
-import { Subscription } from './modules/billing/subscriptions/entities/subscription.entity';
-import { SlaPolicy } from './modules/helpdesk/entities/sla-policy.entity';
-import { TicketEvent } from './modules/helpdesk/entities/ticket-event.entity';
-import { TicketMessage } from './modules/helpdesk/entities/ticket-message.entity';
-import { TicketTag } from './modules/helpdesk/entities/ticket-tag.entity';
-import { Ticket } from './modules/helpdesk/entities/ticket.entity';
 // Identity
 import { AdminActivityLogModule } from './modules/identity/admin-activity-log/admin-activity-log.module';
 import { AdminActivityLog } from './modules/identity/admin-activity-log/entities/admin-activity-log.entity';
@@ -147,19 +136,8 @@ import { ProtectedBrand } from './modules/security/shield/entities/protected-bra
             OrganizationActivityLog,
 
             // Billing
-            Invoice,
-            Payment,
-            PaymentWebhookEvent,
-            Plan,
-            PlanPrice,
-            Subscription,
 
             // Helpdesk
-            Ticket,
-            TicketMessage,
-            TicketEvent,
-            TicketTag,
-            SlaPolicy,
             Invitation,
 
             // Integrations

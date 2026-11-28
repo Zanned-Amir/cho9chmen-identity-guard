@@ -25,7 +25,6 @@
     "seed:update-role": "ts-node -r tsconfig-paths/register src/database/seed/index.ts update-role",
     "seed:roles": "ts-node -r tsconfig-paths/register src/database/seed/index.ts seed-roles",
     "seed:organization-roles": "ts-node -r tsconfig-paths/register src/database/seed/index.ts seed-organization-roles",
-    "seed:sla-policies": "ts-node -r tsconfig-paths/register src/database/seed/index.ts seed-sla-policies",
     "seed:run-sql": "ts-node -r tsconfig-paths/register src/database/seed/index.ts run-sql",
     "migration:generate": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js -d src/database/datasource.ts migration:generate",
     "migration:create": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js -d src/database/datasource.ts migration:create",

@@ -44,7 +44,7 @@ export default function ProfileSettingsPage() {
       <AdminPageHeader
         breadcrumbs={[
           { label: "Tableau de bord", to: "/backoffice/overview/dashboard" },
-          { label: "Paramètres", to: "/backoffice/settings/general" },
+          { label: "Paramètres", to: "/backoffice/settings/profile" },
           { label: "Mon profil" },
         ]}
         title="Mon profil"

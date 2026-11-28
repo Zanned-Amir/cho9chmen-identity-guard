@@ -5,8 +5,6 @@ import { config } from 'dotenv';
 import { DataSource, IsNull, type Repository } from 'typeorm';
 
 import { SALT_ROUNDS } from 'src/modules/identity/auth/constant/auth.constant';
-import { SlaPolicy } from 'src/modules/helpdesk/entities/sla-policy.entity';
-import type { TicketPriority } from 'src/modules/helpdesk/helpdesk.types';
 import { OrganizationRole } from 'src/modules/identity/organization/entities/organization-role.entity';
 import {
   BUILT_IN_ORGANIZATION_ROLE,
@@ -40,13 +38,6 @@ interface SeedRole {
   is_system?: boolean;
 }
 
-interface SeedSlaPolicy {
-  name: string;
-  priority: TicketPriority;
-  team: string | null;
-  first_response_minutes: number;
-  resolution_minutes: number;
-}
 
 interface SeedOrganizationRole {
   name: string;
@@ -205,38 +196,6 @@ export class DatabaseSeeder {
     }
   }
 
-  /**
-   * Default SLA policies (sla-policies.json), upserted by priority + team.
-   * Runs after seedTeams: team-specific ones refer to teams by slug.
-   */
-  async seedSlaPolicies(): Promise<void> {
-    console.log('🌱 Starting SLA policy seeding...');
-    const policies = this.dataSource.getRepository(SlaPolicy);
-    const teams = this.dataSource.getRepository(Team);
-    const rows = this.loadJsonFile<SeedSlaPolicy>('sla-policies.json');
-
-    for (const row of rows) {
-      const team = row.team ? await teams.findOne({ where: { slug: row.team } }) : null;
-      if (row.team && !team) {
-        console.log(`⚠️  Skipped SLA policy "${row.name}": team '${row.team}' not found`);
-        continue;
-      }
-      const team_id = team?.id ?? null;
-      const existing = await policies.findOne({
-        where: { priority: row.priority, team_id: team_id ?? IsNull() },
-      });
-      const policy = existing ?? policies.create({ priority: row.priority, team_id });
-      Object.assign(policy, {
-        name: row.name,
-        first_response_minutes: row.first_response_minutes,
-        resolution_minutes: row.resolution_minutes,
-        is_active: true,
-      });
-      await policies.save(policy);
-      console.log(`${existing ? '✅ Updated' : '✨ Created'} SLA policy: ${row.name}`);
-    }
-    console.log('✓ SLA policy seeding completed\n');
-  }
 
   async seedTeams(): Promise<void> {
     console.log('🌱 Starting team seeding...');
@@ -461,7 +420,6 @@ export class DatabaseSeeder {
       await this.seedRoles();
       await this.seedOrganizationRoles();
       await this.seedTeams();
-      await this.seedSlaPolicies();
       await this.seedUsers(forceUpdateUsers);
 
       console.log('========================================');
@@ -595,9 +553,6 @@ if (require.main === module) {
           case 'seed-organization-roles':
             await seeder.seedOrganizationRoles();
             break;
-          case 'seed-sla-policies':
-            await seeder.seedSlaPolicies();
-            break;
           case 'seed-teams':
             await seeder.seedTeams();
             break;
@@ -630,7 +585,6 @@ Commands:
                                         Upserts by name — replaces permissions, doesn't merge, so a
                                         removed permission actually disappears (unlike update-role below)
   seed-organization-roles             - Re-sync the default organization roles from organization-roles.json
-  seed-sla-policies                   - Re-sync helpdesk SLA policies from sla-policies.json
   seed-teams                          - Seed teams only
   run-sql                             - Run src/combined.sql (from "npm run combine:sql") against the database
   list-roles                          - List all roles

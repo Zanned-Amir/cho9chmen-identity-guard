@@ -47,7 +47,7 @@ function SecuritySettingsPageContent() {
       <AdminPageHeader
         breadcrumbs={[
           { label: "Tableau de bord", to: "/backoffice/overview/dashboard" },
-          { label: "Paramètres", to: "/backoffice/settings/general" },
+          { label: "Paramètres", to: "/backoffice/settings/profile" },
           { label: "Sécurité" },
         ]}
         title="Sécurité"

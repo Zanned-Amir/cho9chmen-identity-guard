@@ -160,7 +160,7 @@ NestJS 11 + TypeORM + PostgreSQL + Redis. Our code is in `src/modules/security/`
 | `GUARD_EVAL_MODE_ENABLED` | `true` only on a dev machine running `eval/`. Never in production |
 | `GUARD_KEY_SECRET` | Long random string that encrypts companies' own AI keys (AES-256-GCM). Required in production; changing it invalidates stored keys |
 
-Older modules (`security/scans`, `threat-intel`, `simulations`, `helpdesk`, `billing`) come from our starter and belong to **other tracks**: their modules are **not registered** (no routes, no cron jobs; billing/helpdesk entities stay registered so the schema and seeds work). Don't extend or re-enable them.
+Modules from our starter that belong to **other tracks** (`security/scans`, `threat-intel`, `simulations`, `helpdesk`, `billing`) have been **removed** from the codebase. Only the rule engine (`security/analysis/heuristics.service.ts`) is reused, as the guard's first layer.
 
 ---
 
@@ -280,7 +280,7 @@ Swagger is off in production; the eval ablation header is refused; the fake demo
 | Held-out test run (rules / AI / full, screenshots) | ✅ done once, 2026-11-28 17:45 UTC; numbers in `eval/results.md` and the written report §7 |
 | **Chrome extension** (firewall, block screen, banners, popup, 4 languages) | ✅ load `extension/dist` unpacked |
 | Root `README.md` with the disclosure list | ✅ (update it when you add a model, API, dataset, font or template) |
-| Out-of-scope routes off (billing, helpdesk, scans, threat-intel, simulations: modules not registered, routes return 404) | ✅ |
+| Out-of-scope code removed (billing, helpdesk, scans, threat-intel, simulations; e-commerce screens of the frontend starter) | ✅ |
 | Blind chat set written by a teammate (~30 cases) | ❌ |
 | « Got this wrong » feedback (extension, mobile, `/backoffice/shield/feedback`) | ✅ |
 | Production deploy (CI/CD on `main`, https://cho9chmen.tech) | ✅ (AI layer off there until `ANTHROPIC_API_KEY` is set on the server) |

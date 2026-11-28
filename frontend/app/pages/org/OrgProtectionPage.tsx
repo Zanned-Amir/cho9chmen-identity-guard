@@ -14,6 +14,7 @@ import { useOrgStore } from "@/features/org/store";
 import type { OrganizationGuardSettings } from "@/features/shield/api";
 import { OrgAiKeyCard } from "@/features/shield/components/OrgAiKeyCard";
 import { OrgAlertsCard } from "@/features/shield/components/OrgAlertsCard";
+import { OrgPushCard } from "@/features/shield/components/OrgPushCard";
 import { useOrganizationGuardSettings, useUpdateOrganizationGuardSettings } from "@/features/shield/hooks";
 import { toastApiError } from "@/lib/api-error";
 import { cn } from "@/lib/utils";
@@ -219,7 +220,12 @@ export default function OrgProtectionPage() {
             </div>
           </form>
 
-          {tab === "alerts" && <OrgAlertsCard organizationId={organizationId} settings={settings} />}
+          {tab === "alerts" && (
+            <>
+              <OrgAlertsCard organizationId={organizationId} settings={settings} />
+              <OrgPushCard organizationId={organizationId} />
+            </>
+          )}
           {tab === "ai" && <OrgAiKeyCard organizationId={organizationId} settings={settings} />}
         </div>
       )}

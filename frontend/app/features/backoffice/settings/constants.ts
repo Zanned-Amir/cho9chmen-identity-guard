@@ -1,45 +1,7 @@
 import { useAppAbility } from "@/features/auth/AbilityContext";
 
-/** Shared across every settings page (Figma node 566:12452's SubNav) — was
- * previously duplicated verbatim in each of the 7 stub pages. */
+/** Settings tabs: only the pages this product has (the e-commerce tabs of the starter are gone). */
 export const SETTINGS_SUBNAV = [
-  {
-    resource: "config",
-    label: "Général",
-    value: "general",
-    to: "/backoffice/settings/general",
-    exact: true,
-  },
-  {
-    resource: "config",
-    label: "Livraison",
-    value: "delivery",
-    to: "/backoffice/settings/delivery",
-  },
-  {
-    resource: "config",
-    label: "Taxes",
-    value: "taxes",
-    to: "/backoffice/settings/taxes",
-  },
-  {
-    resource: "payments_config",
-    label: "Paiements",
-    value: "payments",
-    to: "/backoffice/settings/payments",
-  },
-  {
-    resource: "config",
-    label: "Notifications",
-    value: "notifications",
-    to: "/backoffice/settings/notifications",
-  },
-  {
-    resource: "event_subscription_config",
-    label: "Abonnements",
-    value: "event-subscriptions",
-    to: "/backoffice/settings/event-subscriptions",
-  },
   {
     resource: "security_config",
     label: "Sécurité",
