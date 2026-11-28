@@ -92,6 +92,12 @@
   "reason_confirmed_report": {
     "message": "صفحة أبلغ عنها المستخدمون وأكّد فريق الشقشمان أنها مزيفة"
   },
+  "reason_company_blocked_domain": {
+    "message": "شركتك لا تسمح بإدخال بيانات الدخول على هذا الموقع"
+  },
+  "reason_company_trusted_domain": {
+    "message": "موقع موثوق لدى شركتك"
+  },
   "reason_risky_tld": {
     "message": "نهاية عنوان غير معتادة"
   },

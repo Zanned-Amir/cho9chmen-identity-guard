@@ -7,7 +7,7 @@ type Template = (p: { brand: string | null; domain: string; official: string | n
 
 /** Fallback copy when the AI did not write one (rules-only verdicts, AI unavailable). */
 const MESSAGES: Record<
-  'block' | 'warn_unverified' | 'warn_rules',
+  'block' | 'warn_unverified' | 'warn_rules' | 'company_blocked',
   Record<GuardLanguage, Template>
 > = {
   block: {
@@ -70,6 +70,25 @@ const MESSAGES: Record<
     ar: ({ domain }) => ({
       headline: 'احذر',
       explanation: `${domain} يحمل علامات مريبة. تحقّق من العنوان قبل الكتابة.`,
+    }),
+  },
+  // `brand` carries the company name here.
+  company_blocked: {
+    'aeb-Latn': ({ brand, domain }) => ({
+      headline: 'Mamnou3 houni',
+      explanation: `${brand ?? 'Charektek'} ma t7ebech tekteb mot de passe wala code 3la ${domain}. Ken t7eb testa3mlou, kallem el équipe informatique.`,
+    }),
+    fr: ({ brand, domain }) => ({
+      headline: 'Site non autorisé',
+      explanation: `${brand ?? 'Votre entreprise'} n'autorise pas la saisie d'identifiants sur ${domain}. Pour un besoin réel, contactez votre équipe informatique.`,
+    }),
+    en: ({ brand, domain }) => ({
+      headline: 'Site not allowed',
+      explanation: `${brand ?? 'Your company'} doesn't allow entering credentials on ${domain}. If you need it, contact your IT team.`,
+    }),
+    ar: ({ brand, domain }) => ({
+      headline: 'موقع غير مسموح به',
+      explanation: `${brand ?? 'شركتك'} لا تسمح بإدخال بيانات الدخول على ${domain}. إن احتجت إليه فاتصل بفريق الإعلامية.`,
     }),
   },
 };

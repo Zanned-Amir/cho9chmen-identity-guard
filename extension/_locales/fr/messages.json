@@ -92,6 +92,12 @@
   "reason_confirmed_report": {
     "message": "Page signalée par des utilisateurs et confirmée fausse par l'équipe Cho9chmen"
   },
+  "reason_company_blocked_domain": {
+    "message": "Ton entreprise n'autorise pas la saisie d'identifiants sur ce site"
+  },
+  "reason_company_trusted_domain": {
+    "message": "Site de confiance de ton entreprise"
+  },
   "reason_risky_tld": {
     "message": "Terminaison d'adresse inhabituelle"
   },

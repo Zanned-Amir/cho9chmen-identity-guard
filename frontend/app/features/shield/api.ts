@@ -81,6 +81,10 @@ export interface OrganizationGuardSettings {
   ai_model: GuardAiModel | null;
   ai_key_status: "connected" | "rejected" | null;
   ai_key_checked_at: string | null;
+  /** Company rule: no credentials on these sites for its staff. */
+  blocked_domains: string[];
+  /** Company rule: never interrupted for its staff. */
+  trusted_domains: string[];
   /** Login domains our team has checked; only these join the shared registry. */
   approved_login_domains: string[];
   /** Security team mailbox for "a page is imitating your company" alerts. */
@@ -93,7 +97,7 @@ export interface OrganizationGuardSettings {
 export type GuardAiModel = "claude-haiku-5-5" | "claude-opus-5-5";
 
 export type OrganizationGuardSettingsPayload = Partial<
-  Pick<OrganizationGuardSettings, "login_domains" | "keywords" | "mode" | "allow_override" | "default_language" | "alert_email">
+  Pick<OrganizationGuardSettings, "login_domains" | "keywords" | "blocked_domains" | "trusted_domains" | "mode" | "allow_override" | "default_language" | "alert_email">
 >;
 
 /** "Cho9chmen got this wrong" reports, aggregated per domain (no URL, no user). */

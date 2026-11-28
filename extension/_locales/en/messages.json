@@ -92,6 +92,12 @@
   "reason_confirmed_report": {
     "message": "Reported by users and confirmed fake by the Cho9chmen team"
   },
+  "reason_company_blocked_domain": {
+    "message": "Your company doesn't allow credentials on this site"
+  },
+  "reason_company_trusted_domain": {
+    "message": "Trusted by your company"
+  },
   "reason_risky_tld": {
     "message": "Unusual address ending"
   },

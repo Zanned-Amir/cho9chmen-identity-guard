@@ -92,6 +92,12 @@
   "reason_confirmed_report": {
     "message": "Page signalawha el users w l'équipe Cho9chmen akdet elli hiya fausse"
   },
+  "reason_company_blocked_domain": {
+    "message": "Charektek ma t7ebech tekteb identifiants 3al site hedha"
+  },
+  "reason_company_trusted_domain": {
+    "message": "Site charektek tethi9 fih"
+  },
   "reason_risky_tld": {
     "message": "Akher el adresse ghrib"
   },

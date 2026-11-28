@@ -29,6 +29,14 @@ export class OrganizationGuardSettings extends NumericTimestampedEntity {
   @Column({ type: 'jsonb', default: () => "'[]'" })
   approved_login_domains: string[];
 
+  /** Company rule: employees may never type credentials on these sites (e.g. personal webmail, file-sharing). */
+  @Column({ type: 'jsonb', default: () => "'[]'" })
+  blocked_domains: string[];
+
+  /** Company rule: partner or internal sites the guard never interrupts for this company's staff. */
+  @Column({ type: 'jsonb', default: () => "'[]'" })
+  trusted_domains: string[];
+
   /** Words that identify the company in a lookalike domain (lowercase). */
   @Column({ type: 'jsonb', default: () => "'[]'" })
   keywords: string[];

@@ -104,6 +104,18 @@ export class UpdateOrganizationGuardSettingsDto {
   keywords?: string[];
 
   @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(200)
+  @Matches(DOMAIN, { each: true, message: 'Each blocked site must look like wetransfer.com' })
+  blocked_domains?: string[];
+
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(200)
+  @Matches(DOMAIN, { each: true, message: 'Each trusted site must look like partner.tn' })
+  trusted_domains?: string[];
+
+  @IsOptional()
   @IsIn(['block', 'warn'])
   mode?: 'block' | 'warn';
 

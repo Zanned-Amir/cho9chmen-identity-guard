@@ -31,6 +31,12 @@ const schema = z.object({
     .string()
     .refine((v) => splitList(v).every((d) => DOMAIN.test(d)), "Chaque domaine doit ressembler à mail.entreprise.tn."),
   keywords: z.string(),
+  blocked_domains: z
+    .string()
+    .refine((v) => splitList(v).every((d) => DOMAIN.test(d)), "Chaque site doit ressembler à wetransfer.com."),
+  trusted_domains: z
+    .string()
+    .refine((v) => splitList(v).every((d) => DOMAIN.test(d)), "Chaque site doit ressembler à partenaire.tn."),
   mode: z.enum(["block", "warn"]),
   allow_override: z.boolean(),
   default_language: z.enum(["fr", "en", "ar", "aeb"]),
@@ -41,6 +47,8 @@ type Values = z.infer<typeof schema>;
 const toValues = (s: OrganizationGuardSettings): Values => ({
   login_domains: s.login_domains.join("\n"),
   keywords: s.keywords.join(", "),
+  blocked_domains: (s.blocked_domains ?? []).join("\n"),
+  trusted_domains: (s.trusted_domains ?? []).join("\n"),
   mode: s.mode,
   allow_override: s.allow_override,
   default_language: s.default_language,
@@ -48,6 +56,7 @@ const toValues = (s: OrganizationGuardSettings): Values => ({
 
 const TABS = [
   { key: "domains", label: "Pages de connexion" },
+  { key: "rules", label: "Règles" },
   { key: "behaviour", label: "Comportement" },
   { key: "alerts", label: "Alertes" },
   { key: "ai", label: "Clé IA" },
@@ -114,6 +123,8 @@ export default function OrgProtectionPage() {
       const saved = await update.mutateAsync({
         login_domains: splitList(values.login_domains),
         keywords: splitList(values.keywords),
+        blocked_domains: splitList(values.blocked_domains),
+        trusted_domains: splitList(values.trusted_domains),
         mode: values.mode,
         allow_override: values.allow_override,
         default_language: values.default_language,
@@ -148,7 +159,7 @@ export default function OrgProtectionPage() {
           {/* Both form tabs stay mounted so unsaved edits survive a tab switch. */}
           <form
             onSubmit={handleSubmit(onSubmit)}
-            className={cn("flex flex-col gap-6", tab !== "domains" && tab !== "behaviour" && "hidden")}
+            className={cn("flex flex-col gap-6", tab !== "domains" && tab !== "rules" && tab !== "behaviour" && "hidden")}
           >
             <div className={cn(tab !== "domains" && "hidden")}>
               <SectionCard
@@ -167,6 +178,37 @@ export default function OrgProtectionPage() {
                   <Input {...register("keywords")} placeholder="masociete, msarl" />
                 </FormField>
               </SectionCard>
+            </div>
+
+            <div className={cn("flex flex-col gap-6", tab !== "rules" && "hidden")}>
+              <SectionCard
+                title="Sites interdits"
+                description="Vos employés ne pourront jamais saisir un mot de passe, un code ou une carte sur ces sites (messagerie personnelle, partage de fichiers, outils non approuvés…). Le reste du site reste consultable."
+              >
+                <FormField
+                  label="Sites où la saisie d'identifiants est interdite"
+                  helperText="Un domaine par ligne. Les sous-domaines sont inclus."
+                  error={errors.blocked_domains?.message}
+                >
+                  <Textarea rows={4} {...register("blocked_domains")} placeholder={"wetransfer.com\nmail.yahoo.com"} />
+                </FormField>
+              </SectionCard>
+              <SectionCard
+                title="Sites de confiance"
+                description="Partenaires, fournisseurs ou outils internes : le bouclier ne les interrompt jamais pour vos employés. Ils ne deviennent pas « officiels » pour les autres utilisateurs."
+              >
+                <FormField
+                  label="Sites de confiance"
+                  helperText="Un domaine par ligne. Un site ne peut pas être à la fois interdit et de confiance."
+                  error={errors.trusted_domains?.message}
+                >
+                  <Textarea rows={4} {...register("trusted_domains")} placeholder={"portail.partenaire.tn\nerp-fournisseur.com"} />
+                </FormField>
+              </SectionCard>
+              <p className="text-body-sm text-foreground-secondary">
+                Les règles de détection (fausses adresses, imitations, analyse IA) sont gérées par Cho9chmen et mesurées sur notre
+                jeu de test : vous ajoutez vos propres règles, sans affaiblir la protection.
+              </p>
             </div>
 
             <div className={cn(tab !== "behaviour" && "hidden")}>

@@ -283,6 +283,20 @@ export class GuardConfigService implements OnModuleInit {
     }
     if (dto.keywords)
       settings.keywords = dto.keywords.map((k) => k.toLowerCase().trim()).filter(Boolean);
+    const clean = (list: string[]) => [
+      ...new Set(
+        list.map((d) =>
+          d
+            .toLowerCase()
+            .trim()
+            .replace(/^www\./, '')
+        )
+      ),
+    ];
+    if (dto.blocked_domains) settings.blocked_domains = clean(dto.blocked_domains);
+    if (dto.trusted_domains) settings.trusted_domains = clean(dto.trusted_domains);
+    const conflict = settings.blocked_domains.find((d) => settings.trusted_domains.includes(d));
+    if (conflict) throw new BadRequestException(`${conflict} cannot be both blocked and trusted`);
     const saved = await this.orgSettings.save(settings);
     await this.refreshProtectedBrands();
     return saved;
@@ -375,7 +389,7 @@ export class GuardConfigService implements OnModuleInit {
       mode: org.mode,
       allow_override: org.allow_override,
       default_language: org.default_language,
-      login_domains: org.login_domains,
+      login_domains: [...org.login_domains, ...(org.trusted_domains ?? [])],
     };
   }
 }

@@ -300,6 +300,53 @@ export class ShieldService {
       evidence: [] as string[],
     };
 
+    const inList = (list: string[] | undefined) =>
+      (list ?? []).some((d) => domain === d || domain.endsWith(`.${d}`));
+
+    // Company rule: no credentials on these sites for its staff, whatever the page looks like.
+    if (org && inList(org.blocked_domains)) {
+      const message = buildGuardMessage('company_blocked', language, {
+        brand: org.organization_name || null,
+        domain,
+        official: null,
+      });
+      return {
+        ...base,
+        action: 'block',
+        verdict: SCAN_VERDICT.SUSPICIOUS,
+        risk_score: 100,
+        impersonated_brand: null,
+        official_brand: null,
+        official_domains: [],
+        reasons: [
+          {
+            code: 'company_blocked_domain',
+            label: `${org.organization_name} does not allow credentials on this site`,
+          },
+        ],
+        headline: message.headline,
+        explanation: message.explanation,
+        source: 'rules',
+      };
+    }
+
+    // Company rule: partner or internal sites are never interrupted for its staff.
+    if (org && inList(org.trusted_domains)) {
+      return {
+        ...base,
+        action: 'allow',
+        verdict: SCAN_VERDICT.SAFE,
+        risk_score: 0,
+        impersonated_brand: null,
+        official_brand: org.organization_name,
+        official_domains: [],
+        reasons: [{ code: 'company_trusted_domain', label: `Trusted by ${org.organization_name}` }],
+        headline: null,
+        explanation: null,
+        source: 'allowlist',
+      };
+    }
+
     // A company's own login pages are trusted for its enrolled staff even before our team approves them.
     if (org?.login_domains.some((d) => domain === d || domain.endsWith(`.${d}`))) {
       return {
