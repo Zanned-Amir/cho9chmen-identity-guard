@@ -271,8 +271,6 @@
       "me:restore",
       "notification:read",
       "notification:update",
-      "sessions:read",
-      "sessions:delete",
       "organization:read",
       "invitation:read",
       "invitation:update",
