@@ -61,13 +61,17 @@ Table 2. Objectives fixed before the evaluation, and results on the held-out tes
 
 When a password, card, code or ID field is focused, the extension **pauses typing** and decides whether the page is real. A copy is blocked before the first keystroke, with its evidence explained in Darja, French, English or Arabic. Field values are never read.
 
-[[ARCHITECTURE]]
+![Architecture](figures/fig-architecture.svg)
+
+*Figure 1. Architecture. Typed values never leave the browser; the backend is the only component that calls the AI.*
 
 The *Personnel* edition (free) uses the allowlist, the verified blocklist and the rules. The *Entreprise* edition adds the Claude analysis. The backend is the only component that calls Claude.
 
 ### 5.2 The decision pipeline
 
-[[PIPELINE]]
+![Decision pipeline](figures/fig-pipeline.svg)
+
+*Figure 2. The decision pipeline: rules first, AI second; the AI gives a claim, our registry checks it.*
 
 The cheap, certain checks run first, so most pages never reach the AI. Three safety rules apply:
 

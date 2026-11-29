@@ -69,3 +69,6 @@ backend/.github/
 backend/.prettierrc
 backend/docker-compose.local.yml
 mobile/folder-structure.md
+
+# Private jury prep, not part of the submission
+docs/JURY-QA.md
