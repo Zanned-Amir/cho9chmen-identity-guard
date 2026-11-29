@@ -61,7 +61,7 @@ Table 2. Objectives fixed before the evaluation, and results on the held-out tes
 
 When a password, card, code or ID field is focused, the extension **pauses typing** and decides whether the page is real. A copy is blocked before the first keystroke, with its evidence explained in Darja, French, English or Arabic. Field values are never read.
 
-![Architecture](figures/fig-architecture.svg)
+![Architecture](figures/fig-architecture.png)
 
 *Figure 1. Architecture. Typed values never leave the browser; the backend is the only component that calls the AI.*
 
@@ -69,7 +69,7 @@ The *Personnel* edition (free) uses the allowlist, the verified blocklist and th
 
 ### 5.2 The decision pipeline
 
-![Decision pipeline](figures/fig-pipeline.svg)
+![Decision pipeline](figures/fig-pipeline.png)
 
 *Figure 2. The decision pipeline: rules first, AI second; the AI gives a claim, our registry checks it.*
 
@@ -108,7 +108,7 @@ The same extension also runs an **on-device guard** that recognises a one-time c
 
 ### 5.6 Deployment
 
-![Deployment](figures/fig-deploy.svg)
+![Deployment](figures/fig-deploy.png)
 
 *Figure 5. Production at cho9chmen.tech: one OVHcloud VPS-3 behind Cloudflare; Nginx, NestJS and React Router under PM2; PostgreSQL, Redis, MinIO and Mailpit in Docker; GitHub Actions checks the frozen test set and deploys over SSH. The Anthropic key exists only on the server.*
 
