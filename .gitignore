@@ -24,9 +24,11 @@ Thumbs.db
 # Internal planning docs (not part of the submission repo); the brand kit is shared with the team
 docs/*
 !docs/brand/
-!docs/HOW-IT-WORKS.md
 !docs/WRITTEN-REPORT.md
+!docs/report/
 !docs/DEMO-VIDEO.md
+!docs/figures/
+!docs/Cho9chmen-Written-Report.pdf
 eval/node_modules/
 *.tgz
 

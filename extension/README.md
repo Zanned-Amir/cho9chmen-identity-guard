@@ -1,6 +1,6 @@
 # Cho9chmen Identity Guard: Chrome extension
 
-Manifest V3 · TypeScript · esbuild. How the whole product works: [`docs/HOW-IT-WORKS.md`](../docs/HOW-IT-WORKS.md).
+Manifest V3 · TypeScript · esbuild. How the whole product works: [written report](../docs/Cho9chmen-Written-Report.pdf), §5.
 
 ## What it does
 
