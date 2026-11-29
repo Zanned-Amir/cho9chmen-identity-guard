@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { KeyRound, Laptop, Minus, Plus, RefreshCw, Send, Smartphone, Unplug } from "lucide-react";
+import { useNavigate } from "react-router";
+import { Eye, KeyRound, Laptop, Minus, Plus, RefreshCw, Send, Smartphone, Unplug } from "lucide-react";
 import { toast } from "sonner";
 import { EmptyState } from "@/components/common/EmptyState";
 import { SectionCard } from "@/components/common/SectionCard";
@@ -42,6 +43,7 @@ function Stat({ value, label }: { value: number | string; label: string }) {
 
 /** Browsers connected with members' personal codes. Device status only: no URLs, no per-user verdicts. */
 export default function OrgDevicesPage() {
+  const navigate = useNavigate();
   const organizationId = useOrgStore((state) => state.organizationId);
   const { data: members = [], isLoading } = useMemberCodes(organizationId);
   const push = useOrganizationPushDevices(organizationId);
@@ -232,6 +234,7 @@ export default function OrgDevicesPage() {
               getRowId={(row) => String(row.id)}
               selectable={false}
               pageSize={25}
+              onRowClick={(row) => navigate(`/org/members/${row.member.user_id}`)}
               actions={(row) => (
                 <DropdownActionMenu
                   actions={[
@@ -249,6 +252,7 @@ export default function OrgDevicesPage() {
                           },
                         ]
                       : []),
+                    { label: "Voir le membre", icon: <Eye className="size-4" />, onClick: () => navigate(`/org/members/${row.member.user_id}`) },
                     { label: "Renvoyer son code par e-mail", icon: <Send className="size-4" />, onClick: () => onSendCode(row.member) },
                     { label: "Générer un nouveau code", icon: <KeyRound className="size-4" />, onClick: () => confirmRotate(row.member) },
                     { label: "Déconnecter ce navigateur", icon: <Unplug className="size-4" />, destructive: true, onClick: () => confirmRevoke(row) },

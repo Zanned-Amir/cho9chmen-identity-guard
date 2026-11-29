@@ -37,6 +37,7 @@ export default [
         route("shield/feedback", "./pages/backoffice/shield/FeedbackPage.tsx"),
         route("shield/companies", "./pages/backoffice/shield/CompaniesPage.tsx"),
         route("shield/pricing", "./pages/backoffice/shield/PricingPage.tsx"),
+        route("shield/reports", "./pages/backoffice/shield/ReportsPage.tsx"),
         route("shield/company-requests", "./pages/backoffice/shield/CompanyRequestsPage.tsx"),
         route("notifications", "./pages/backoffice/NotificationsPage.tsx"),
 
@@ -120,7 +121,9 @@ export default [
         route("protection", "./pages/org/OrgProtectionPage.tsx"),
         route("enrollment", "./pages/org/OrgEnrollmentPage.tsx"),
         route("members", "./pages/org/OrgMembersPage.tsx"),
+        route("members/:userId", "./pages/org/OrgMemberDetailPage.tsx"),
         route("devices", "./pages/org/OrgDevicesPage.tsx"),
+        route("insights", "./pages/org/OrgInsightsPage.tsx"),
         route("notifications", "./pages/org/OrgNotificationsPage.tsx"),
       ]),
     ]),

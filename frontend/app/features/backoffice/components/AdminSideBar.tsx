@@ -6,16 +6,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { NavLink, useLocation } from "react-router";
 import { useAppAbility } from "@/features/auth/AbilityContext";
 import { IdentityWallpaper } from "@/components/common/IdentityWallpaper";
-import { Inbox, 
-  LayoutGrid,
-  BadgeCheck,
-  SlidersHorizontal,
-  MessageSquareWarning,
-  Building2,
-  BadgeDollarSign,
-  UserCog,
-  Settings,
-} from "lucide-react";
+import { BadgeCheck, BadgeDollarSign, Building2, FileBarChart, Inbox, LayoutGrid, MessageSquareWarning, Settings, SlidersHorizontal, UserCog } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 
@@ -34,7 +25,7 @@ const navItemVariants = cva(
   },
 );
 
-type NavKey = "dashboard" | "brands" | "policy" | "companies" | "pricing" | "requests" | "feedback" | "team" | "settings";
+type NavKey = "dashboard" | "reports" | "brands" | "policy" | "companies" | "pricing" | "requests" | "feedback" | "team" | "settings";
 
 type SvgIconComponent = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -58,6 +49,7 @@ interface AdminSidebarProps {
 
 const navItems: NavItem[] = [
   { key: "dashboard", label: "Tableau de bord", to: "/backoffice/overview/dashboard", icon: LayoutGrid },
+  { key: "reports", label: "Rapports mensuels", to: "/backoffice/shield/reports", icon: FileBarChart },
   { key: "brands", label: "Marques protégées", to: "/backoffice/shield/brands", icon: BadgeCheck },
   { key: "policy", label: "Politique du bouclier", to: "/backoffice/shield/policy", icon: SlidersHorizontal },
   { key: "companies", label: "Entreprises", to: "/backoffice/shield/companies", icon: Building2 },
@@ -76,6 +68,7 @@ export const NAV_ITEM_PERMISSION: Partial<Record<NavKey, { action: string; resou
   feedback: { action: "read", resource: "security" },
   companies: { action: "read", resource: "security" },
   pricing: { action: "read", resource: "security" },
+  reports: { action: "read", resource: "security" },
   requests: { action: "read", resource: "security" },
   team: { action: "read", resource: ["roles", "users"] },
 };
@@ -88,6 +81,8 @@ function isItemActive(key: NavKey, pathname: string) {
       return pathname.startsWith("/backoffice/shield/brands");
     case "policy":
       return pathname.startsWith("/backoffice/shield/policy");
+    case "reports":
+      return pathname.startsWith("/backoffice/shield/reports");
     case "pricing":
       return pathname.startsWith("/backoffice/shield/pricing");
     case "companies":

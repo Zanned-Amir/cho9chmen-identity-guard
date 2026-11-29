@@ -78,6 +78,31 @@ export function useUpdateGuardPolicy() {
   });
 }
 
+export function useGuardMonthlyReport(months: number) {
+  return useQuery({
+    queryKey: [...STATS, "monthly", months],
+    queryFn: () => shieldAdminApi.getMonthlyReport(months),
+    placeholderData: (previous) => previous,
+  });
+}
+
+export function useOrganizationMonthlyReport(orgId: number | null, months: number) {
+  return useQuery({
+    queryKey: [...ORG, orgId, "monthly", months],
+    queryFn: () => shieldOrgApi.getMonthlyReport(orgId as number, months),
+    enabled: orgId != null,
+    placeholderData: (previous) => previous,
+  });
+}
+
+export function useMemberDetail(orgId: number | null, userId: number) {
+  return useQuery({
+    queryKey: [...ORG, orgId, "member-codes", userId],
+    queryFn: () => shieldOrgApi.getMemberDetail(orgId as number, userId),
+    enabled: orgId != null && Number.isFinite(userId),
+  });
+}
+
 export function useGuardStats(days: number) {
   return useQuery({
     queryKey: [...STATS, days],

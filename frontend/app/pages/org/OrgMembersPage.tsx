@@ -1,10 +1,11 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Ban, RotateCcw, Send, UserMinus, UserPlus } from "lucide-react";
+import { Ban, Eye, RotateCcw, Send, UserMinus, UserPlus } from "lucide-react";
+import { Link, useNavigate } from "react-router";
 import { toast } from "sonner";
 import { z } from "zod";
 import { SectionCard } from "@/components/common/SectionCard";
-import { Button, Input, Spinner, StatusPill } from "@/components/ui";
+import { Avatar, Button, Input, Spinner, StatusPill } from "@/components/ui";
 import { AdminPageHeader } from "@/features/backoffice/components/AdminPageHeader";
 import { FormField } from "@/features/backoffice/components/FormField";
 import { DropdownActionMenu } from "@/features/backoffice/components/DropDownActionsMenu";
@@ -26,6 +27,7 @@ const inviteSchema = z.object({ email: z.email("Adresse e-mail invalide.") });
 
 /** People who can manage the company's protection settings. */
 export default function OrgMembersPage() {
+  const navigate = useNavigate();
   const organizationId = useOrgStore((state) => state.organizationId);
   const { data, isLoading } = useOrganizationMembers(organizationId);
   const invite = useInviteOrganizationMember(organizationId);
@@ -142,10 +144,15 @@ export default function OrgMembersPage() {
               {members.map((member) => (
                 <li key={member.id} className="py-3">
                   <div className="flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="truncate text-body font-semibold text-foreground">{member.user?.full_name ?? "—"}</p>
-                    <p className="truncate text-body-sm text-foreground-secondary">{member.user?.email}</p>
-                  </div>
+                  <Link to={`/org/members/${member.user_id}`} className="group flex min-w-0 items-center gap-3 rounded-xl">
+                    <Avatar name={member.user?.full_name || member.user?.email} size="md" />
+                    <div className="min-w-0">
+                      <p className="truncate text-body font-semibold text-foreground group-hover:text-primary group-hover:underline">
+                        {member.user?.full_name ?? member.user?.email ?? "—"}
+                      </p>
+                      <p className="truncate text-body-sm text-foreground-secondary">{member.user?.email}</p>
+                    </div>
+                  </Link>
                   <div className="flex items-center gap-2">
                     <span className="text-caption text-foreground-muted">{member.role?.label ?? member.role?.name}</span>
                     <StatusPill tone={member.status === "active" ? "success" : member.status === "suspended" ? "error" : "neutral"}>
@@ -153,6 +160,7 @@ export default function OrgMembersPage() {
                     </StatusPill>
                     <DropdownActionMenu
                       actions={[
+                        { label: "Voir le détail", icon: <Eye className="size-4" />, onClick: () => navigate(`/org/members/${member.user_id}`) },
                         ...(member.status === "active"
                           ? [{ label: "Envoyer son code par e-mail", icon: <Send className="size-4" />, onClick: () => onSendCode(member.user_id, member.user?.email) }]
                           : []),

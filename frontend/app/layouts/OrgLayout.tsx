@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
-import { Bell, Building2, KeyRound, LayoutGrid, Laptop, LogOut, ShieldCheck, Users } from "lucide-react";
+import { Bell, Building2, FileBarChart, KeyRound, LayoutGrid, Laptop, LogOut, ShieldCheck, Users } from "lucide-react";
 import { IdentityWallpaper } from "@/components/common/IdentityWallpaper";
 import { Logo } from "@/components/ui";
 import { useLogout } from "@/features/auth/hooks";
@@ -30,6 +30,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 
 const NAV = [
   { to: "/org/overview", label: "Vue d'ensemble", icon: LayoutGrid },
+  { to: "/org/insights", label: "Rapports", icon: FileBarChart },
   { to: "/org/protection", label: "Protection", icon: ShieldCheck },
   { to: "/org/enrollment", label: "Inscription des postes", icon: KeyRound },
   { to: "/org/members", label: "Membres", icon: Users },

@@ -64,6 +64,7 @@ const ENROLLMENT_HEADER = 'x-guard-enrollment';
 const EVAL_MODE_HEADER = 'x-guard-eval-mode';
 
 const days = (value?: string) => Math.min(90, Math.max(1, Number(value) || 30));
+const months = (value?: string) => Math.min(12, Math.max(1, Number(value) || 6));
 
 /** Called by the extension and the mobile app; no account needed. */
 @Controller('security/shield')
@@ -315,6 +316,12 @@ export class AdminShieldController {
   getGuardStats(@Query('days') value?: string) {
     return this.stats.getGuardStats({}, days(value));
   }
+
+  @Permissions([{ resource: RESSOURCE.security, actions: [ACTION.read] }])
+  @Get('reports/monthly')
+  getGuardMonthlyReport(@Query('months') value?: string) {
+    return this.stats.getGuardMonthlyReport({}, months(value));
+  }
 }
 
 /** Enterprise console for the current organization (x-organization-id). */
@@ -334,6 +341,14 @@ export class OrganizationShieldController {
   @Get('member-codes')
   listMemberCodes(@CurrentOrganization() org: Organization) {
     return this.memberCodes.listMemberCodes(org);
+  }
+  @OrganizationPermissions('organization_security:read')
+  @Get('member-codes/:userId')
+  getMemberDetail(
+    @CurrentOrganization() org: Organization,
+    @Param('userId', ParseIntPipe) userId: number
+  ) {
+    return this.memberCodes.getMemberDetail(org, userId);
   }
 
   @OrganizationPermissions('organization_security:update')
@@ -477,5 +492,14 @@ export class OrganizationShieldController {
     @Query('days') value?: string
   ) {
     return this.stats.getGuardStats({ organization_id: org.id }, days(value));
+  }
+
+  @OrganizationPermissions('organization_security:read')
+  @Get('reports/monthly')
+  getOrganizationGuardMonthlyReport(
+    @CurrentOrganization() org: Organization,
+    @Query('months') value?: string
+  ) {
+    return this.stats.getGuardMonthlyReport({ organization_id: org.id }, months(value));
   }
 }

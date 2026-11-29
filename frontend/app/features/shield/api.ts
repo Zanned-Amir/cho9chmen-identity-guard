@@ -136,6 +136,38 @@ export interface CompanyImitation {
   alerted: boolean;
 }
 
+/** Month-by-month counts (no URL, no user) for the monthly report. */
+export interface GuardMonthlyReport {
+  months: number;
+  series: {
+    month: string;
+    checks: number;
+    warnings: number;
+    blocks: number;
+    ai_calls: number;
+    overrides: number;
+    companies: number;
+    active_days: number;
+    average_latency_ms: number;
+    top_imitated_brands: { brand: string; count: number }[];
+  }[];
+}
+
+/** One member's page in the company console: profile, code, browsers. Never browsing. */
+export interface MemberDetail {
+  user_id: number;
+  email: string;
+  full_name: string | null;
+  status: string;
+  role: { name: string | null; label: string | null };
+  joined_at: string | null;
+  code: string | null;
+  max_devices: number | null;
+  rotated_at: string | null;
+  next_rotation_at: string | null;
+  devices: { id: number; label: string | null; connected_at: string; last_seen_at: string | null; revoked_at: string | null }[];
+}
+
 /** A member's personal enrollment code and the browsers connected with it (no browsing data). */
 export interface MemberCode {
   user_id: number;
@@ -221,6 +253,8 @@ export const shieldAdminApi = {
       api.put(`/security/shield/admin/organizations/${id}/approved-domains`, { approved_login_domains }),
     ),
 
+  getMonthlyReport: (months: number) =>
+    unwrap<GuardMonthlyReport>(api.get("/security/shield/admin/reports/monthly", { params: { months } })),
   getStats: (days: number) =>
     unwrap<GuardStats>(api.get("/security/shield/admin/stats", { params: { days } })),
 };
@@ -263,6 +297,12 @@ export const shieldOrgApi = {
     unwrap<{ sent: number; devices: number }>(
       api.post("/security/shield/organization/push/test", null, { headers: { "x-organization-id": orgId } }),
     ),
+  getMonthlyReport: (orgId: number, months: number) =>
+    unwrap<GuardMonthlyReport>(
+      api.get("/security/shield/organization/reports/monthly", { params: { months }, headers: { "x-organization-id": orgId } }),
+    ),
+  getMemberDetail: (orgId: number, userId: number) =>
+    unwrap<MemberDetail>(api.get(`/security/shield/organization/member-codes/${userId}`, { headers: { "x-organization-id": orgId } })),
   listMemberCodes: (orgId: number) =>
     unwrap<MemberCode[]>(api.get("/security/shield/organization/member-codes", { headers: { "x-organization-id": orgId } })),
   updateMemberMaxDevices: (orgId: number, userId: number, max_devices: number) =>

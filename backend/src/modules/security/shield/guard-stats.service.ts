@@ -11,6 +11,18 @@ export interface GuardCheckRecord {
   imitated_brand: string | null;
 }
 
+interface MonthRow {
+  month: string;
+  checks: number;
+  warnings: number;
+  blocks: number;
+  ai_calls: number;
+  overrides: number;
+  total_latency_ms: string;
+  companies: number;
+  active_days: number;
+}
+
 interface DayRow {
   day: string;
   checks: number;
@@ -124,5 +136,63 @@ export class GuardStatsService {
       })),
       top_imitated_brands: brands,
     };
+  }
+
+  /** Month-by-month totals (counts only) for the monthly report; company or whole platform. */
+  async getGuardMonthlyReport(scope: { organization_id?: number }, months = 6) {
+    const params = [months, scope.organization_id ?? null];
+    const where =
+      "s.day >= date_trunc('month', CURRENT_DATE) - make_interval(months => $1::int - 1) AND ($2::bigint IS NULL OR s.organization_id = $2)";
+
+    const [rows, brands]: [MonthRow[], { month: string; brand: string; count: number }[]] =
+      await Promise.all([
+        this.stats.query(
+          `SELECT to_char(date_trunc('month', s.day), 'YYYY-MM') AS month,
+                  SUM(s.checks)::int AS checks, SUM(s.warnings)::int AS warnings, SUM(s.blocks)::int AS blocks,
+                  SUM(s.ai_calls)::int AS ai_calls, SUM(s.overrides)::int AS overrides,
+                  SUM(s.total_latency_ms)::bigint AS total_latency_ms,
+                  COUNT(DISTINCT s.organization_id) FILTER (WHERE s.organization_id <> 0)::int AS companies,
+                  COUNT(DISTINCT s.day)::int AS active_days
+             FROM shield_daily_stats s
+            WHERE ${where}
+            GROUP BY 1 ORDER BY 1 ASC`,
+          params
+        ),
+        this.stats.query(
+          `SELECT to_char(date_trunc('month', s.day), 'YYYY-MM') AS month, b.key AS brand, SUM(b.value::int)::int AS count
+             FROM shield_daily_stats s, jsonb_each_text(s.imitated_brands) b
+            WHERE ${where}
+            GROUP BY 1, 2 ORDER BY 1 DESC, count DESC`,
+          params
+        ),
+      ]);
+
+    // Every month of the window, even empty ones, so charts don't skip.
+    const now = new Date();
+    const byMonth = new Map(rows.map((r) => [r.month, r]));
+    const series = Array.from({ length: months }, (_, i) => {
+      const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - (months - 1 - i), 1));
+      const month = d.toISOString().slice(0, 7);
+      const r = byMonth.get(month);
+      const checks = Number(r?.checks ?? 0);
+      const blocks = Number(r?.blocks ?? 0);
+      const warnings = Number(r?.warnings ?? 0);
+      return {
+        month,
+        checks,
+        warnings,
+        blocks,
+        ai_calls: Number(r?.ai_calls ?? 0),
+        overrides: Number(r?.overrides ?? 0),
+        companies: Number(r?.companies ?? 0),
+        active_days: Number(r?.active_days ?? 0),
+        average_latency_ms: checks ? Math.round(Number(r?.total_latency_ms ?? 0) / checks) : 0,
+        top_imitated_brands: brands
+          .filter((b) => b.month === month)
+          .slice(0, 5)
+          .map(({ brand, count }) => ({ brand, count })),
+      };
+    });
+    return { months, series };
   }
 }

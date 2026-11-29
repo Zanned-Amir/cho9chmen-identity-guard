@@ -103,6 +103,54 @@ export class GuardMemberCodeService implements OnModuleInit {
     return result;
   }
 
+  /** One member's page in the console: profile, code, browsers (active and disconnected). Never browsing. */
+  async getMemberDetail(org: Organization, userId: number) {
+    const member = await this.members
+      .createQueryBuilder('m')
+      .innerJoin('m.user', 'u')
+      .leftJoin('m.role', 'r')
+      .select([
+        'm.user_id AS user_id',
+        'm.status AS status',
+        'm.joined_at AS joined_at',
+        'm.created_at AS created_at',
+        'u.email AS email',
+        'u.full_name AS full_name',
+        'r.name AS role_name',
+        'r.label AS role_label',
+      ])
+      .where('m.organization_id = :org AND m.user_id = :userId', { org: org.id, userId })
+      .getRawOne<Record<string, unknown>>();
+    if (!member) throw new NotFoundException('Member not found');
+
+    const active = member.status === 'active';
+    const code = active ? await this.ensureMemberCode(org.id, userId) : null;
+    const devices = await this.devices.find({
+      where: { organization_id: org.id, user_id: userId },
+      order: { created_at: 'DESC' },
+      take: 30,
+    });
+    return {
+      user_id: userId,
+      email: member.email,
+      full_name: member.full_name,
+      status: member.status,
+      role: { name: member.role_name, label: member.role_label },
+      joined_at: member.joined_at ?? member.created_at,
+      code: code?.code ?? null,
+      max_devices: code?.max_devices ?? null,
+      rotated_at: code?.rotated_at ?? null,
+      next_rotation_at: code ? new Date(code.rotated_at.getTime() + ROTATION_MS) : null,
+      devices: devices.map((d) => ({
+        id: d.id,
+        label: d.label,
+        connected_at: d.created_at,
+        last_seen_at: d.last_seen_at,
+        revoked_at: d.revoked_at,
+      })),
+    };
+  }
+
   async updateMemberMaxDevices(org: Organization, userId: number, maxDevices: number) {
     await this.assertActiveMember(org.id, userId);
     const code = await this.ensureMemberCode(org.id, userId);
