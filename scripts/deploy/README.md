@@ -28,7 +28,7 @@ On the server, as `cho9chmen` (`ssh sbh`, then `sudo -iu cho9chmen`):
 ```bash
 pm2 ls                       # only Cho9chmen's processes
 pm2 logs cho9chmen-api
-cd ~/app && ./scripts/deploy/deploy.sh   # manual deploy (after git pull)
+cd ~/app && git fetch origin main && git reset --hard origin/main && ./scripts/deploy/deploy.sh   # manual deploy
 ```
 
 Mail (backoffice 2FA codes, security-team alerts) goes to Mailpit, never to real inboxes:

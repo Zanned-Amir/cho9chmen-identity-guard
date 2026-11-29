@@ -22,5 +22,7 @@ flock -w 900 9 || { echo "gh-deploy: another deploy is still running after 15 mi
 cd "$HOME/app"
 echo "gh-deploy: from $(git rev-parse --short HEAD)"
 # Pulled here so a change to deploy.sh takes effect in this same deploy.
-git pull --ff-only origin main
+# Reset, not pull: the server never has its own commits, and a rewritten main must still deploy.
+git fetch origin main
+git reset --hard origin/main
 ./scripts/deploy/deploy.sh
