@@ -44,7 +44,7 @@ export function PillToggle<T extends string>({
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-0.5 rounded-lg border border-border bg-background-subtle p-1",
+        "inline-grid w-fit max-w-full auto-cols-fr grid-flow-col gap-1 rounded-xl border border-border bg-background p-1",
         className,
       )}
     >
@@ -58,13 +58,13 @@ export function PillToggle<T extends string>({
           aria-label={option.icon ? (option.ariaLabel ?? option.label) : undefined}
           title={option.icon ? (option.ariaLabel ?? option.label) : undefined}
           className={cn(
-            "rounded-md transition-colors",
+            "flex items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
             option.icon
-              ? "flex size-7 items-center justify-center"
-              : "px-3 py-1.5 text-body-sm font-medium",
+              ? "size-7"
+              : "h-8 whitespace-nowrap px-3.5 text-[13px] font-semibold",
             value === option.value
-              ? "bg-white text-primary shadow-sm"
-              : "text-foreground-muted hover:text-foreground-secondary",
+              ? "bg-primary text-white"
+              : "text-foreground-secondary hover:bg-background-subtle hover:text-foreground",
             disabled && "cursor-not-allowed opacity-60",
           )}
         >

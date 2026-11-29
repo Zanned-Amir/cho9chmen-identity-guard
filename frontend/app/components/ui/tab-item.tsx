@@ -7,7 +7,7 @@ const tabItemVariants = cva(
       variant: {
         underline: "px-1 py-1.5",
         pill: "px-4.5 py-2.5 rounded-full",
-        segment: "px-4.5 py-2.5 rounded-full",
+        segment: "h-8 whitespace-nowrap rounded-lg px-3.5 text-[13px] font-semibold",
       },
       state: {
         active: "",
@@ -35,7 +35,7 @@ const tabItemVariants = cva(
         variant: "segment",
         state: "active",
         className:
-          "bg-white text-foreground shadow-[0_2px_6px_rgba(13,30,64,0.08)]",
+          "bg-primary text-white",
       },
       {
         variant: "segment",
@@ -95,7 +95,7 @@ export function Tabs({
 }: TabsProps) {
   const containerClass =
     variant === "segment"
-      ? "inline-flex items-center gap-1 rounded-full bg-background-subtle p-1"
+      ? "inline-grid w-fit max-w-full auto-cols-fr grid-flow-col gap-1 rounded-xl border border-border bg-background p-1"
       : "inline-flex items-center gap-4";
 
   return (
@@ -103,7 +103,7 @@ export function Tabs({
       {items.map((item, i) => (
         <div
           key={item}
-          className={variant === "underline" ? "relative pb-2" : ""}
+          className={variant === "underline" ? "relative pb-2" : variant === "segment" ? "grid" : ""}
         >
           <TabItem
             label={item}

@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import type { ComponentType, ReactNode, SVGProps } from "react";
 
 /** A titled white card used to group a page's settings or details. */
@@ -7,16 +8,18 @@ export function SectionCard({
   icon: Icon,
   actions,
   children,
+  className,
 }: {
   title: string;
   description?: string;
   icon?: ComponentType<SVGProps<SVGSVGElement>>;
   actions?: ReactNode;
   children: ReactNode;
+  className?: string;
 }) {
   return (
-    <div className="flex flex-col gap-5 rounded-2xl border border-border-subtle bg-white p-6">
-      <div className="flex items-start justify-between gap-3">
+    <div className={cn("flex flex-col gap-5 rounded-2xl border border-border-subtle bg-white p-6", className)}>
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-3">
           {Icon && (
             <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/5 text-primary">

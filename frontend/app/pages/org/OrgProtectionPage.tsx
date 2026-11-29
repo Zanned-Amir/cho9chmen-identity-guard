@@ -76,7 +76,7 @@ function DomainStatusList({ settings }: { settings: OrganizationGuardSettings })
               key={domain}
               className={cn(
                 "inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-mono text-caption",
-                approved ? "bg-green-50 text-green-700" : "bg-amber-50 text-amber-800",
+                approved ? "bg-green-50 text-green-700" : "bg-amber-50 text-amber-700",
               )}
             >
               {approved ? <BadgeCheck className="size-3.5" /> : <CircleDashed className="size-3.5" />}

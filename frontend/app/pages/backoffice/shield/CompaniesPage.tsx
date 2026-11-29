@@ -103,10 +103,10 @@ export default function CompaniesPage() {
                   }}
                   title={approved ? "Approuvé : cliquez pour retirer" : "À vérifier : cliquez pour approuver"}
                   className={cn(
-                    "inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-mono text-caption transition-colors",
+                    "inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-mono text-caption transition-colors",
                     approved
-                      ? "bg-green-50 text-green-700 hover:bg-green-100"
-                      : "bg-amber-50 text-amber-800 hover:bg-amber-100",
+                      ? "border-green-300 bg-green-50 text-green-700 hover:border-green-500"
+                      : "border-amber-300 bg-amber-50 text-amber-700 hover:border-amber-500",
                     !canEdit && "cursor-default",
                   )}
                 >
