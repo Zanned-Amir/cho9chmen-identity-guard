@@ -199,5 +199,8 @@
   },
   "gate_help": {
     "message": "Ma 3andekch code? Tal9ah fil e-mail mta3 charitek wala fil application Cho9chmen."
+  },
+  "popup_enroll_limit": {
+    "message": "El code hedha wsel lel 7add mta3 les appareils. Okhrej l'admin bech yfara8lek blassa."
   }
 }

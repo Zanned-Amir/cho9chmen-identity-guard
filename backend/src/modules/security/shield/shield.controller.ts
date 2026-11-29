@@ -13,6 +13,7 @@ import {
   Query,
 } from '@nestjs/common';
 import { Paginate, type PaginateQuery } from 'nestjs-paginate';
+import { CurrentUser } from 'src/common/decorator/current-user.decorator';
 import { IpAddress } from 'src/common/decorator/ip-address.decorator';
 import { Permissions } from 'src/common/decorator/permissions.decorator';
 import { Public } from 'src/common/decorator/public.decorator';
@@ -40,7 +41,9 @@ import {
   EnrollGuardDto,
   RecordGuardOverrideDto,
   SendEnrollmentCodeDto,
+  SendMemberCodeDto,
   UpdateGuardPolicyDto,
+  UpdateMemberMaxDevicesDto,
   UpdateOrganizationGuardSettingsDto,
   UpdateProtectedBrandDto,
 } from './dto/shield-admin.dto';
@@ -49,6 +52,7 @@ import { GuardCompanyRequestService } from './guard-company-request.service';
 import { GuardConfigService } from './guard-config.service';
 import { GuardEnrollmentService } from './guard-enrollment.service';
 import { GuardFeedbackService } from './guard-feedback.service';
+import { GuardMemberCodeService } from './guard-member-code.service';
 import { GuardPricingService } from './guard-pricing.service';
 import { GuardPushService } from './guard-push.service';
 import { GuardStatsService } from './guard-stats.service';
@@ -70,7 +74,8 @@ export class ShieldController {
     private readonly feedback: GuardFeedbackService,
     private readonly stats: GuardStatsService,
     private readonly companyRequests: GuardCompanyRequestService,
-    private readonly pricing: GuardPricingService
+    private readonly pricing: GuardPricingService,
+    private readonly memberCodes: GuardMemberCodeService
   ) {}
 
   /** Company pricing shown on the site and used by its estimator (edited in the backoffice). */
@@ -145,7 +150,10 @@ export class ShieldController {
   @HttpCode(200)
   @Post('enroll')
   enrollGuard(@Body() dto: EnrollGuardDto) {
-    return this.config.enrollGuard(dto.code);
+    // The company-wide code (Chrome Enterprise policy) or a member's personal code (one device slot each).
+    if (this.config.findOrganizationByEnrollmentCode(dto.code))
+      return this.config.enrollGuard(dto.code);
+    return this.memberCodes.enrollGuardDevice(dto.code, dto.device_label);
   }
 }
 
@@ -319,8 +327,59 @@ export class OrganizationShieldController {
     private readonly stats: GuardStatsService,
     private readonly alerts: GuardAlertService,
     private readonly pushNotices: GuardPushService,
-    private readonly enrollment: GuardEnrollmentService
+    private readonly enrollment: GuardEnrollmentService,
+    private readonly memberCodes: GuardMemberCodeService
   ) {}
+
+  /** Members, their personal code, device limit and connected devices (no browsing data). */
+  @OrganizationPermissions('organization_security:read')
+  @Get('member-codes')
+  listMemberCodes(@CurrentOrganization() org: Organization) {
+    return this.memberCodes.listMemberCodes(org);
+  }
+
+  @OrganizationPermissions('organization_security:update')
+  @Patch('member-codes/:userId')
+  updateMemberMaxDevices(
+    @CurrentOrganization() org: Organization,
+    @Param('userId', ParseIntPipe) userId: number,
+    @Body() dto: UpdateMemberMaxDevicesDto
+  ) {
+    return this.memberCodes.updateMemberMaxDevices(org, userId, dto.max_devices);
+  }
+
+  @OrganizationPermissions('organization_security:update')
+  @HttpCode(200)
+  @Post('member-codes/:userId/rotate')
+  rotateMemberCode(
+    @CurrentOrganization() org: Organization,
+    @Param('userId', ParseIntPipe) userId: number
+  ) {
+    return this.memberCodes.rotateMemberCode(org, userId);
+  }
+
+  @OrganizationPermissions('organization_security:update')
+  @HttpCode(200)
+  @Post('member-codes/send')
+  sendMemberCode(@CurrentOrganization() org: Organization, @Body() dto: SendMemberCodeDto) {
+    return this.memberCodes.sendMemberCode(org, dto.user_id);
+  }
+
+  @OrganizationPermissions('organization_security:update')
+  @Delete('devices/:id')
+  revokeGuardDevice(
+    @CurrentOrganization() org: Organization,
+    @Param('id', ParseIntPipe) id: number
+  ) {
+    return this.memberCodes.revokeGuardDevice(org, id);
+  }
+
+  /** The signed-in member's own code (mobile app). */
+  @OrganizationPermissions('organization:read')
+  @Get('my-code')
+  getMyMemberCode(@CurrentOrganization() org: Organization, @CurrentUser() user: { id: number }) {
+    return this.memberCodes.getMyMemberCode(org, user.id);
+  }
 
   @OrganizationPermissions('organization_security:read')
   @Get('settings')
@@ -410,7 +469,7 @@ export class OrganizationShieldController {
   @HttpCode(200)
   @Post('enrollment-code/send')
   sendEnrollmentCode(@CurrentOrganization() org: Organization, @Body() dto: SendEnrollmentCodeDto) {
-    return this.enrollment.sendEnrollmentCode(org, dto.user_id);
+    return this.memberCodes.sendMemberCode(org, dto.user_id);
   }
 
   @OrganizationPermissions('organization_security:read')

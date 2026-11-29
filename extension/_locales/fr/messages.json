@@ -199,5 +199,8 @@
   },
   "gate_help": {
     "message": "Pas de code ? Il est dans l'e-mail envoyé par votre entreprise ou dans l'application Cho9chmen."
+  },
+  "popup_enroll_limit": {
+    "message": "Limite d'appareils atteinte pour ce code. Demandez à votre administrateur de libérer une place."
   }
 }

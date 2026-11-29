@@ -26,10 +26,16 @@ export interface EnrollAnswer {
   allow_override: boolean;
   default_language: string | null;
   login_domains: string[];
+  /** Set when a member's personal code was used: this browser's own token, sent on every check. */
+  device_token?: string;
 }
 
-export function postEnroll(apiBase: string, code: string) {
-  return postJson<EnrollAnswer>(`${apiBase}/security/shield/enroll`, { code }, {});
+export function postEnroll(apiBase: string, code: string, deviceLabel?: string) {
+  return postJson<EnrollAnswer>(
+    `${apiBase}/security/shield/enroll`,
+    { code, ...(deviceLabel ? { device_label: deviceLabel } : {}) },
+    {},
+  );
 }
 
 export async function fetchOfficialDomains(apiBase: string): Promise<string[]> {

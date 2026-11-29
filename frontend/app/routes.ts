@@ -120,6 +120,7 @@ export default [
         route("protection", "./pages/org/OrgProtectionPage.tsx"),
         route("enrollment", "./pages/org/OrgEnrollmentPage.tsx"),
         route("members", "./pages/org/OrgMembersPage.tsx"),
+        route("devices", "./pages/org/OrgDevicesPage.tsx"),
         route("notifications", "./pages/org/OrgNotificationsPage.tsx"),
       ]),
     ]),

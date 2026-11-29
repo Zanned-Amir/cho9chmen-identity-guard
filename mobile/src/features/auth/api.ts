@@ -81,6 +81,17 @@ export interface GuardSettings {
 export const getGuardSettings = (organizationId: number) =>
   api<GuardSettings>('/security/shield/organization/settings', { organizationId });
 
+/** The member's own code: rotated every week, connects up to `max_devices` browsers. */
+export interface MyMemberCode {
+  code: string;
+  max_devices: number;
+  connected_devices: number;
+  next_rotation_at: string;
+}
+
+export const getMyMemberCode = (organizationId: number) =>
+  api<MyMemberCode>('/security/shield/organization/my-code', { organizationId });
+
 export interface FeedNotification {
   id: number;
   type: string;

@@ -182,6 +182,36 @@ export function useSendTestCompanyAlert(orgId: number | null) {
   return useMutation({ mutationFn: () => shieldOrgApi.sendTestAlert(orgId as number) });
 }
 
+const memberCodesKey = (orgId: number | null) => [...ORG, orgId, "member-codes"];
+
+export function useMemberCodes(orgId: number | null) {
+  return useQuery({
+    queryKey: memberCodesKey(orgId),
+    queryFn: () => shieldOrgApi.listMemberCodes(orgId as number),
+    enabled: orgId != null,
+  });
+}
+
+export function useMemberCodeActions(orgId: number | null) {
+  const queryClient = useQueryClient();
+  const refresh = () => queryClient.invalidateQueries({ queryKey: memberCodesKey(orgId) });
+  return {
+    updateMax: useMutation({
+      mutationFn: ({ userId, max }: { userId: number; max: number }) =>
+        shieldOrgApi.updateMemberMaxDevices(orgId as number, userId, max),
+      onSuccess: refresh,
+    }),
+    rotate: useMutation({
+      mutationFn: (userId: number) => shieldOrgApi.rotateMemberCode(orgId as number, userId),
+      onSuccess: refresh,
+    }),
+    revoke: useMutation({
+      mutationFn: (deviceId: number) => shieldOrgApi.revokeGuardDevice(orgId as number, deviceId),
+      onSuccess: refresh,
+    }),
+  };
+}
+
 export function useCompanyImitations(orgId: number | null) {
   return useQuery({
     queryKey: [...ORG, orgId, "imitations"],

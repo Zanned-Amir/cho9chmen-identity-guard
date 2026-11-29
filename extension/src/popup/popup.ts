@@ -113,7 +113,10 @@ $('enroll-form').addEventListener('submit', async (e) => {
   $('enroll-error').hidden = true;
   try {
     render(await send<GuardSettings>({ type: 'guard:enroll', code }));
-  } catch {
+  } catch (error) {
+    const settings = await send<GuardSettings>({ type: 'guard:get-settings' });
+    const lang = resolveLanguage(settings.language, navigator.language);
+    $('enroll-error').textContent = t(lang, String(error).includes('409') ? 'popup_enroll_limit' : 'popup_enroll_error');
     $('enroll-error').hidden = false;
   }
 });

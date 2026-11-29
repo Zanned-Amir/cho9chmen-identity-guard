@@ -199,5 +199,8 @@
   },
   "gate_help": {
     "message": "No code? It's in the email from your company or in the Cho9chmen app."
+  },
+  "popup_enroll_limit": {
+    "message": "This code has reached its device limit. Ask your admin to free a slot."
   }
 }

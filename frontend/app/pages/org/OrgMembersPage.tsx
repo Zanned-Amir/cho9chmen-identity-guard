@@ -17,6 +17,8 @@ import {
   useSetMemberStatus,
 } from "@/features/org/hooks";
 import { useOrgStore } from "@/features/org/store";
+import { MemberCodePanel } from "@/features/org/components/MemberCodePanel";
+import { useMemberCodes } from "@/features/shield/hooks";
 import { toastApiError } from "@/lib/api-error";
 import { useModal } from "@/lib/context/ModalContext";
 
@@ -30,6 +32,8 @@ export default function OrgMembersPage() {
   const sendCode = useSendEnrollmentCode(organizationId);
   const setStatus = useSetMemberStatus(organizationId);
   const remove = useRemoveMember(organizationId);
+  const memberCodes = useMemberCodes(organizationId);
+  const codeByUser = new Map((memberCodes.data ?? []).map((entry) => [entry.user_id, entry]));
   const { openConfirmModal } = useModal();
   const members = data?.data ?? [];
 
@@ -53,7 +57,7 @@ export default function OrgMembersPage() {
   const onSendCode = async (userId?: number, email?: string) => {
     try {
       const { sent } = await sendCode.mutateAsync(userId);
-      toast.success(email ? `Code d'inscription envoyé à ${email}` : `Code d'inscription envoyé à ${sent} membre${sent > 1 ? "s" : ""}`);
+      toast.success(email ? `Code personnel envoyé à ${email}` : `Code personnel envoyé à ${sent} membre${sent > 1 ? "s" : ""}`);
     } catch (error) {
       toastApiError(error, "Impossible d'envoyer le code d'inscription.");
     }
@@ -119,7 +123,7 @@ export default function OrgMembersPage() {
 
         <SectionCard
           title="Membres actuels"
-          description="Le code d'inscription relie l'extension Chrome d'un poste à votre entreprise. Il apparaît aussi dans l'application Android du membre connecté."
+          description="Chaque membre a son propre code pour connecter l'extension Chrome Entreprise. Il change automatiquement chaque semaine et lui est envoyé par e-mail ; il apparaît aussi dans son application Android. Vous choisissez combien de navigateurs il peut connecter. La console montre les appareils connectés, jamais les sites visités."
           actions={
             members.length > 0 ? (
               <Button type="button" variant="secondary" onClick={() => onSendCode()} disabled={sendCode.isPending}>
@@ -136,7 +140,8 @@ export default function OrgMembersPage() {
           ) : (
             <ul className="divide-y divide-border-subtle">
               {members.map((member) => (
-                <li key={member.id} className="flex items-center justify-between gap-3 py-3">
+                <li key={member.id} className="py-3">
+                  <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     <p className="truncate text-body font-semibold text-foreground">{member.user?.full_name ?? "—"}</p>
                     <p className="truncate text-body-sm text-foreground-secondary">{member.user?.email}</p>
@@ -149,7 +154,7 @@ export default function OrgMembersPage() {
                     <DropdownActionMenu
                       actions={[
                         ...(member.status === "active"
-                          ? [{ label: "Envoyer le code d'inscription", icon: <Send className="size-4" />, onClick: () => onSendCode(member.user_id, member.user?.email) }]
+                          ? [{ label: "Envoyer son code par e-mail", icon: <Send className="size-4" />, onClick: () => onSendCode(member.user_id, member.user?.email) }]
                           : []),
                         member.status === "active"
                           ? { label: "Suspendre l'accès", icon: <Ban className="size-4" />, destructive: true, onClick: () => toggleAccess(member) }
@@ -158,6 +163,10 @@ export default function OrgMembersPage() {
                       ]}
                     />
                   </div>
+                  </div>
+                  {member.status === "active" && codeByUser.get(member.user_id) ? (
+                    <MemberCodePanel orgId={organizationId} entry={codeByUser.get(member.user_id)!} />
+                  ) : null}
                 </li>
               ))}
             </ul>

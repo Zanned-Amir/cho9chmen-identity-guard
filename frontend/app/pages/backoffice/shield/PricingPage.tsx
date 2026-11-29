@@ -25,6 +25,8 @@ const pct = z.coerce.number().min(0, "0 minimum").max(90, "90 % maximum");
 const schema = z
   .object({
     free_seats: z.coerce.number().int().min(0),
+    min_seats: z.coerce.number().int().min(1, "1 minimum"),
+    seat_step: z.coerce.number().int().min(1, "1 minimum").max(1000),
     tiers: z
       .array(
         z.object({
@@ -44,14 +46,20 @@ const schema = z
     const starts = v.tiers.map((t) => t.min_seats);
     if (new Set(starts).size !== starts.length)
       ctx.addIssue({ code: "custom", path: ["tiers"], message: "Deux tranches commencent au même nombre d'employés." });
-    if (Math.min(...starts) <= v.free_seats)
-      ctx.addIssue({ code: "custom", path: ["tiers"], message: "La première tranche payante doit commencer après les postes gratuits." });
+    if (v.free_seats >= v.min_seats)
+      ctx.addIssue({ code: "custom", path: ["free_seats"], message: "Doit rester sous l'abonnement minimum." });
+    if (Math.min(...starts) > v.min_seats)
+      ctx.addIssue({ code: "custom", path: ["tiers"], message: "La première tranche doit commencer au plus à l'abonnement minimum." });
+    if (v.min_seats % v.seat_step !== 0 || starts.some((s) => s % v.seat_step !== 0))
+      ctx.addIssue({ code: "custom", path: ["tiers"], message: "Le minimum et les tranches doivent être des multiples du paquet." });
   });
 
 type Values = z.output<typeof schema>;
 
 const toValues = (p: CompanyPricing): Values => ({
   free_seats: p.free_seats,
+  min_seats: p.min_seats,
+  seat_step: p.seat_step,
   tiers: [...p.tiers].sort((a, b) => a.min_seats - b.min_seats),
   quote_from_seats: p.quote_from_seats,
   annual_discount_pct: p.annual_discount_pct,
@@ -157,6 +165,8 @@ export default function PricingPage() {
     ? {
         ...pricing,
         free_seats: Number(watched.free_seats ?? pricing.free_seats) || 0,
+        min_seats: Number(watched.min_seats ?? pricing.min_seats) || 1,
+        seat_step: Number(watched.seat_step ?? pricing.seat_step) || 1,
         tiers: (watched.tiers ?? pricing.tiers)
           .map((t) => ({ min_seats: Number(t?.min_seats) || 1, price: Number(t?.price) || 0 }))
           .sort((a, b) => a.min_seats - b.min_seats),
@@ -189,9 +199,17 @@ export default function PricingPage() {
                 title="Tranches de prix"
                 description="Chaque tranche commence à un nombre d'employés. Toute l'entreprise paie le prix de sa tranche (HT, en DT)."
               >
-                <FormField label="Gratuit jusqu'à (employés)" helperText="0 pour aucune offre gratuite." error={errors.free_seats?.message}>
-                  <Input type="number" min={0} {...register("free_seats")} className="max-w-40" />
-                </FormField>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  <FormField label="Abonnement minimum (employés)" helperText="Une entreprise paie au moins ce nombre." error={errors.min_seats?.message}>
+                    <Input type="number" min={1} {...register("min_seats")} />
+                  </FormField>
+                  <FormField label="Paquet (employés)" helperText="On ajoute des employés par paquets : 50, 60, 70…" error={errors.seat_step?.message}>
+                    <Input type="number" min={1} {...register("seat_step")} />
+                  </FormField>
+                  <FormField label="Gratuit jusqu'à (employés)" helperText="0 = pas d'offre gratuite entreprise." error={errors.free_seats?.message}>
+                    <Input type="number" min={0} {...register("free_seats")} />
+                  </FormField>
+                </div>
                 <div className="flex flex-col gap-3">
                   {fields.map((field, index) => (
                     <div key={field.id} className="flex flex-wrap items-end gap-3">
@@ -223,7 +241,11 @@ export default function PricingPage() {
                     disabled={fields.length >= 10}
                     onClick={() => {
                       const last = preview.tiers[preview.tiers.length - 1];
-                      append({ min_seats: (last?.min_seats ?? 10) * 2, price: Math.max(0, (last?.price ?? 5) - 0.5) });
+                      const pack = preview.seat_step || 10;
+                      append({
+                        min_seats: Math.ceil(((last?.min_seats ?? 50) * 2) / pack) * pack,
+                        price: Math.max(0, (last?.price ?? 5) - 0.5),
+                      });
                     }}
                   >
                     <Plus className="size-4" />

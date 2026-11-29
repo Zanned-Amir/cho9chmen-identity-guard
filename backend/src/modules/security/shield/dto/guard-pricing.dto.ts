@@ -31,6 +31,18 @@ export class UpdateGuardPricingDto {
   free_seats?: number;
 
   @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(100_000)
+  min_seats?: number;
+
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(1000)
+  seat_step?: number;
+
+  @IsOptional()
   @IsArray()
   @ArrayMinSize(1)
   @ArrayMaxSize(10)

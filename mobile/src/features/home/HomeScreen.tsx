@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { getGuardSettings, getGuardStats, getNotificationFeed, logout } from '@/features/auth/api';
+import { getGuardSettings, getGuardStats, getMyMemberCode, getNotificationFeed, logout } from '@/features/auth/api';
 import { useSession } from '@/features/auth/session';
 import { formatNotification, formatWhen, type Tone } from '@/features/notifications/format';
 import { unregisterThisPhone } from '@/features/notifications/push';
@@ -25,6 +25,12 @@ export function HomeScreen() {
     queryFn: () => getGuardSettings(organization!.id),
     enabled: organization != null,
     retry: false, // members without security rights just don't see the details
+  });
+  const myCode = useQuery({
+    queryKey: ['my-code', organization?.id],
+    queryFn: () => getMyMemberCode(organization!.id),
+    enabled: organization != null,
+    retry: false,
   });
   const stats = useQuery({
     queryKey: ['guard-stats', organization?.id],
@@ -98,17 +104,20 @@ export function HomeScreen() {
         </View>
 
         {/* Enrollment code, for this member's own computer */}
-        {settings.data?.enrollment_code ? (
+        {myCode.data ? (
           <View className="mx-5 mt-4 flex-row items-center gap-3 rounded-2xl bg-background p-4">
             <View className="h-10 w-10 items-center justify-center rounded-xl bg-navy-50">
               <Feather name="key" size={18} color="#0D2853" />
             </View>
             <View className="flex-1">
-              <Text className="text-xs text-secondary">Code d'inscription du poste</Text>
+              <Text className="text-xs text-secondary">Votre code personnel</Text>
               <Text selectable className="font-heading-bold text-lg tracking-widest text-primary">
-                {settings.data.enrollment_code}
+                {myCode.data.code}
               </Text>
-              <Text className="text-xs text-secondary">À saisir dans l'extension Chrome → Code entreprise.</Text>
+              <Text className="text-xs text-secondary">
+                À saisir dans l'extension Chrome Entreprise · {myCode.data.connected_devices}/{myCode.data.max_devices} appareils ·
+                nouveau code le {new Date(myCode.data.next_rotation_at).toLocaleDateString('fr-FR')}
+              </Text>
             </View>
           </View>
         ) : null}

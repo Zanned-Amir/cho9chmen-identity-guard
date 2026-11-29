@@ -3,12 +3,12 @@ import { useEffect, useState } from "react";
 import { Logo } from "@/components/ui";
 import { cn } from "@/lib/utils";
 
-type Phase = "sms" | "page" | "focus" | "checking" | "blocked";
+type Phase = "message" | "page" | "focus" | "checking" | "blocked";
 type Lang = "aeb" | "fr" | "en";
 
 // Durations in ms for each phase of the loop.
 const TIMELINE: { phase: Phase; ms: number }[] = [
-  { phase: "sms", ms: 2600 },
+  { phase: "message", ms: 2600 },
   { phase: "page", ms: 1600 },
   { phase: "focus", ms: 1200 },
   { phase: "checking", ms: 1700 },
@@ -54,7 +54,7 @@ function usePrefersReducedMotion() {
 }
 
 /**
- * The product in one loop: a scam SMS, the fake page it opens, the click
+ * The product in one loop: a scam message on the computer, the fake page it opens, the click
  * in the password field, the check, and the block. Fictional brand only.
  * With reduced motion the final (blocked) frame is shown, without looping.
  */
@@ -70,35 +70,37 @@ export function HeroScene() {
     return () => clearTimeout(timer);
   }, [step, reducedMotion, paused]);
 
-  // Start the story from the SMS once the page is interactive.
+  // Start the story from the message once the page is interactive.
   useEffect(() => {
     if (!reducedMotion) setStep(0);
   }, [reducedMotion]);
 
   const phase = TIMELINE[step].phase;
   const copy = BLOCK_COPY[lang];
-  const showPage = phase !== "sms";
+  const showPage = phase !== "message";
 
   return (
     <div className="relative mx-auto w-full max-w-[580px]">
-      {/* Phone with the scam SMS */}
+      {/* The lure: a chat message on the computer (WhatsApp Web, e-mail…), shown as a desktop notification */}
       <div
         className={cn(
-          "absolute -left-2 top-6 z-20 w-[230px] rounded-[28px] border-[6px] border-navy-900 bg-white shadow-[0_24px_60px_rgba(5,14,31,0.28)] transition-all duration-700 sm:-left-10",
-          showPage ? "pointer-events-none -translate-x-4 translate-y-24 scale-[0.82] opacity-0 sm:opacity-100" : "translate-x-0 opacity-100",
+          "absolute -left-2 top-6 z-20 w-[270px] rounded-2xl border border-border-subtle bg-white shadow-[0_24px_60px_rgba(5,14,31,0.22)] transition-all duration-700 sm:-left-10",
+          showPage ? "pointer-events-none -translate-y-4 scale-95 opacity-0" : "translate-y-0 opacity-100",
         )}
         aria-hidden
       >
-        <div className="rounded-t-[22px] bg-background-subtle px-4 pb-2 pt-3">
-          <p className="text-caption text-foreground-muted">Messages</p>
-          <p className="text-label text-foreground">BET-BANK</p>
+        <div className="flex items-center gap-2.5 border-b border-border-subtle px-4 py-2.5">
+          <span className="grid size-7 place-items-center rounded-full bg-green-50 text-label text-success">W</span>
+          <div className="min-w-0">
+            <p className="text-label text-foreground">Service client BET</p>
+            <p className="text-caption text-foreground-muted">WhatsApp Web · 09:41</p>
+          </div>
         </div>
-        <div className="flex flex-col gap-2 p-3">
-          <div className="max-w-[92%] rounded-2xl rounded-tl-sm bg-background-subtle px-3 py-2 text-body-sm text-foreground">
+        <div className="p-3">
+          <div className="rounded-2xl rounded-tl-sm bg-background-subtle px-3 py-2 text-body-sm text-foreground">
             Compte mte3ek mbloki. Akked l'identité mte3ek tawa :
             <span className="mt-1 block break-all text-info underline">betbank-verification.xyz/login</span>
           </div>
-          <p className="ps-1 text-caption text-foreground-muted">SMS · 09:41</p>
         </div>
       </div>
 

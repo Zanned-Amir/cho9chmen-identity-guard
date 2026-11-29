@@ -33,7 +33,10 @@ $('gate-form').addEventListener('submit', async (event) => {
   try {
     await send<GuardSettings>({ type: 'guard:enroll', code: $<HTMLInputElement>('gate-code').value });
     location.replace(target ?? 'https://cho9chmen.tech/install');
-  } catch {
+  } catch (error) {
+    const settings = await send<GuardSettings>({ type: 'guard:get-settings' });
+    const lang = resolveLanguage(settings.language, navigator.language);
+    $('gate-error').textContent = t(lang, String(error).includes('409') ? 'popup_enroll_limit' : 'popup_enroll_error');
     $('gate-error').hidden = false;
   }
 });

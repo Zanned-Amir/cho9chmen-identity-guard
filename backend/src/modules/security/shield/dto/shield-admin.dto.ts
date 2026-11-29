@@ -164,6 +164,25 @@ export class EnrollGuardDto {
   @IsNotEmpty()
   @MaxLength(16)
   code: string;
+
+  /** e.g. "Chrome · Windows", shown in the company's device list. */
+  @IsOptional()
+  @IsString()
+  @MaxLength(80)
+  device_label?: string;
+}
+
+export class UpdateMemberMaxDevicesDto {
+  @IsInt()
+  @Min(1)
+  @Max(20)
+  max_devices: number;
+}
+
+export class SendMemberCodeDto {
+  @IsOptional()
+  @IsInt()
+  user_id?: number;
 }
 
 export const GUARD_AI_MODELS = ['claude-haiku-5-5', 'claude-opus-5-5'] as const;

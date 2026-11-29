@@ -13,7 +13,9 @@ import { HeuristicsService } from './analysis/heuristics.service';
 import { ConfirmedFakeDomain } from './shield/entities/confirmed-fake-domain.entity';
 import { GuardCompanyRequest } from './shield/entities/guard-company-request.entity';
 import { GuardDailyStat } from './shield/entities/guard-daily-stat.entity';
+import { GuardDevice } from './shield/entities/guard-device.entity';
 import { GuardFeedback } from './shield/entities/guard-feedback.entity';
+import { GuardMemberCode } from './shield/entities/guard-member-code.entity';
 import { GuardPolicy } from './shield/entities/guard-policy.entity';
 import { GuardPricing } from './shield/entities/guard-pricing.entity';
 import { OrganizationGuardSettings } from './shield/entities/organization-guard-settings.entity';
@@ -24,6 +26,7 @@ import { GuardConfigService } from './shield/guard-config.service';
 import { GuardEnrollmentService } from './shield/guard-enrollment.service';
 import { GuardFeedbackService } from './shield/guard-feedback.service';
 import { GuardKeyVaultService } from './shield/guard-key-vault.service';
+import { GuardMemberCodeService } from './shield/guard-member-code.service';
 import { GuardNotifierService } from './shield/guard-notifier.service';
 import { GuardPricingService } from './shield/guard-pricing.service';
 import { GuardPushService } from './shield/guard-push.service';
@@ -54,6 +57,8 @@ import { ShieldService } from './shield/shield.service';
       GuardFeedback,
       GuardCompanyRequest,
       GuardPricing,
+      GuardMemberCode,
+      GuardDevice,
       ConfirmedFakeDomain,
       OrganizationMember,
     ]),
@@ -73,6 +78,7 @@ import { ShieldService } from './shield/shield.service';
     GuardKeyVaultService,
     GuardFeedbackService,
     GuardPricingService,
+    GuardMemberCodeService,
     GuardEnrollmentService,
     GuardCompanyRequestService,
     GuardPushService,

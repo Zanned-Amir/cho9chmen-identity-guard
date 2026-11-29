@@ -60,3 +60,9 @@ frontend/public/downloads/
 
 # Extension builds per edition (build.mjs GUARD_OUT_DIR)
 extension/dist-*/
+
+# Leftovers from the backend starter (CI runs from the root .github/; formatting is Biome)
+backend/.github/
+backend/.prettierrc
+backend/docker-compose.local.yml
+mobile/folder-structure.md

@@ -64,6 +64,7 @@ const ORG_ENTRIES: AdminSearchEntry[] = [
   { label: "Clé IA", to: "/org/protection?tab=ai", section: "Protection", keywords: ["anthropic", "claude", "api key"] },
   { label: "Inscription des postes", to: "/org/enrollment", section: "Déploiement", keywords: ["code", "extension", "android", "chrome enterprise", "intune"] },
   { label: "Membres", to: "/org/members", section: "Déploiement", keywords: ["administrateurs", "équipe", "accès"] },
+  { label: "Appareils", to: "/org/devices", section: "Déploiement", keywords: ["navigateurs", "postes", "code personnel", "limite", "déconnecter"] },
 ];
 
 export const ADMIN_SEARCH_ENTRIES: Record<AdminSearchArea, AdminSearchEntry[]> = {

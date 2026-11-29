@@ -13,7 +13,9 @@ export const HERO = {
   titleStart: "Vos mots de passe ne tombent plus",
   titleAccent: "dans le piège.",
   subtitle:
-    "Un SMS, un lien, une copie parfaite de la page de votre banque. Au moment où vous cliquez dans le champ mot de passe, Cho9chmen vérifie la page, bloque la saisie si c'est une copie et vous explique pourquoi, en tounsi, en français ou en anglais.",
+    "Un message WhatsApp, un e-mail, un lien, une copie parfaite de la page de votre banque. Au moment où vous cliquez dans le champ mot de passe sur votre ordinateur, Cho9chmen vérifie la page, bloque la saisie si c'est une copie et vous explique pourquoi, en tounsi, en français ou en anglais.",
+  badge: "Nouveau",
+  badgeText: "Extension Entreprise, avec analyse IA des pages inconnues",
   slogan: "مع الشقشمان تحس بالامان",
   primaryCta: "Installer l'extension",
   secondaryCta: "Voir comment ça marche",
@@ -147,7 +149,7 @@ export const PRICING = {
       period: "/ employé / mois",
       features: [
         "Extension Chrome Entreprise : analyse IA des pages inconnues",
-        "Gratuit jusqu'à 10 employés",
+        "À partir de 50 employés, puis par paquets de 10",
         "Pages de connexion de l'entreprise protégées",
         "Politique bloquer / avertir",
         "Alertes à l'équipe sécurité (e-mail, Slack, Teams)",
@@ -166,20 +168,6 @@ export const PRICING = {
       cta: "Nous contacter",
       href: "/entreprises/demande",
     },
-  ],
-  /** Volume brackets: the whole company pays the price of its bracket. */
-  tiers: [
-    { seats: "1 – 10 employés", price: "Gratuit", note: "Pour les TPE" },
-    { seats: "11 – 50", price: "6 DT", note: "par employé / mois" },
-    { seats: "51 – 200", price: "5,5 DT", note: "par employé / mois" },
-    { seats: "201 – 500", price: "5 DT", note: "par employé / mois" },
-    { seats: "501 – 1 000", price: "4,5 DT", note: "par employé / mois" },
-    { seats: "1 001 +", price: "4 DT", note: "ou sur devis" },
-  ],
-  discounts: [
-    "Paiement annuel : 2 mois offerts (−17 %)",
-    "Votre propre clé IA : −10 %",
-    "Écoles, associations et secteur public : −30 %",
   ],
 } as const;
 

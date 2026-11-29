@@ -136,6 +136,18 @@ export interface CompanyImitation {
   alerted: boolean;
 }
 
+/** A member's personal enrollment code and the browsers connected with it (no browsing data). */
+export interface MemberCode {
+  user_id: number;
+  email: string;
+  full_name: string | null;
+  code: string;
+  max_devices: number;
+  rotated_at: string;
+  next_rotation_at: string;
+  devices: { id: number; label: string | null; connected_at: string; last_seen_at: string | null }[];
+}
+
 /** Backoffice view of a company using the guard (no employee data). */
 export interface OrganizationGuardSummary {
   id: number;
@@ -251,6 +263,18 @@ export const shieldOrgApi = {
     unwrap<{ sent: number; devices: number }>(
       api.post("/security/shield/organization/push/test", null, { headers: { "x-organization-id": orgId } }),
     ),
+  listMemberCodes: (orgId: number) =>
+    unwrap<MemberCode[]>(api.get("/security/shield/organization/member-codes", { headers: { "x-organization-id": orgId } })),
+  updateMemberMaxDevices: (orgId: number, userId: number, max_devices: number) =>
+    unwrap<{ user_id: number; max_devices: number }>(
+      api.patch(`/security/shield/organization/member-codes/${userId}`, { max_devices }, { headers: { "x-organization-id": orgId } }),
+    ),
+  rotateMemberCode: (orgId: number, userId: number) =>
+    unwrap<{ code: string }>(
+      api.post(`/security/shield/organization/member-codes/${userId}/rotate`, null, { headers: { "x-organization-id": orgId } }),
+    ),
+  revokeGuardDevice: (orgId: number, deviceId: number) =>
+    unwrap<{ id: number }>(api.delete(`/security/shield/organization/devices/${deviceId}`, { headers: { "x-organization-id": orgId } })),
   listImitations: (orgId: number) =>
     unwrap<CompanyImitation[]>(
       api.get("/security/shield/organization/imitations", { headers: { "x-organization-id": orgId } }),

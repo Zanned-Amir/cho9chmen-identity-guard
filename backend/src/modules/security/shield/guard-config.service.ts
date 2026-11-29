@@ -11,6 +11,7 @@ import { FilterOperator, type PaginateQuery, paginate } from 'nestjs-paginate';
 import type { Organization } from 'src/modules/identity/organization/entities/organization.entity';
 import { Repository } from 'typeorm';
 import { DEFAULT_PROTECTED_BRANDS, setProtectedBrands } from '../analysis/heuristics.service';
+import { findGuardDevice, reportGuardDeviceSeen } from './device-tokens.store';
 import type {
   ConnectOrganizationAiKeyDto,
   CreateProtectedBrandDto,
@@ -52,6 +53,10 @@ export class GuardConfigService implements OnModuleInit {
   private readonly orgByBrandName = new Map<
     string,
     { organization_id: number; login_domains: string[] }
+  >();
+  private readonly orgById = new Map<
+    number,
+    OrganizationGuardSettings & { organization_name: string }
   >();
   private readonly orgByCode = new Map<
     string,
@@ -178,6 +183,7 @@ export class GuardConfigService implements OnModuleInit {
         })),
     ]);
     this.orgByCode.clear();
+    this.orgById.clear();
     this.orgByBrandName.clear();
     for (const o of orgs) {
       const approved = approvedDomainsOf(o);
@@ -187,6 +193,10 @@ export class GuardConfigService implements OnModuleInit {
           login_domains: approved,
         });
       }
+      this.orgById.set(o.organization_id, {
+        ...o,
+        organization_name: o.organization?.name ?? '',
+      });
       this.orgByCode.set(o.enrollment_code, {
         ...o,
         organization_name: o.organization?.name ?? '',
@@ -385,7 +395,30 @@ export class GuardConfigService implements OnModuleInit {
   /** Company settings for an enrolled extension, or null for personal users. */
   findOrganizationByEnrollmentCode(code: string | undefined | null) {
     if (!code) return null;
-    return this.orgByCode.get(code.trim().toUpperCase()) ?? null;
+    const byCode = this.orgByCode.get(code.trim().toUpperCase());
+    if (byCode) return byCode;
+    // A browser connected with a member's personal code sends its device token instead.
+    const device = findGuardDevice(code);
+    if (!device) return null;
+    reportGuardDeviceSeen(device.device_id);
+    return this.orgById.get(device.organization_id) ?? null;
+  }
+
+  /** What an extension needs after connecting (same shape as enrollGuard). */
+  describeOrganizationForEnrollment(organizationId: number) {
+    const org = this.orgById.get(organizationId);
+    if (!org) throw new NotFoundException('Company protection is not set up');
+    return {
+      organization_name: org.organization_name,
+      mode: org.mode,
+      allow_override: org.allow_override,
+      default_language: org.default_language,
+      login_domains: [...org.login_domains, ...(org.trusted_domains ?? [])],
+    };
+  }
+
+  organizationNameOf(organizationId: number) {
+    return this.orgById.get(organizationId)?.organization_name ?? '';
   }
 
   enrollGuard(code: string) {

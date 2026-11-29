@@ -77,6 +77,8 @@ import { ConfirmedFakeDomain } from './modules/security/shield/entities/confirme
 import { GuardFeedback } from './modules/security/shield/entities/guard-feedback.entity';
 import { GuardCompanyRequest } from './modules/security/shield/entities/guard-company-request.entity';
 import { GuardPricing } from './modules/security/shield/entities/guard-pricing.entity';
+import { GuardMemberCode } from './modules/security/shield/entities/guard-member-code.entity';
+import { GuardDevice } from './modules/security/shield/entities/guard-device.entity';
 import { GuardPolicy } from './modules/security/shield/entities/guard-policy.entity';
 import { OrganizationGuardSettings } from './modules/security/shield/entities/organization-guard-settings.entity';
 import { ProtectedBrand } from './modules/security/shield/entities/protected-brand.entity';
@@ -163,6 +165,8 @@ import { ProtectedBrand } from './modules/security/shield/entities/protected-bra
             GuardFeedback,
             GuardCompanyRequest,
             GuardPricing,
+            GuardMemberCode,
+            GuardDevice,
             ConfirmedFakeDomain,
           ],
           // Explicit, like DATABASE_SSL. 'auto' is the old rule (on

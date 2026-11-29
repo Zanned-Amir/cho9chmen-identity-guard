@@ -167,11 +167,20 @@ async function getPageContext(sender: chrome.runtime.MessageSender): Promise<Pag
   };
 }
 
+/** "Chrome · Windows": shown to the company admin in the member's device list. */
+function deviceLabel() {
+  const ua = self.navigator.userAgent;
+  const browser = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Brave/.test(ua) ? 'Brave' : 'Chrome';
+  const os = /Windows/.test(ua) ? 'Windows' : /Mac OS X/.test(ua) ? 'macOS' : /CrOS/.test(ua) ? 'ChromeOS' : /Linux/.test(ua) ? 'Linux' : 'ordinateur';
+  return `${browser} · ${os}`;
+}
+
 async function enrollGuard(code: string) {
   const settings = await getSettings();
-  const answer = await postEnroll(settings.apiBase, code.trim().toUpperCase());
+  const answer = await postEnroll(settings.apiBase, code.trim().toUpperCase(), deviceLabel());
   return saveSettings({
-    enrollmentCode: code.trim().toUpperCase(),
+    // A personal code is single-use per device: keep the device token the API returned, not the code.
+    enrollmentCode: answer.device_token ?? code.trim().toUpperCase(),
     organizationName: answer.organization_name,
     companyDomains: answer.login_domains,
     ...(answer.default_language && settings.language === 'auto'
