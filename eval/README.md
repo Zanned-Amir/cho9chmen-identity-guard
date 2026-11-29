@@ -44,6 +44,7 @@ npm install && npx playwright install chromium   # once, for screenshots
 npm run eval:dev             # rules / ai / full on dev, text only
 npm run eval:dev:shots       # same with screenshots sent to Claude
 npm run eval:test            # the held-out run (with screenshots): run it ONCE, after tuning is finished
+npm run metrics              # precision, recall, F1 and 95 % intervals from the newest test run (no new run)
 ```
 
 Each run prepends a section to `results.md` and writes the raw verdicts to `<set>-pages-raw.json`. **Every number in the report, slides and video comes from `results.md`.**
