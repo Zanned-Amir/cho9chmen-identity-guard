@@ -11,9 +11,9 @@ import type { AnalyzePageDto } from './dto/analyze-page.dto';
 import type { CheckPageDto, GuardLanguage } from './dto/check-page.dto';
 import type { GuardPolicy } from './entities/guard-policy.entity';
 import { GuardAlertService } from './guard-alert.service';
-import { GuardNotifierService } from './guard-notifier.service';
 import { GuardConfigService } from './guard-config.service';
 import { buildGuardMessage } from './guard-messages';
+import { GuardNotifierService } from './guard-notifier.service';
 import { GuardStatsService } from './guard-stats.service';
 import { PageAnalyzerService, type PageImpersonation } from './page-analyzer.service';
 
