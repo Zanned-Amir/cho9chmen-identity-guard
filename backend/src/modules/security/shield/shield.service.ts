@@ -11,6 +11,7 @@ import type { AnalyzePageDto } from './dto/analyze-page.dto';
 import type { CheckPageDto, GuardLanguage } from './dto/check-page.dto';
 import type { GuardPolicy } from './entities/guard-policy.entity';
 import { GuardAlertService } from './guard-alert.service';
+import { GuardNotifierService } from './guard-notifier.service';
 import { GuardConfigService } from './guard-config.service';
 import { buildGuardMessage } from './guard-messages';
 import { GuardStatsService } from './guard-stats.service';
@@ -31,6 +32,7 @@ const RATE_LIMIT = 300;
 const AI_RATE_LIMIT = 30;
 const OVERRIDE_RATE_LIMIT = 20;
 const RATE_WINDOW_MS = 60_000;
+const MEMBER_ALERT_INTERVAL_MS = 60 * 60_000;
 const CACHE_TTL_MS = 10 * 60_000;
 const AI_BLOCK_CONFIDENCE = 70;
 
@@ -83,6 +85,7 @@ const siteOf = (domain: string) => {
 @Injectable()
 export class ShieldService {
   private readonly hits = new Map<string, { count: number; since: number }>();
+  private readonly memberAlertedAt = new Map<string, number>();
   private readonly overrideHits = new Map<string, { count: number; since: number }>();
   private readonly aiHits = new Map<string, { count: number; since: number }>();
   private readonly cache = new Map<string, { at: number; value: ShieldVerdict }>();
@@ -94,6 +97,7 @@ export class ShieldService {
     private readonly stats: GuardStatsService,
     private readonly pageAnalyzer: PageAnalyzerService,
     private readonly alerts: GuardAlertService,
+    private readonly notifier: GuardNotifierService,
     configService: ConfigService
   ) {
     this.evalModeEnabled = configService.get<string>('GUARD_EVAL_MODE_ENABLED') === 'true';
@@ -129,7 +133,7 @@ export class ShieldService {
     });
 
     if (dto.has_credential_field) {
-      await this.recordShieldCheck(org, value, false, started);
+      await this.recordShieldCheck(org, value, false, started, enrollmentCode);
     }
     return value;
   }
@@ -163,14 +167,14 @@ export class ShieldService {
       return this.analyzeShieldPageWithAiOnly(dto, domain, org, policy, language);
 
     if (rules.source === 'allowlist' || rules.action === 'block') {
-      if (!evalMode) await this.recordShieldCheck(org, rules, false, started);
+      if (!evalMode) await this.recordShieldCheck(org, rules, false, started, enrollmentCode);
       return rules;
     }
 
     const cacheKey = `ai|${confirmedFakesVersion()}|${org?.organization_id ?? 0}|${domain}|${language}`;
     const cached = evalMode ? undefined : this.cache.get(cacheKey);
     if (cached && Date.now() - cached.at < CACHE_TTL_MS) {
-      await this.recordShieldCheck(org, cached.value, false, started);
+      await this.recordShieldCheck(org, cached.value, false, started, enrollmentCode);
       return cached.value;
     }
 
@@ -192,7 +196,7 @@ export class ShieldService {
       }
     }
 
-    if (!evalMode) await this.recordShieldCheck(org, value, aiCalled, started);
+    if (!evalMode) await this.recordShieldCheck(org, value, aiCalled, started, enrollmentCode);
     return value;
   }
 
@@ -599,9 +603,11 @@ export class ShieldService {
     org: OrgSettings,
     value: ShieldVerdict,
     aiCalled: boolean,
-    started: number
+    started: number,
+    enrollmentCode?: string
   ) {
     this.alertImitatedCompany(value);
+    this.alertProtectedMember(value, enrollmentCode);
     return this.stats.recordGuardCheck({
       organization_id: org?.organization_id ?? null,
       action: value.action,
@@ -609,6 +615,26 @@ export class ShieldService {
       latency_ms: Date.now() - started,
       imitated_brand: value.impersonated_brand,
     });
+  }
+
+  /** Tells the member whose own browser stopped the page (at most once per fake domain per hour). */
+  private alertProtectedMember(value: ShieldVerdict, enrollmentCode?: string) {
+    if (value.action === 'allow') return;
+    const member = this.config.findGuardMemberByDeviceToken(enrollmentCode);
+    if (!member) return;
+    const key = `${member.user_id}|${value.domain}`;
+    const now = Date.now();
+    if (now - (this.memberAlertedAt.get(key) ?? 0) < MEMBER_ALERT_INTERVAL_MS) return;
+    if (this.memberAlertedAt.size > 5000) this.memberAlertedAt.clear();
+    this.memberAlertedAt.set(key, now);
+    void this.notifier
+      .notifyMemberProtected({
+        user_id: member.user_id,
+        fake_domain: value.domain,
+        imitated_brand: value.impersonated_brand ?? null,
+        action: value.action === 'block' ? 'block' : 'warn',
+      })
+      .catch(() => undefined);
   }
 
   /** Tells the imitated company's security team (fake domain + count, never who hit it). */

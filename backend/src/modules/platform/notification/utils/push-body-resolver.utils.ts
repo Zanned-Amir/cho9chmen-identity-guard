@@ -45,6 +45,18 @@ export function resolvePushBody(type: string, data: Record<string, unknown>): Pu
       };
     }
 
+    case NOTIFICATION_TEMPLATES_TYPES.GUARD_MEMBER_PROTECTED: {
+      const warned = str(data, 'action') === 'warn';
+      const brand = str(data, 'imitated_brand');
+      return {
+        title: warned ? 'Rod belek ! Page suspecte' : 'Rod belek ! Fausse page bloquée',
+        body: `${str(data, 'fake_domain')}${brand ? ` imite ${brand}` : ''}${
+          warned ? ' : ne saisissez rien si vous avez un doute.' : ' : la saisie a été bloquée sur votre navigateur.'
+        }`,
+        data: { type, route: '/notifications' },
+      };
+    }
+
     case NOTIFICATION_TEMPLATES_TYPES.GUARD_COMPANY_NOTICE: {
       const org = str(data, 'organization_name') || 'Votre entreprise';
       const kind = str(data, 'kind');

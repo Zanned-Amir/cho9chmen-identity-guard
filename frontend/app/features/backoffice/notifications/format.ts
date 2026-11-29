@@ -165,6 +165,11 @@ export function formatNotification(notification: Notification): NotificationText
         title: `${d.is_test ? "[Test] " : ""}Une page imite votre connexion`,
         detail: line(str("fake_domain"), `imite ${str("imitated_domain")}`, `${num("detections") ?? 1} détection(s)`),
       };
+    case "guard.member_protected":
+      return {
+        title: str("action") === "warn" ? "Page suspecte sur votre navigateur" : "Fausse page bloquée sur votre navigateur",
+        detail: line(str("fake_domain"), str("imitated_brand") ? `imite ${str("imitated_brand")}` : ""),
+      };
     case "guard.domains_to_review": {
       const domains = Array.isArray(d.domains) ? (d.domains as string[]) : [];
       return {

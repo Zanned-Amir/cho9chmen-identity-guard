@@ -27,7 +27,7 @@ export class GuardNotifierService {
     private readonly members: Repository<OrganizationMember>
   ) {}
 
-  /** To the company's members: console bell and their phones (Cho9chmen app). */
+  /** To the company's security team (owners and admins): console bell and their phones. */
   async notifyCompanyImitation(input: {
     organization_id: number;
     fake_domain: string;
@@ -36,10 +36,9 @@ export class GuardNotifierService {
     is_test: boolean;
     action: 'block' | 'warn';
   }) {
-    // Every active member: the alert only carries a fake address and a count, nothing about anyone.
-    const recipients = await this.listCompanyMemberIds(input.organization_id);
+    // Security team only; the alert carries a fake address and a count, never who hit it.
+    const recipients = await this.listCompanyAdminIds(input.organization_id);
     if (recipients.length === 0) return;
-    // Console bell and the members' phones (Cho9chmen app), same content.
     for (const channel of [NOTIFICATION_CHANNELS.IN_APP, NOTIFICATION_CHANNELS.PUSH]) {
       await this.send({
         channel,
@@ -48,6 +47,37 @@ export class GuardNotifierService {
         data: input,
       });
     }
+  }
+
+  /** To one member: their own browser stopped a fake page (their phone and their feed only). */
+  async notifyMemberProtected(input: {
+    user_id: number;
+    fake_domain: string;
+    imitated_brand: string | null;
+    action: 'block' | 'warn';
+  }) {
+    const { user_id, ...data } = input;
+    for (const channel of [NOTIFICATION_CHANNELS.IN_APP, NOTIFICATION_CHANNELS.PUSH]) {
+      await this.send({
+        channel,
+        type: NOTIFICATION_TEMPLATES_TYPES.GUARD_MEMBER_PROTECTED,
+        recipient_user_ids: [user_id],
+        data,
+      });
+    }
+  }
+
+  /** Active owners and admins of a company: its security team. */
+  async listCompanyAdminIds(organizationId: number) {
+    const rows = await this.members
+      .createQueryBuilder('m')
+      .innerJoin('m.role', 'r')
+      .select('m.user_id', 'user_id')
+      .where('m.organization_id = :id', { id: organizationId })
+      .andWhere("m.status = 'active'")
+      .andWhere('r.name IN (:...roles)', { roles: ['owner', 'admin'] })
+      .getRawMany<{ user_id: string }>();
+    return rows.map((r) => Number(r.user_id));
   }
 
   /** Active members of a company (for notices about its own settings). */

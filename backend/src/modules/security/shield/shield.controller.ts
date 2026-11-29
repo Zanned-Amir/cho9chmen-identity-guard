@@ -150,9 +150,7 @@ export class ShieldController {
   @HttpCode(200)
   @Post('enroll')
   enrollGuard(@Body() dto: EnrollGuardDto) {
-    // The company-wide code (Chrome Enterprise policy) or a member's personal code (one device slot each).
-    if (this.config.findOrganizationByEnrollmentCode(dto.code))
-      return this.config.enrollGuard(dto.code);
+    // Personal codes only: each connected browser takes one of the member's device slots.
     return this.memberCodes.enrollGuardDevice(dto.code, dto.device_label);
   }
 }

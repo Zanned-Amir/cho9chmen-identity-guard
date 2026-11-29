@@ -141,7 +141,7 @@
     "message": "Retirer"
   },
   "popup_enroll_title": {
-    "message": "Code entreprise"
+    "message": "Code personnel"
   },
   "popup_enroll_placeholder": {
     "message": "Ex. 4F7A2C91B0"
@@ -192,10 +192,10 @@
     "message": "Cho9chmen Entreprise"
   },
   "gate_title": {
-    "message": "Code entreprise requis"
+    "message": "Code personnel requis"
   },
   "gate_body": {
-    "message": "Votre entreprise protège ce navigateur avec Cho9chmen. Saisissez le code d'entreprise reçu de votre équipe informatique pour naviguer."
+    "message": "Votre entreprise protège ce navigateur avec Cho9chmen. Saisissez votre code personnel, reçu par e-mail ou visible dans l'application Cho9chmen."
   },
   "gate_help": {
     "message": "Pas de code ? Il est dans l'e-mail envoyé par votre entreprise ou dans l'application Cho9chmen."

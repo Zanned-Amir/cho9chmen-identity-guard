@@ -141,7 +141,7 @@
     "message": "Remove"
   },
   "popup_enroll_title": {
-    "message": "Company code"
+    "message": "Personal code"
   },
   "popup_enroll_placeholder": {
     "message": "e.g. 4F7A2C91B0"
@@ -192,10 +192,10 @@
     "message": "Cho9chmen Enterprise"
   },
   "gate_title": {
-    "message": "Company code required"
+    "message": "Personal code required"
   },
   "gate_body": {
-    "message": "Your company protects this browser with Cho9chmen. Enter the company code from your IT team to browse."
+    "message": "Your company protects this browser with Cho9chmen. Enter your personal code, sent by email or shown in the Cho9chmen app."
   },
   "gate_help": {
     "message": "No code? It's in the email from your company or in the Cho9chmen app."

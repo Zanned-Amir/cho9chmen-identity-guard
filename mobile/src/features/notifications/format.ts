@@ -22,6 +22,15 @@ export function formatNotification(n: FeedNotification): { title: string; body: 
         tone: warned ? 'warn' : 'block',
       };
     }
+    case 'guard.member_protected': {
+      const warned = str(n.data, 'action') === 'warn';
+      const brand = str(n.data, 'imitated_brand');
+      return {
+        title: warned ? 'Rod belek ! Page suspecte' : 'Rod belek ! Fausse page bloquée',
+        body: `${str(n.data, 'fake_domain')}${brand ? ` imite ${brand}` : ''} · sur votre navigateur`,
+        tone: warned ? 'warn' : 'block',
+      };
+    }
     case 'guard.company_notice': {
       const kind = str(n.data, 'kind');
       return {

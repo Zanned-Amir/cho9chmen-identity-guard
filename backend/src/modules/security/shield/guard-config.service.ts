@@ -395,13 +395,18 @@ export class GuardConfigService implements OnModuleInit {
   /** Company settings for an enrolled extension, or null for personal users. */
   findOrganizationByEnrollmentCode(code: string | undefined | null) {
     if (!code) return null;
-    const byCode = this.orgByCode.get(code.trim().toUpperCase());
-    if (byCode) return byCode;
-    // A browser connected with a member's personal code sends its device token instead.
+    // Personal codes only: a browser connected with a member's code sends its own device token.
     const device = findGuardDevice(code);
     if (!device) return null;
     reportGuardDeviceSeen(device.device_id);
     return this.orgById.get(device.organization_id) ?? null;
+  }
+
+  /** The member behind a browser's device token, for alerts meant only for them. */
+  findGuardMemberByDeviceToken(token: string | undefined | null) {
+    if (!token) return null;
+    const device = findGuardDevice(token);
+    return device ? { user_id: device.user_id, organization_id: device.organization_id } : null;
   }
 
   /** What an extension needs after connecting (same shape as enrollGuard). */

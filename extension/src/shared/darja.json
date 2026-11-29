@@ -141,7 +141,7 @@
     "message": "Na7i"
   },
   "popup_enroll_title": {
-    "message": "Code mta3 el charika"
+    "message": "Code mte3ek"
   },
   "popup_enroll_placeholder": {
     "message": "Mathalan 4F7A2C91B0"
@@ -192,10 +192,10 @@
     "message": "Cho9chmen Entreprise"
   },
   "gate_title": {
-    "message": "Lazem code mta3 el charika"
+    "message": "Lezmek code mte3ek"
   },
   "gate_body": {
-    "message": "El charika mte3ek t7ami el navigateur hedha b Cho9chmen. Ekteb el code elli b3athhoulek l'équipe informatique bech tnajjem t9allab."
+    "message": "Charikatek t7ami el navigateur hedha b Cho9chmen. Ekteb el code mte3ek, wsolek fel email walla tal9ah fel application Cho9chmen."
   },
   "gate_help": {
     "message": "Ma 3andekch code? Tal9ah fil e-mail mta3 charitek wala fil application Cho9chmen."

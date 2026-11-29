@@ -48,6 +48,7 @@ export const NOTIFICATION_TEMPLATES_TYPES = {
   GUARD_FAKE_REPORTED: 'guard.fake_reported',
   GUARD_COMPANY_REQUEST: 'guard.company_request',
   GUARD_COMPANY_NOTICE: 'guard.company_notice',
+  GUARD_MEMBER_PROTECTED: 'guard.member_protected',
 
   // Add your own domain events here, then a NotificationPayloadMap entry
   // below and (optionally) a NOTIFICATION_TYPE_SCOPES routing entry.
@@ -80,6 +81,13 @@ export type NotificationPayloadMap = {
     detections: number;
     is_test: boolean;
     /** What employees saw on the fake page. */
+    action: 'block' | 'warn';
+  };
+
+  /** To one member only: their own browser just stopped a fake page. Never sent to admins. */
+  [NOTIFICATION_TEMPLATES_TYPES.GUARD_MEMBER_PROTECTED]: {
+    fake_domain: string;
+    imitated_brand: string | null;
     action: 'block' | 'warn';
   };
 

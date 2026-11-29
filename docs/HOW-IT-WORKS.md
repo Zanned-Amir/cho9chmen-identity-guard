@@ -101,7 +101,7 @@ flowchart TD
 | `POST /api/security/shield/push-device` (and `/push-device/remove`) | Mobile app joins (or leaves) a company, or the user turns company notices on/off | `{ code, token, language }` (an Expo push token, nothing about the person) | – |
 | `POST /api/security/shield/company-requests` | A company asks for an account (form at `/entreprises/demande`, linked from the `/org` login, the org picker and the pricing) | company name, contact name / email / phone, size, login domain to protect, message | – |
 
-Header `x-guard-enrollment: <code>` applies a company's policy. It carries either the company-wide code (Chrome Enterprise policy) or a **device token** returned when a member enrolls with their personal code. Header `x-guard-eval-mode: rules|ai|full` is for `eval/` only and is ignored unless `GUARD_EVAL_MODE_ENABLED=true`.
+Header `x-guard-enrollment: <code>` applies a company's policy. It carries the **device token** returned when a member enrolls with their personal code. There is no shared company code. Header `x-guard-eval-mode: rules|ai|full` is for `eval/` only and is ignored unless `GUARD_EVAL_MODE_ENABLED=true`.
 
 Rate limits: 300 checks/min per IP; 30 AI analyses/min per IP; feedback is rate-limited too and stored as **one counter per domain + choice** (no user, no URL, no IP). Verdict cache: in memory, per domain, 10 minutes.
 
@@ -210,7 +210,8 @@ React 19 · React Router 8 · Tailwind 4 · React Query · CASL. Same convention
 | `/backoffice/shield/pricing` | Our team | **Tarifs entreprise**: minimum plan (50 employees) and pack size (10), optional free seats, price brackets per employee, discounts (annual, own AI key, non-profit), VAT, trial; live preview of the public estimator; internal cost/margin helper (assumptions, not saved). Public `GET /security/shield/pricing`, admin `PATCH /security/shield/admin/pricing` |
 | `/backoffice/shield/companies` | Our team | **Companies**: each company's declared login domains; approve them after checking ownership. Only approved domains (and the company's keywords) join the shared registry; unapproved ones protect only that company's enrolled staff |
 | `/org/protection` | Company IT admin | Company login domains (webmail, VPN, ERP), warn/block mode, language, **security team alerts** (email + Slack/Teams webhook, *Envoyer une alerte de test*), and **their own AI key** (paste → *Connecter*), **mobile notices** (count of enrolled phones, test push; employees are told when block/warn changes) |
-| `/org/enrollment` | Company IT admin | Enrollment code, copyable invitation message, steps for Chrome and Android, and the **Chrome Enterprise policy** (`{"enrollmentCode":{"Value":"…"}}`): the extension reads it from managed storage (`managed_schema.json`) and enrolls itself |
+| `/org/enrollment` | Company IT admin | How members connect with their personal code, "send each member their code", steps for Chrome and Android, Chrome Enterprise force-install |
+| `/org/devices` | Company IT admin | Every browser connected with a personal code: member, devices used / limit, last activity; raise or lower a limit, resend or regenerate a code, disconnect a browser. No URLs |
 | `/org/members` | Company IT admin | Who can manage the console |
 
 ---
@@ -312,7 +313,6 @@ Swagger is off in production; the eval ablation header is refused; the fake demo
 | Allowlist | Official domains of protected brands; the guard stays silent there |
 | Claim vs. location | Brand the page *claims* (Claude) vs. where it *is* (registry) |
 | Ablation | Running rules only / AI only / full pipeline to show what each layer adds |
-| Enrollment code | Connects an employee's extension to their company's policy and login domains |
 | Personal member code | One code per member, sent by e-mail and shown in the Android app, rotated automatically every week. It connects up to N browsers (N chosen by the admin per member). Each browser gets its own device token, so it stays connected after the weekly rotation |
 | Visual-only clone | Fake page that copies a brand's look without ever writing its name |
 | DEMO brand | One of our six fictional brands used for tests and the video |
@@ -321,9 +321,13 @@ Swagger is off in production; the eval ablation header is refused; the fake demo
 ## Personal member codes and devices
 
 1. The admin opens **/org/members**. Each active member has a personal code, a device limit (1–20, default 2) and the list of browsers connected with that code.
-2. The member gets the code by e-mail (« Envoyer son code par e-mail » or « Envoyer le code à tous ») or in the Android app (`GET /security/shield/organization/my-code`).
+2. There is no shared company code. The member gets their code by e-mail (« Envoyer son code par e-mail » or « Envoyer le code à tous ») or in the Android app (`GET /security/shield/organization/my-code`).
 3. In the Chrome Enterprise extension the member types the code. `POST /security/shield/enroll` checks the limit (409 when it's reached), creates a device row and returns a random **device token**; only its SHA-256 hash is stored. The extension then sends the token in `x-guard-enrollment`.
 4. Once a code is 7 days old (checked hourly) the code is regenerated and e-mailed. Connected browsers keep working; the old code can no longer connect new ones.
 5. The admin can raise or lower the limit, regenerate a code, or disconnect a browser.
+
+**Who is alerted when a browser stops a fake page:**
+- **The member whose browser stopped it**: a push on their phone and a line in their app feed (`guard.member_protected`: fake domain, imitated brand, block or warn), at most once per fake domain per hour. Nobody else sees it.
+- **The imitated company's security team** (owners and admins): console bell, phone push, e-mail and Slack/Teams webhook with the fake address and a detection count (`guard.company_imitation`), never the name of who hit it.
 
 **What the console shows about a device:** a label (« Chrome · Windows »), when it was connected and when it was last active (updated at most every 10 minutes). **It never shows visited sites, URLs or per-user verdicts.** Tracking what an employee browses would contradict the product promise (no browsing history) and the hackathon's Protection-track scope.
