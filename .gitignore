@@ -39,6 +39,7 @@ extension/test/shots/
 
 # Demo Chrome profile (scripts/demo.sh)
 .demo-profile/
+.demo-profile-prod/
 
 # Firebase client config (API key): keep local, never in the repo
 mobile/google-services.json
