@@ -1,0 +1,209 @@
+% Written report, TuniHack 12.0 (structure of the specification book, section 7.3).
+% Compile with XeLaTeX (Overleaf: Menu -> Compiler -> XeLaTeX). Every number comes from eval/results.md.
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,margin=17mm,top=15mm,bottom=17mm]{geometry}
+\usepackage{fontspec}
+\usepackage[english,bidi=default]{babel}
+\babelprovide[import]{arabic}
+\babelfont[arabic]{rm}{Amiri}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[colorlinks=true,linkcolor=navy,urlcolor=navy]{hyperref}
+
+\definecolor{navy}{HTML}{0D2853}
+\definecolor{navysoft}{HTML}{EAEEF4}
+\definecolor{accent}{HTML}{F58219}
+\definecolor{muted}{HTML}{66635C}
+\definecolor{line}{HTML}{E0DED9}
+\definecolor{okgreen}{HTML}{2EA84A}
+\definecolor{warnamber}{HTML}{F1A92B}
+\definecolor{blockred}{HTML}{E5484D}
+
+\titleformat{\section}{\sffamily\large\bfseries\color{navy}}{\thesection}{0.6em}{}[{\color{line}\titlerule}]
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{navy}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\setlist{itemsep=1pt,topsep=2pt,leftmargin=1.2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\captionsetup{font={small,it},labelfont={bf,color=navy},skip=3pt}
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\ar}[1]{\foreignlanguage{arabic}{#1}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\pct}{\,\%}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Cho9chmen Identity Guard \textperiodcentered{} TuniHack 12.0 \textperiodcentered{} Protection track}
+\fancyfoot[C]{\small\sffamily\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{center}
+  \includegraphics[height=11mm]{figures/logo.png}\\[4pt]
+  {\sffamily\LARGE\bfseries\color{navy} Cho9chmen Identity Guard (\ar{شقشمان})}\\[3pt]
+  {An AI credential firewall: it stops people from typing passwords, codes and card numbers into AI-cloned phishing pages.}
+\end{center}
+
+\noindent\colorbox{navysoft}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small
+\textbf{At a glance.} On 144 unseen test pages, the full pipeline \textbf{blocked 92.9\pct{} of phishing pages and let none through}, while blocking 2\pct{} of legitimate pages and never interrupting an official site. The on-device chat guard caught 52/52 codes and cards with no false alert. Every number comes from \code{eval/results.md}, written only by our evaluation script (reference run 2026-11-28 17:45 UTC, Claude Haiku 5.5).}}
+
+% ------------------------------------------------------------------ 1
+\section{Team and project title}
+\textbf{Cho9chmen Identity Guard} \textperiodcentered{} \textbf{Team SKOMPRI}: Amir Zanned, Yassine Jeridi, Momen Jebeli\\
+Code: \url{https://github.com/Zanned-Amir/cho9chmen-identity-guard} \textperiodcentered{} Live: \url{https://cho9chmen.tech}
+
+% ------------------------------------------------------------------ 2
+\section{Track selected}
+\textbf{Protection (§4.4)}, asset \textbf{identities}: passwords, one-time codes, card and national ID numbers. We act \textbf{while the attack is in progress}: the user has already clicked the scam link and is about to type.
+
+% ------------------------------------------------------------------ 3
+\section{The threat and the parties affected}
+Generative AI clones a bank, wallet, telecom or webmail login page in minutes, on a domain a few hours old, and the link arrives by SMS or WhatsApp with a message in Darja or French. A second local scam asks for the code directly (\emph{``ab3athli el code elli jek''}). \textbf{Blocklists are late} because the domain is new, and \textbf{the best clones never write the brand's name}, so no rule can match them.
+
+\textbf{Affected:} individuals (money, accounts), employees (work accounts, then company data), and banks and telecoms (customers robbed in their name).
+
+% ------------------------------------------------------------------ 4
+\section{Objective and result}
+{\small
+\begin{tabularx}{\linewidth}{@{}p{0.03\linewidth}Lp{0.17\linewidth}p{0.3\linewidth}p{0.1\linewidth}@{}}
+\toprule
+& \textbf{Objective} & \textbf{Target} & \textbf{Result on unseen cases} & \textbf{Met?} \\
+\midrule
+O1 & Stop credential entry on phishing pages (42) & $\geq$ 95\pct{} blocked & \textbf{92.9\pct} blocked, 3 warned, \textbf{0 let through} & Partly \\
+O2 & Don't block legitimate sites (102) & $\leq$ 2\pct{} blocked & \textbf{2.0\pct} (2/102) & Yes, at the limit \\
+O3 & Catch codes / cards / IDs in chats (110) & $\geq$ 90\pct, $\leq$ 5\pct{} false & \textbf{52/52}, \textbf{0/58} false alerts & Yes (caveat §7.2) \\
+O4 & Low friction & AI $<$ 4 s p90, 0 official sites hit & \textbf{2.2 s} p90, \textbf{0/18} official sites & Yes \\
+O5 & Understandable decisions & 90\pct{} correct reasons & \textbf{Not measured} & No \\
+\bottomrule
+\end{tabularx}}
+
+% ------------------------------------------------------------------ 5
+\section{The solution and the role of AI}
+
+When the user clicks a password, card, code or ID field, Cho9chmen pauses typing, checks whether the page is the real site, and \textbf{blocks the field before a character is typed} if it is a copy, with the evidence explained in Darja, French, English or Arabic.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  step/.style={draw=navy, rounded corners=3pt, fill=navysoft, align=center, inner sep=4pt, text width=2.4cm, minimum height=1.15cm},
+  aistep/.style={step, draw=accent, fill=accent!10},
+  out/.style={rounded corners=3pt, align=center, inner sep=3pt, text width=2.0cm, text=white, font=\sffamily\footnotesize\bfseries},
+  arr/.style={-{Stealth[length=5pt]}, draw=muted, thick},
+  lab/.style={font=\sffamily\scriptsize, text=muted}
+]
+\node[step] (s0) {Sensitive field focused\\ \scriptsize(type only, never value)};
+\node[step, right=0.4cm of s0] (s1) {\textbf{1. Allowlist}\\ official domain?};
+\node[step, right=0.4cm of s1] (s2) {\textbf{2. Rules} (4 ms)\\ obvious fake?};
+\node[aistep, right=0.4cm of s2] (s3) {\textbf{3. Claude}\\ which brand does it imitate?};
+\node[step, right=0.4cm of s3] (s4) {\textbf{4. Registry}\\ is this its domain?};
+\node[out, fill=okgreen, below=0.45cm of s1] (allow) {Allow};
+\node[out, fill=blockred, below=0.45cm of s2] (b1) {Block};
+\node[out, fill=warnamber, text=black, below=0.45cm of s3] (warn) {Warn};
+\node[out, fill=blockred, below=0.45cm of s4] (b2) {Block};
+\draw[arr] (s0) -- (s1); \draw[arr] (s1) -- node[lab, above] {no} (s2);
+\draw[arr] (s2) -- node[lab, above] {no} (s3); \draw[arr] (s3) -- node[lab, above] {brand} (s4);
+\draw[arr] (s1) -- node[lab, right] {yes} (allow); \draw[arr] (s2) -- node[lab, right] {yes} (b1);
+\draw[arr] (s3) -- node[lab, right] {unsure} (warn); \draw[arr] (s4) -- node[lab, right] {no} (b2);
+\end{tikzpicture}
+\caption{The decision pipeline. Rules first, AI only for unknown pages with a credential field; uncertainty gives a warning, never silence.}
+\end{figure}
+
+\textbf{The role of AI.} A clone that never writes the brand's name defeats every list and rule. Only a model that reads the page (logo, colours, layout, wording) can say \emph{``this imitates BET Bank''}. Claude (Haiku 5.5, structured output) gives that \textbf{claim}; our brand registry checks it against the domain (\textbf{claim vs. location}). The AI never decides alone, which is why the full pipeline beats the AI alone (92.9\pct{} vs.\ 88.1\pct, 0 vs.\ 1 let through).
+
+\textbf{Second guard, no AI, on the device.} A one-time code, a card number (Luhn check) or an ID number typed into a chat triggers « Ma tab3ath 7atta code! » before it is sent, in Darja (Latin and Arabic script), French, English and Arabic.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig-user.png}
+\caption{The running prototype (fictional « BET Bank »): (1) fake page, typing blocked; (2) code typed in a chat, warning; (3) the real site, nothing shown.}
+\end{figure}
+
+\textbf{Product.} Chrome extension in two editions (\emph{Personnel}, free: allowlist, rules, verified blocklist; \emph{Entreprise}: adds the Claude analysis), a NestJS API (the only component that calls Claude), web consoles for our team and for companies, and an Android app that delivers a member's own alerts. Companies register their own login pages (approved by our team), set block or warn-only, and give each employee a personal weekly code; alerts name the fake domain, never the employee. Users can flag a block as « C'est une erreur »; only the domain is counted.
+
+\textbf{Our contribution} (the model is Anthropic's): the moment-of-entry firewall, the claim-vs-location split, the Tunisian rule engine and brand registry, the on-device multilingual code detector, prompt-injection handling, the company layer, and a benchmark of 144 pages and 110 chats with a frozen test set.
+
+% ------------------------------------------------------------------ 6
+\section{Data, models and tools}
+\begin{itemize}
+  \item \textbf{Model:} Claude Haiku 5.5 via the Anthropic API, from our backend only, about 3,000--4,000 input tokens per page (screenshot included).
+  \item \textbf{Haiku vs.\ Opus 5.5}, same 48 test pages, full pipeline: both blocked 14/14. Opus disturbed fewer legitimate pages (0 blocked + 1 warned vs.\ 1 + 3) but was 1.6$\times$ slower (p50 2.9 s vs.\ 1.9 s) and cost \textbf{\$0.34 vs.\ \$0.01}. The gap rests on 3 pages, so we keep Haiku; Opus is an option for companies with their own key.
+  \item \textbf{Data, synthetic only:} 6 fictional brands on \code{.example} domains, generated pages with a visible DEMO badge (never deployed, no real site tested), synthetic chats, public test card numbers.
+  \item \textbf{Tools:} NestJS, PostgreSQL, Redis, React, Chrome MV3, Expo, Playwright. Full disclosure list in the README.
+\end{itemize}
+
+% ------------------------------------------------------------------ 7
+\section{Evidence}
+
+\subsection{Method}
+\begin{itemize}
+  \item \textbf{Test set frozen before any tuning} (SHA-256 checked at every run); all tuning on a separate dev set.
+  \item \textbf{144 pages:} 42 phishing (7 techniques $\times$ 6, including visual-only clones and prompt injection) and 102 legitimate (18 official, 72 ordinary, 12 hard cases). \textbf{110 chats:} 52 should alert, 58 should not (phone numbers, prices, IBANs, non-Luhn numbers\dots).
+  \item \textbf{Ablation:} rules only, AI only, full pipeline, on the same pages.
+\end{itemize}
+
+\subsection{Results on unseen cases}
+{\small
+\begin{tabularx}{\linewidth}{@{}p{0.15\linewidth}LLLLp{0.15\linewidth}@{}}
+\toprule
+\textbf{Mode} & \textbf{Phishing blocked} & \textbf{Warned / let through} & \textbf{Legit.\ blocked} & \textbf{Official sites hit} & \textbf{Latency p50} \\
+\midrule
+Rules only & 85.7\pct & 0 / 6 & 1.0\pct & 0/18 & 4 ms \\
+AI only & 88.1\pct & 4 / 1 & 0.0\pct & 0/18 & 2.0 s \\
+\textbf{Full pipeline} & \textbf{92.9\pct} & \textbf{3 / 0} & \textbf{2.0\pct} & \textbf{0/18} & 1.8 s \\
+\bottomrule
+\end{tabularx}}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\linewidth]{figures/fig-ablation.png}
+\caption{The 42 phishing pages by mode. Only the full pipeline lets none through.}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Neither layer is enough alone.} Rules miss all 6 visual-only clones; the AI alone missed a typosquat the rules catch. The AI ran on 89 of 144 pages; the rest were decided in milliseconds.
+  \item \textbf{Standard metrics (full pipeline):} block F1 94.0\pct, precision 95.1\pct, recall 92.9\pct{} (95\pct{} CI 81.0--97.5). The interval is wide because the set is small.
+  \item \textbf{Stability:} 3 identical full runs gave 90.5--95.2\pct{} blocked, 2.0\pct{} false blocks and 0 let through every time; the variation is the visual-only clones.
+  \item \textbf{Chat guard:} 52/52 caught, 0/58 false alerts, in all five languages. \emph{Caveat:} the same person wrote the test set and the detector, and Darja in Arabic script has only 2 cases, so this score is likely optimistic.
+\end{itemize}
+
+\subsection{False positives}
+\textbf{2 of 102 legitimate pages were blocked}, both deliberately hard cases: a tips blog naming a mail brand next to its own login (rules), and a municipal page asking for a national ID (AI). 7 more got a dismissible warning (unknown sites with a login).
+
+\subsection{False negatives: where it fails}
+No phishing page got through, but \textbf{3 visual-only clones were only warned}. Example \textbf{T-P017, \code{wallet-signin-check.net}}: it copies the look of the fictional wallet ``Sahla Pay'' without its name. The rules see nothing; Claude saw a wallet sign-in but could not tell \emph{which} brand from the logo, so it answered ``uncertain'', and our rule is \emph{uncertain $\rightarrow$ warn}. The user is still stopped, but can dismiss it. Fix: give the model reference logos. \textbf{Out of scope today:} typing on phones, login forms in iframes, and phishing hosted on a hacked legitimate domain.
+
+% ------------------------------------------------------------------ 8
+\section{Limitations and responsible AI}
+\begin{itemize}
+  \item \textbf{Privacy:} typed values never leave the device. A screenshot and page text are sent only for unknown pages with a credential field (\emph{Entreprise}); \emph{Personnel} sends only the address and title. No browsing history is stored.
+  \item \textbf{No surveillance:} companies see counts and device status, never visited sites; alerts name the attacker's domain, not the employee.
+  \item \textbf{False accusations:} we block pages, never accuse people. Every block shows its evidence and a one-tap error report; uncertain cases only warn; a user report blocks a domain for everyone only after our team confirms it.
+  \item \textbf{Prompt injection:} page text is untrusted; instructions aimed at the AI are a red flag (6/6 such pages blocked).
+  \item \textbf{Limits:} the free \emph{Personnel} edition has no AI, so it performs like \emph{rules only} (85.7\pct); desktop Chrome only; synthetic data may not match real attacks; the brand registry must be maintained.
+\end{itemize}
+
+% ------------------------------------------------------------------ 9
+\section{Future work}
+\begin{itemize}
+  \item Reference logos to turn the 3 warned clones into blocks; measure O5 and the chat guard on a blind, independent set.
+  \item iframes, phone protection, and a pilot with one real bank as a verified brand.
+  \item \textbf{Cost:} measured \$0.0003 per AI analysis (\$0.84 for the whole project), so the server, not the AI, is the main cost. Proposed pricing: free for individuals; companies from 6 DT to 4.5 DT per employee per month.
+\end{itemize}
+
+\end{document}

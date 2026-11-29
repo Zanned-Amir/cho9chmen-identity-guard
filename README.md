@@ -176,4 +176,4 @@ No real personal data, no real victims, no testing against systems we don't own.
 
 ## Team
 
-**SKOMPRI** · TuniHack 12.0 · contact through the repository owner.
+**SKOMPRI**: Amir Zanned, Yassine Jeridi, Momen Jebeli · TuniHack 12.0
