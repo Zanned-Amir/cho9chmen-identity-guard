@@ -150,9 +150,9 @@ export class ShieldController {
   @Public()
   @HttpCode(200)
   @Post('enroll')
-  enrollGuard(@Body() dto: EnrollGuardDto) {
+  enrollGuard(@Body() dto: EnrollGuardDto, @Headers('user-agent') userAgent?: string) {
     // Personal codes only: each connected browser takes one of the member's device slots.
-    return this.memberCodes.enrollGuardDevice(dto.code, dto.device_label);
+    return this.memberCodes.enrollGuardDevice(dto.code, dto.device_label, userAgent);
   }
 }
 

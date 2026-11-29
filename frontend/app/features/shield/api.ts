@@ -165,7 +165,7 @@ export interface MemberDetail {
   max_devices: number | null;
   rotated_at: string | null;
   next_rotation_at: string | null;
-  devices: { id: number; label: string | null; connected_at: string; last_seen_at: string | null; revoked_at: string | null }[];
+  devices: { id: number; label: string | null; user_agent: string | null; connected_at: string; last_seen_at: string | null; revoked_at: string | null }[];
 }
 
 /** A member's personal enrollment code and the browsers connected with it (no browsing data). */
@@ -177,7 +177,7 @@ export interface MemberCode {
   max_devices: number;
   rotated_at: string;
   next_rotation_at: string;
-  devices: { id: number; label: string | null; connected_at: string; last_seen_at: string | null }[];
+  devices: { id: number; label: string | null; user_agent: string | null; connected_at: string; last_seen_at: string | null }[];
 }
 
 /** Backoffice view of a company using the guard (no employee data). */

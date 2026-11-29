@@ -8,6 +8,7 @@ import {
   ShieldX,
 } from "lucide-react";
 import { StatusPill } from "@/components/ui";
+import { describeUserAgent } from "@/lib/user-agent";
 import type { TeamSession } from "../api";
 import { StatusActiveIcon, StatusDeviceIcon, StatusInactiveIcon } from "@/assets/svg";
 
@@ -52,47 +53,6 @@ function formatRelative(value: string | null | undefined): string | null {
   if (hours < 24) return `il y a ${hours} h`;
   const days = Math.round(hours / 24);
   return `il y a ${days} j`;
-}
-
-/** The raw UA string is the record of truth, but it's unreadable at a
- * glance — so the recognisable browser/OS is surfaced above it and the
- * full string kept below, rather than replacing one with the other. */
-function describeUserAgent(userAgent: string | null): string | null {
-  if (!userAgent) return null;
-
-  // The staff app's own UA, which none of the browser patterns below can
-  // match: "ToutEstCasaHub/1.0.0 (Android 14; SM-G991B)". Read first, so a
-  // phone reports the app, its build and the handset instead of falling
-  // through to a bare "Android" with everything else discarded.
-  const nativeApp =
-    /^ToutEstCasaHub\/(\S+)\s*\(([^;)]+);\s*([^)]+)\)/.exec(userAgent);
-
-  if (nativeApp) {
-    const [, version, os, model] = nativeApp;
-    return [`Cho9chmen Hub ${version}`, os.trim(), model.trim()]
-      .filter(Boolean)
-      .join(" · ");
-  }
-
-  const browser =
-    /Edg\//.test(userAgent) ? "Edge"
-    : /OPR\//.test(userAgent) ? "Opera"
-    : /Chrome\//.test(userAgent) ? "Chrome"
-    : /Safari\//.test(userAgent) && !/Chrome\//.test(userAgent) ? "Safari"
-    : /Firefox\//.test(userAgent) ? "Firefox"
-    : null;
-
-  const os =
-    /Windows NT 10/.test(userAgent) ? "Windows"
-    : /Windows/.test(userAgent) ? "Windows"
-    : /Android/.test(userAgent) ? "Android"
-    : /iPhone|iPad|iPod/.test(userAgent) ? "iOS"
-    : /Mac OS X/.test(userAgent) ? "macOS"
-    : /Linux/.test(userAgent) ? "Linux"
-    : null;
-
-  if (!browser && !os) return null;
-  return [browser, os].filter(Boolean).join(" · ");
 }
 
 function Row({

@@ -13,6 +13,7 @@ import { useOrgStore } from "@/features/org/store";
 import type { MemberCode } from "@/features/shield/api";
 import { useMemberCodeActions, useMemberCodes, useOrganizationPushDevices } from "@/features/shield/hooks";
 import { toastApiError } from "@/lib/api-error";
+import { describeUserAgent } from "@/lib/user-agent";
 import { useModal } from "@/lib/context/ModalContext";
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -143,7 +144,9 @@ export default function OrgDevicesPage() {
       render: (row) => (
         <div className="flex items-center gap-2">
           <Laptop className="size-4 shrink-0 text-foreground-secondary" />
-          <span className="text-body-sm font-semibold text-foreground">{row.label ?? "Navigateur"}</span>
+          <span className="text-body-sm font-semibold text-foreground" title={row.user_agent ?? undefined}>
+            {describeUserAgent(row.user_agent) ?? row.label ?? "Navigateur"}
+          </span>
         </div>
       ),
     },

@@ -6,7 +6,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { NavLink, useLocation } from "react-router";
 import { useAppAbility } from "@/features/auth/AbilityContext";
 import { IdentityWallpaper } from "@/components/common/IdentityWallpaper";
-import { BadgeCheck, BadgeDollarSign, Building2, FileBarChart, Inbox, LayoutGrid, MessageSquareWarning, Settings, SlidersHorizontal, UserCog } from "lucide-react";
+import { BadgeCheck, BadgeDollarSign, Building2, FileBarChart, Inbox, LayoutGrid, MessageSquareWarning, MonitorSmartphone, Settings, SlidersHorizontal, UserCog } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 
@@ -25,7 +25,7 @@ const navItemVariants = cva(
   },
 );
 
-type NavKey = "dashboard" | "reports" | "brands" | "policy" | "companies" | "pricing" | "requests" | "feedback" | "team" | "settings";
+type NavKey = "dashboard" | "reports" | "brands" | "policy" | "companies" | "pricing" | "requests" | "feedback" | "team" | "sessions" | "settings";
 
 type SvgIconComponent = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -57,6 +57,7 @@ const navItems: NavItem[] = [
   { key: "requests", label: "Demandes d'entreprise", to: "/backoffice/shield/company-requests", icon: Inbox },
   { key: "feedback", label: "Signalements d'erreur", to: "/backoffice/shield/feedback", icon: MessageSquareWarning },
   { key: "team", label: "Équipe & rôles", to: "/backoffice/team/members", icon: UserCog },
+  { key: "sessions", label: "Sessions & appareils", to: "/backoffice/team/sessions", icon: MonitorSmartphone },
   { key: "settings", label: "Paramètres", to: "/backoffice/settings/profile", icon: Settings },
 ];
 
@@ -71,6 +72,7 @@ export const NAV_ITEM_PERMISSION: Partial<Record<NavKey, { action: string; resou
   reports: { action: "read", resource: "security" },
   requests: { action: "read", resource: "security" },
   team: { action: "read", resource: ["roles", "users"] },
+  sessions: { action: "read", resource: "sessions" },
 };
 
 function isItemActive(key: NavKey, pathname: string) {
@@ -91,8 +93,10 @@ function isItemActive(key: NavKey, pathname: string) {
       return pathname.startsWith("/backoffice/shield/company-requests");
     case "feedback":
       return pathname.startsWith("/backoffice/shield/feedback");
+    case "sessions":
+      return pathname.startsWith("/backoffice/team/sessions");
     case "team":
-      return pathname.startsWith("/backoffice/team");
+      return pathname.startsWith("/backoffice/team") && !pathname.startsWith("/backoffice/team/sessions");
     case "settings":
       return pathname.startsWith("/backoffice/settings");
     default:

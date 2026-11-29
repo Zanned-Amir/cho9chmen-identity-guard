@@ -10,6 +10,7 @@ import { useRemoveMember, useSendEnrollmentCode, useSetMemberStatus } from "@/fe
 import { useOrgStore } from "@/features/org/store";
 import { useMemberCodeActions, useMemberDetail } from "@/features/shield/hooks";
 import { toastApiError } from "@/lib/api-error";
+import { describeUserAgent } from "@/lib/user-agent";
 import { useModal } from "@/lib/context/ModalContext";
 import { cn } from "@/lib/utils";
 
@@ -247,7 +248,9 @@ export default function OrgMemberDetailPage() {
                         <Laptop className="size-5" />
                       </span>
                       <div className="min-w-0">
-                        <p className="truncate text-body-sm font-semibold text-foreground">{device.label ?? "Navigateur"}</p>
+                        <p className="truncate text-body-sm font-semibold text-foreground" title={device.user_agent ?? undefined}>
+                          {describeUserAgent(device.user_agent) ?? device.label ?? "Navigateur"}
+                        </p>
                         <p className="text-caption text-foreground-muted">
                           Connecté le {formatDate(device.connected_at)} · dernière activité {formatDate(device.last_seen_at)}
                         </p>

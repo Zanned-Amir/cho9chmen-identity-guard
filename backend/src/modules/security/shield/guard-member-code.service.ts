@@ -95,6 +95,7 @@ export class GuardMemberCodeService implements OnModuleInit {
         devices: devices.map((d) => ({
           id: d.id,
           label: d.label,
+          user_agent: d.user_agent,
           connected_at: d.created_at,
           last_seen_at: d.last_seen_at,
         })),
@@ -144,6 +145,7 @@ export class GuardMemberCodeService implements OnModuleInit {
       devices: devices.map((d) => ({
         id: d.id,
         label: d.label,
+        user_agent: d.user_agent,
         connected_at: d.created_at,
         last_seen_at: d.last_seen_at,
         revoked_at: d.revoked_at,
@@ -245,7 +247,7 @@ export class GuardMemberCodeService implements OnModuleInit {
   // ---------------------------------------------------------------- extension
 
   /** Personal code typed in the extension: registers this browser if the member has a free slot. */
-  async enrollGuardDevice(rawCode: string, label?: string) {
+  async enrollGuardDevice(rawCode: string, label?: string, userAgent?: string) {
     const code = await this.codes.findOne({ where: { code: rawCode.trim().toUpperCase() } });
     if (!code) throw new NotFoundException('Unknown enrollment code');
     const member = await this.members.findOne({
@@ -269,6 +271,7 @@ export class GuardMemberCodeService implements OnModuleInit {
         user_id: code.user_id,
         token_hash: hashDeviceToken(token),
         label: label?.trim().slice(0, 80) || null,
+        user_agent: userAgent?.slice(0, 300) || null,
         last_seen_at: new Date(),
       })
     );

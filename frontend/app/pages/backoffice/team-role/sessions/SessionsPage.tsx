@@ -40,7 +40,7 @@ const SESSION_SCOPE_FILTER_GROUP: FilterGroup = {
   options: [
     { value: "all", label: "Toutes" },
     { value: filterEq("backoffice"), label: "Back-office" },
-    { value: filterEq("storefront"), label: "Espace client" },
+    { value: filterEq("storefront"), label: "Entreprises & membres" },
   ],
 };
 

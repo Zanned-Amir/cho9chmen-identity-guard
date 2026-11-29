@@ -5,6 +5,7 @@ import { DropdownActionMenu } from "@/features/backoffice/components/DropDownAct
 import { useAuthStore } from "@/features/auth/store";
 import { CurrentUserTag } from "@/features/backoffice/components/CurrentUserTag";
 import { cn } from "@/lib/utils";
+import { describeUserAgent } from "@/lib/user-agent";
 import type { TeamSession } from "../api";
 import { formatRelativeTime } from "../utils";
 import { StatusActiveIcon, StatusDeviceIcon, StatusInactiveIcon } from "@/assets/svg";
@@ -97,7 +98,9 @@ export function SessionsTable({
                 isCurrent ? "text-primary" : "text-foreground-muted",
               )}
             />
-            <span className="truncate">{row.device_type ?? "Inconnu"}</span>
+            <span className="truncate" title={row.user_agent ?? undefined}>
+              {describeUserAgent(row.user_agent) ?? row.device_type ?? "Inconnu"}
+            </span>
             {/* Spelled out here too, not just the Statut pill — this is
              * the column people actually scan to tell devices apart. */}
             {isCurrent && (

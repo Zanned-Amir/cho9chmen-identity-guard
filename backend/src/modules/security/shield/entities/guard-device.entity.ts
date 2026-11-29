@@ -22,6 +22,10 @@ export class GuardDevice extends NumericTimestampedEntity {
   @Column({ type: 'varchar', length: 80, nullable: true })
   label: string | null;
 
+  /** Browser User-Agent at connection time, to debug a member's setup. Not a browsing record. */
+  @Column({ type: 'varchar', length: 300, nullable: true })
+  user_agent: string | null;
+
   @Column({ type: 'timestamptz', nullable: true })
   last_seen_at: Date | null;
 
