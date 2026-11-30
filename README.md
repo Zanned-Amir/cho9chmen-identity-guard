@@ -5,6 +5,7 @@
 Team **SKOMPRI** · TuniHack 12.0 · *Smart Threats, Smarter Defense* · **Track: Protection** · protected asset: **identities**
 Slogan: « مع الشقشمان تحس بالامان »
 
+**▶ Demo video (3 min):** [watch on Google Drive](https://drive.google.com/file/d/1tBJjlmYZ_nJpe1liUrJeELpisOOE2K54/view?usp=sharing)  
 **Live:** https://cho9chmen.tech · **API:** https://api.cho9chmen.tech/api
 
 | Contents |
@@ -150,6 +151,7 @@ Every push to `main` runs CI (typechecks, builds, frozen-test-set check, chat-gu
 
 | Document | What it is |
 |---|---|
+| [Demo video (Google Drive)](https://drive.google.com/file/d/1tBJjlmYZ_nJpe1liUrJeELpisOOE2K54/view?usp=sharing) | The prototype in action: the threat, the block, a legitimate site untouched, and the explanation |
 | [Written report (PDF)](docs/Cho9chmen-Written-Report.pdf) · [Markdown](docs/WRITTEN-REPORT.md) | The submission report: threat, objective, solution and role of AI, data and tools, **evidence** (results, false positives, explained false negatives), limits, future work |
 | [Demo video shot list](docs/DEMO-VIDEO.md) | Scenes of the demo video and how to record them |
 | [Brand kit](docs/brand/README.md) | Logo, colours, fonts |
