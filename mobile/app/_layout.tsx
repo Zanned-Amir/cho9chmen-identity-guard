@@ -26,7 +26,7 @@ export default function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
       <SafeAreaProvider>
-        <StatusBar style="dark" />
+        <StatusBar style="light" />
         <NotificationsBootstrap />
         <Stack screenOptions={{ headerShown: false }}>
           <Stack.Screen name="index" />

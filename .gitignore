@@ -72,3 +72,8 @@ mobile/folder-structure.md
 
 # Private jury prep, not part of the submission
 docs/JURY-QA.md
+
+
+# Demo videos are shared by link, never committed (GitHub limit: 100 MB per file)
+*.mp4
+*.mov
