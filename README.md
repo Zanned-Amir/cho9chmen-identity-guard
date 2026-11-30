@@ -8,6 +8,7 @@ Slogan: « مع الشقشمان تحس بالامان »
 <a href="https://drive.google.com/file/d/1tBJjlmYZ_nJpe1liUrJeELpisOOE2K54/view?usp=sharing"><img src="docs/figures/demo-video-thumbnail.png" alt="Watch the 3-minute demo video" width="720"></a>
 
 **▶ [Watch the demo video (3 min)](https://drive.google.com/file/d/1tBJjlmYZ_nJpe1liUrJeELpisOOE2K54/view?usp=sharing)**
+
 **Live:** https://cho9chmen.tech · **API:** https://api.cho9chmen.tech/api
 
 | Contents |
